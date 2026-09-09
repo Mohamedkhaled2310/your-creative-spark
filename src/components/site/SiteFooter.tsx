@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
+import { Instagram, Facebook } from "lucide-react";
 
 export function SiteFooter() {
   const { t, lang } = useApp();
@@ -65,6 +66,27 @@ export function SiteFooter() {
               {t.footer.locations}
             </li>
           </ul>
+
+          <div className="mt-5 flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/devaura_tech/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="DevAura Instagram"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110"
+            >
+              <Instagram className="h-4 w-4" />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61594002371543"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="DevAura Facebook"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110"
+            >
+              <Facebook className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
 

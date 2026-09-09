@@ -21,19 +21,26 @@ import {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Software Development & Digital Solutions | Devaura" },
+      { title: "Software Services — Web, Mobile, AI & Custom Systems | DevAura Tech" },
       {
         name: "description",
         content:
-          "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations.",
+          "Explore DevAura Tech services: Web & Mobile Application Development, Custom ERP/CRM Business Systems, AI Solutions & LLM Agents, API Integrations, and Cloud Architecture.",
       },
-      { property: "og:title", content: "Devaura Services — Software House" },
+      {
+        name: "keywords",
+        content:
+          "web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي",
+      },
+      { property: "og:title", content: "Software Services — DevAura Tech" },
       {
         property: "og:description",
         content:
-          "Modern software development services including web and mobile applications, custom business systems, AI-powered solutions, APIs, and system integrations.",
+          "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://devaura.pro/services" },
+      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -79,7 +86,7 @@ export function Services() {
         <Section className="py-14 md:py-20">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {t.servicesSection.cards.map((s, i) => {
-              const IconComp = serviceIcons[i % serviceIcons.length];
+              const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
               return (
                 <Reveal key={s.title} delay={(i % 3) * 110}>
                   <article className="card-pro flex h-full flex-col justify-between p-8">

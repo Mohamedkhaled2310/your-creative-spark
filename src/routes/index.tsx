@@ -25,20 +25,34 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Devaura — Modern Software House & Digital Solutions" },
+      { title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
       {
         name: "description",
         content:
-          "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, and system integrations.",
+          "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، والربط بين الأنظمة.",
       },
-      { property: "og:title", content: "Devaura — Software House & Digital Solutions" },
+      {
+        name: "keywords",
+        content:
+          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech",
+      },
+      { property: "og:title", content: "DevAura Tech — Software House & Digital Solutions" },
       {
         property: "og:description",
         content:
           "End-to-end software development: Web & mobile applications, custom business systems, AI solutions, APIs, and system integrations.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://devaura.pro/" },
+      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "DevAura Tech — Software House & Digital Solutions" },
+      {
+        name: "twitter:description",
+        content:
+          "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
+      },
+      { name: "twitter:image", content: "https://devaura.pro/logo-full.png" },
     ],
   }),
   component: Home,
@@ -220,7 +234,7 @@ function Home() {
           />
           <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {t.servicesSection.cards.map((s, i) => {
-              const IconComp = serviceIcons[i % serviceIcons.length];
+              const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
               return (
                 <Reveal key={s.title} delay={(i % 3) * 110}>
                   <article className="card-pro flex h-full flex-col justify-between p-7">

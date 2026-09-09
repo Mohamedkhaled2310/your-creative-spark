@@ -72,6 +72,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       root.classList.remove("font-arabic");
     }
 
+    // Update document title dynamically based on active page
+    if (typeof window !== "undefined") {
+      const pathname = window.location.pathname;
+      const tMeta = translations[lang].meta;
+      if (pathname === "/about" || pathname === "/about/") {
+        document.title = tMeta.aboutTitle;
+      } else if (pathname === "/services" || pathname === "/services/") {
+        document.title = tMeta.servicesTitle;
+      } else if (pathname === "/contact" || pathname === "/contact/") {
+        document.title = tMeta.contactTitle;
+      } else {
+        document.title = tMeta.homeTitle;
+      }
+    }
+
     if (mounted) {
       localStorage.setItem(LANG_STORAGE_KEY, lang);
     }

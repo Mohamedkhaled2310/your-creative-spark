@@ -78,23 +78,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Devaura — Modern Software House & Digital Solutions" },
+      { title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
       {
         name: "description",
         content:
-          "Devaura is a software house specialized in building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI-powered solutions, and system integrations.",
+          "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
       },
-      { name: "author", content: "Devaura" },
-      { property: "og:title", content: "Devaura — Software House & Digital Solutions" },
+      {
+        name: "keywords",
+        content:
+          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech",
+      },
+      { name: "author", content: "DevAura Tech" },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { property: "og:site_name", content: "DevAura Tech" },
+      { property: "og:title", content: "DevAura Tech — Software House & Digital Solutions" },
       {
         property: "og:description",
         content:
           "End-to-end software development: Web & mobile applications, custom business systems, AI solutions, APIs, and system integrations.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://devaura.pro/" },
+      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
+      { property: "og:image:alt", content: "DevAura Tech — Ideas to Code to Real Solutions" },
+      { property: "og:locale", content: "ar_AR" },
+      { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "DevAura Tech — Software House & Digital Solutions" },
+      {
+        name: "twitter:description",
+        content:
+          "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
+      },
+      { name: "twitter:image", content: "https://devaura.pro/logo-full.png" },
     ],
     links: [
+      { rel: "canonical", href: "https://devaura.pro/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -105,7 +125,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
     ],
   }),
   shellComponent: RootShell,
@@ -119,6 +143,42 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="ar" dir="rtl" className="dark">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "DevAura Tech",
+              "alternateName": ["DevAura", "ديف أورا"],
+              "url": "https://devaura.pro",
+              "logo": "https://devaura.pro/logo-full.png",
+              "image": "https://devaura.pro/logo-full.png",
+              "description":
+                "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, APIs, and system integrations.",
+              "sameAs": [
+                "https://www.instagram.com/devaura_tech/",
+                "https://www.facebook.com/profile.php?id=61594002371543"
+              ],
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "contact@devaura.pro",
+                "contactType": "customer service",
+                "availableLanguage": ["Arabic", "English"]
+              },
+              "knowsAbout": [
+                "Software Development",
+                "Web Application Development",
+                "Mobile App Development",
+                "AI Solutions",
+                "Custom Business Systems",
+                "ERP Software",
+                "Cloud Architecture",
+                "API Integrations"
+              ]
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `

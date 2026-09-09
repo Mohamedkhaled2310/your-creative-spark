@@ -12,25 +12,33 @@ import {
   Send,
   CheckCircle2,
   Clock,
-  ShieldAlert,
+  Instagram,
+  Facebook,
 } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Devaura — Start Your Project & Book Consultation" },
+      { title: "Contact DevAura Tech — Start Your Software Project | تواصل معنا" },
       {
         name: "description",
         content:
-          "Get in touch with Devaura software house. Book a free project consultation or discuss your software requirements with our expert team.",
+          "Get in touch with DevAura Tech software house. Book a free project consultation or discuss your custom software requirements with our expert team.",
       },
-      { property: "og:title", content: "Contact Devaura — Software House" },
+      {
+        name: "keywords",
+        content:
+          "contact software house, hire developers, book software consultation, software project quote, custom software developers, تواصل مع شركة برمجة, طلب استشارة برمجية, طلب عرض سعر برمجيات",
+      },
+      { property: "og:title", content: "Contact DevAura Tech — Software House" },
       {
         property: "og:description",
         content:
           "Book a free 30-minute discovery session with our software development experts.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://devaura.pro/contact" },
+      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -118,12 +126,36 @@ export function Contact() {
                 <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">
                   {t.contactPage.directCardBody}
                 </p>
-                <a
-                  href="mailto:contact@devaura.pro"
-                  className="mt-4 inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent hover:underline"
-                >
-                  <span>contact@devaura.pro</span>
-                </a>
+                <div className="mt-4 flex flex-col gap-3">
+                  <a
+                    href="mailto:contact@devaura.pro"
+                    className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent hover:underline"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    <span>contact@devaura.pro</span>
+                  </a>
+
+                  <div className="flex items-center gap-3 pt-2 border-t border-border/60">
+                    <a
+                      href="https://www.instagram.com/devaura_tech/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent"
+                    >
+                      <Instagram className="h-3.5 w-3.5 text-accent" />
+                      <span>Instagram</span>
+                    </a>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61594002371543"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent"
+                    >
+                      <Facebook className="h-3.5 w-3.5 text-accent" />
+                      <span>Facebook</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>

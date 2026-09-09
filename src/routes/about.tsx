@@ -10,19 +10,26 @@ import { Target, Compass, Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Devaura — Modern Software House & Digital Innovation" },
+      { title: "About DevAura Tech — Software House, Mission & Principles | من نحن" },
       {
         name: "description",
         content:
-          "Devaura is a software house specialized in building modern, scalable, and reliable digital solutions: web & mobile applications, custom business systems, AI solutions, and system integrations.",
+          "Learn about DevAura Tech: We transform client needs into modern, high-quality software solutions, web & mobile applications, AI solutions, and enterprise systems.",
       },
-      { property: "og:title", content: "About Devaura — Software House" },
+      {
+        name: "keywords",
+        content:
+          "about DevAura Tech, software company profile, software engineering team, digital agency, custom coding, software developers, عن ديف أورا, فريق برمجة, شركة برمجيات, تطوير حلول رقمية",
+      },
+      { property: "og:title", content: "About DevAura Tech — Software House & Digital Innovation" },
       {
         property: "og:description",
         content:
           "We engineer modern, scalable, and reliable software solutions that improve efficiency, automate processes, and support business growth.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://devaura.pro/about" },
+      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
