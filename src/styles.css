@@ -152,3 +152,206 @@
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Motion system ---------- */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 6%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+
+@keyframes grid-pan {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 72px 72px, 72px 72px;
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 oklch(0.74 0.16 155 / 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 8px oklch(0.74 0.16 155 / 0);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1200%);
+    opacity: 0;
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@utility aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: aurora-drift 18s ease-in-out infinite;
+}
+
+@utility grid-pan {
+  animation: grid-pan 22s linear infinite;
+}
+
+@utility marquee-track {
+  animation: marquee-x 34s linear infinite;
+}
+
+@utility scanline {
+  animation: scanline 7s ease-in-out infinite;
+}
+
+@utility live-dot {
+  animation: live-dot 2.4s ease-out infinite;
+}
+
+/* Refined interactive card: hairline gradient border + sheen on hover */
+@utility card-pro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(
+    160deg,
+    oklch(0.99 0 0 / 0.05),
+    oklch(0.99 0 0 / 0.01) 40%
+  );
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      oklch(0.99 0 0 / 0.09),
+      transparent
+    );
+    transform: translateX(-120%);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: oklch(0.62 0.196 259 / 0.55);
+    box-shadow:
+      0 30px 70px -45px oklch(0 0 0 / 0.95),
+      0 0 0 1px oklch(0.62 0.196 259 / 0.18);
+  }
+
+  &:hover::after {
+    animation: sheen 0.9s ease forwards;
+  }
+}
+
+@utility hairline-top {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      oklch(0.78 0.148 210 / 0.6),
+      transparent
+    );
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .aurora,
+  .grid-pan,
+  .marquee-track,
+  .scanline,
+  .live-dot {
+    animation: none !important;
+  }
+}
