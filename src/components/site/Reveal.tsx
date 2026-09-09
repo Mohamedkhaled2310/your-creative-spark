@@ -25,7 +25,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -34,8 +34,15 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
-      className={cn("reveal", shown && "reveal-in", className)}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : "translateY(28px)",
+        transition:
+          "opacity .75s cubic-bezier(.22,1,.36,1), transform .75s cubic-bezier(.22,1,.36,1)",
+        transitionDelay: `${delay}ms`,
+        willChange: "opacity, transform",
+      }}
+      className={cn(className)}
     >
       {children}
     </Tag>
