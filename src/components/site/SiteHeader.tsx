@@ -35,7 +35,7 @@ export function SiteHeader() {
       </div>
 
       {/* Main Navbar */}
-      <header className="sticky top-0 z-50 px-4 pt-3">
+      <header className="sticky top-0 z-50 px-4 p-3">
         <div
           className={cn(
             "mx-auto flex items-center justify-between rounded-full border border-border px-5 backdrop-blur-xl transition-all duration-300",
