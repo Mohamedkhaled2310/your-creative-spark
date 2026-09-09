@@ -2,15 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { buttonClass } from "./Button";
 import { cn } from "@/lib/utils";
-
-const nav = [
-  { label: "Home", to: "/" },
-  { label: "About Us", to: "/about" },
-  { label: "Services", to: "/services" },
-  { label: "Contact Us", to: "/contact" },
-];
+import { useApp } from "@/lib/app-context";
+import { Sun, Moon, Globe, Menu, X, ArrowRight, ArrowLeft } from "lucide-react";
 
 export function SiteHeader() {
+  const { lang, dir, theme, t, toggleLang, toggleTheme } = useApp();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -21,79 +17,165 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const navItems = [
+    { label: t.nav.home, to: "/" },
+    { label: t.nav.about, to: "/about" },
+    { label: t.nav.services, to: "/services" },
+    { label: t.nav.contact, to: "/contact" },
+  ];
+
   return (
     <>
-      <div className="mask-fade-x w-full overflow-hidden border-b border-border bg-surface-2/60 py-2">
-        <p className="eyebrow text-center">
-          Now serving infrastructure teams across TN · UAE · KSA · EG · MA
+      {/* Top Banner Ticker */}
+      <div className="mask-fade-x w-full overflow-hidden border-b border-border bg-surface-2/70 py-2">
+        <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-success me-2 align-middle" />
+          {t.ticker}
         </p>
       </div>
 
-      <header className="sticky top-0 z-50 px-4 pt-4">
+      {/* Main Navbar */}
+      <header className="sticky top-0 z-50 px-4 pt-3">
         <div
           className={cn(
-            "mx-auto flex items-center justify-between rounded-full border border-border px-5 backdrop-blur-xl transition-all duration-500",
+            "mx-auto flex items-center justify-between rounded-full border border-border px-5 backdrop-blur-xl transition-all duration-300",
             scrolled
-              ? "max-w-4xl bg-surface/90 py-2.5 shadow-[0_20px_50px_-35px_oklch(0_0_0/1)]"
-              : "max-w-6xl bg-surface/60 py-3.5",
+              ? "max-w-4xl bg-surface/90 py-2.5 shadow-xl"
+              : "max-w-6xl bg-surface/65 py-3.5",
           )}
         >
+          {/* Logo */}
           <Link to="/" className="group flex items-center gap-2.5">
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20 font-display text-sm font-bold text-accent transition-transform duration-300 group-hover:rotate-6">
-              D
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-base font-bold tracking-tight">
-                Devaura
-              </span>
-              <span className="eyebrow text-[8px]">DevOps</span>
-            </span>
+            <img
+              src="/logo-cropped.png"
+              alt="DevAura Tech"
+              className="brand-logo-cropped h-8 md:h-9 w-auto"
+            />
           </Link>
 
+          {/* Desktop Nav Links */}
           <nav className="hidden items-center gap-7 md:flex">
-            {nav.map((item) => (
+            {navItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="relative text-sm text-muted-foreground transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:text-foreground hover:after:origin-left hover:after:scale-x-100"
-                activeProps={{ className: "text-foreground after:scale-x-100" }}
+                className="relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                activeProps={{ className: "text-foreground font-semibold after:scale-x-100" }}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          {/* Right Action Tools: Language, Theme & CTA */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Language Switcher */}
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label="Switch Language"
+              className="flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              title={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
+            >
+              <Globe className="h-3.5 w-3.5 text-accent" />
+              <span>{lang === "ar" ? "EN" : "عربي"}</span>
+            </button>
+
+            {/* Theme Switcher */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              title={theme === "dark" ? "Light Mode" : "Dark Mode"}
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4 text-warning" />
+              ) : (
+                <Moon className="h-4 w-4 text-primary" />
+              )}
+            </button>
+
+            {/* Primary CTA button */}
             <Link
               to="/contact"
-              className={buttonClass("primary", "hidden px-5 py-2 sm:inline-flex")}
+              className={buttonClass("primary", "hidden px-5 py-2 text-xs sm:inline-flex")}
             >
-              Book a free audit →
+              <span>{t.nav.cta}</span>
+              {dir === "rtl" ? (
+                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+              ) : (
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              )}
             </Link>
+
+            {/* Mobile Menu Button */}
             <button
               type="button"
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="rounded-full border border-border p-2 md:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 md:hidden"
             >
-              <span className="block h-0.5 w-4 bg-foreground" />
-              <span className="mt-1 block h-0.5 w-4 bg-foreground" />
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
+        {/* Mobile Dropdown Menu */}
         {open ? (
-          <div className="mx-auto mt-2 max-w-6xl animate-[fade-up_0.35s_ease-out] rounded-2xl border border-border bg-surface p-4 md:hidden">
-            {nav.map((item) => (
+          <div className="mx-auto mt-2 max-w-4xl animate-[fade-up_0.25s_ease-out] rounded-2xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur-xl md:hidden">
+            <nav className="flex flex-col space-y-3">
+              {navItems.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+                  activeProps={{ className: "bg-surface-2 text-foreground font-semibold" }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
+              <div className="flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={toggleLang}
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                >
+                  <Globe className="h-4 w-4 text-accent" />
+                  <span>{lang === "ar" ? "English" : "العربية"}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                >
+                  {theme === "dark" ? (
+                    <>
+                      <Sun className="h-4 w-4 text-warning" />
+                      <span>{lang === "ar" ? "الوضع المضيء" : "Light Mode"}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Moon className="h-4 w-4 text-primary" />
+                      <span>{lang === "ar" ? "الوضع الليلي" : "Dark Mode"}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
               <Link
-                key={item.to}
-                to={item.to}
+                to="/contact"
                 onClick={() => setOpen(false)}
-                className="block py-2 text-sm text-muted-foreground hover:text-foreground"
+                className={buttonClass("primary", "w-full justify-center py-2.5 text-xs")}
               >
-                {item.label}
+                <span>{t.nav.cta}</span>
               </Link>
-            ))}
+            </div>
           </div>
         ) : null}
       </header>
