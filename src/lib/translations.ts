@@ -251,7 +251,7 @@ export const translations = {
       servicesHeading: "Services",
       contactHeading: "Contact",
       rights: "All rights reserved.",
-      locations: "Dubai · Riyadh · Cairo · Tunis",
+      locations: "El Sheikh Zayed, 6th of October City, Egypt",
     },
   },
   ar: {
@@ -503,7 +503,7 @@ export const translations = {
       servicesHeading: "الخدمات",
       contactHeading: "تواصل معنا",
       rights: "جميع الحقوق محفوظة.",
-      locations: "دبي · الرياض · القاهرة · تونس",
+      locations: "الشيخ زايد، مدينة 6 أكتوبر، مصر",
     },
   },
 };
