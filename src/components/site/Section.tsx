@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
 
 export function Section({
   children,
@@ -29,13 +30,19 @@ export function SectionHeading({
   return (
     <div className="mx-auto max-w-2xl text-center">
       {eyebrow ? (
-        <span className="text-xs tracking-[0.24em] text-accent uppercase">
-          {eyebrow}
-        </span>
+        <Reveal>
+          <span className="eyebrow">{eyebrow}</span>
+        </Reveal>
       ) : null}
-      <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{title}</h2>
+      <Reveal delay={60}>
+        <h2 className="mt-3 text-3xl font-bold text-balance sm:text-[2.6rem] sm:leading-[1.1]">
+          {title}
+        </h2>
+      </Reveal>
       {subtitle ? (
-        <p className="mt-4 text-sm text-muted-foreground sm:text-base">{subtitle}</p>
+        <Reveal delay={140}>
+          <p className="mt-4 text-sm text-muted-foreground sm:text-base">{subtitle}</p>
+        </Reveal>
       ) : null}
     </div>
   );

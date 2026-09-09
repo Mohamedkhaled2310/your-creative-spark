@@ -76,7 +76,7 @@ function Services() {
         <Section className="py-16">
           <div className="grid gap-5 md:grid-cols-2">
             {services.map((s) => (
-              <article key={s.title} className="surface-card p-8">
+              <article key={s.title} className="card-pro p-8">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-accent">
                   ◆
                 </div>
@@ -102,7 +102,7 @@ function Services() {
           />
           <div className="mt-14 grid gap-5 md:grid-cols-4">
             {steps.map((s, i) => (
-              <div key={s.title} className="surface-card p-6">
+              <div key={s.title} className="card-pro p-6">
                 <span className="font-mono text-xs text-muted-foreground">
                   0{i + 1}.
                 </span>
@@ -114,7 +114,7 @@ function Services() {
             ))}
           </div>
 
-          <div className="cta-panel surface-card mt-14 px-8 py-14 text-center">
+          <div className="cta-panel card-pro mt-14 px-8 py-14 text-center">
             <h2 className="text-2xl font-bold sm:text-3xl">
               Not sure which one you need?
             </h2>

@@ -49,7 +49,7 @@ function Contact() {
               project, we&apos;re ready to help.
             </p>
 
-            <div className="surface-card mt-10 p-7">
+            <div className="card-pro mt-10 p-7">
               <h2 className="text-lg font-semibold">Schedule a Free Consultation</h2>
               <p className="mt-3 text-sm text-muted-foreground">
                 Book a free 30-minute call with our DevOps experts to discuss your
@@ -63,7 +63,7 @@ function Contact() {
               </a>
             </div>
 
-            <div className="surface-card mt-5 p-7">
+            <div className="card-pro mt-5 p-7">
               <h2 className="text-lg font-semibold">Other Ways to Connect</h2>
               <p className="mt-3 text-sm text-muted-foreground">
                 Reach out to us directly or follow our journey on social media.
@@ -77,7 +77,7 @@ function Contact() {
             </div>
           </div>
 
-          <div className="surface-card p-8">
+          <div className="card-pro p-8">
             <h2 className="text-xl font-semibold">Send Us a Message</h2>
 
             {sent ? (

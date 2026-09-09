@@ -78,7 +78,7 @@ function About() {
         <Section className="py-16">
           <div className="grid gap-5 md:grid-cols-2">
             {values.map((v) => (
-              <div key={v.title} className="surface-card p-8">
+              <div key={v.title} className="card-pro p-8">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-accent">
                   ◆
                 </div>
@@ -96,7 +96,7 @@ function About() {
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2">
             {principles.map((p, i) => (
-              <div key={p.title} className="surface-card p-7">
+              <div key={p.title} className="card-pro p-7">
                 <span className="font-mono text-xs text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}.
                 </span>
