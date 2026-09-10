@@ -112,8 +112,8 @@ export function Contact() {
               <div className="card-pro mt-5 p-7">
                 <div className="flex items-center justify-between border-b border-border/70 pb-4">
                   <img
-                    src="/logo-cropped.png"
-                    alt="DevAura Tech"
+                    src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+                    alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
                     className="brand-logo-cropped h-7 w-auto"
                   />
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">

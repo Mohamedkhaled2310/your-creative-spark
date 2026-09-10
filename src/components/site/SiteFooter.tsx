@@ -11,9 +11,9 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <Link to="/" className="inline-block">
             <img
-              src="/logo-full.png"
-              alt="DevAura Tech"
-              className="brand-logo-full h-24 w-auto object-contain"
+              src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+              alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
+              className="brand-logo-cropped h-9 md:h-10 w-auto object-contain"
             />
           </Link>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">

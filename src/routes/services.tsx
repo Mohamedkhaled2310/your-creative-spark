@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
+import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { useApp } from "@/lib/app-context";
 import {
   Code,
@@ -136,6 +137,11 @@ export function Services() {
                 </div>
               </Reveal>
             ))}
+          </div>
+
+          {/* Real Work & Past Deliveries */}
+          <div className="mt-20 border-t border-border/70 pt-16">
+            <ProjectsShowcase />
           </div>
 
           {/* Inquiry Banner */}

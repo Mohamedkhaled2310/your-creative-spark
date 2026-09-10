@@ -47,8 +47,8 @@ export function SiteHeader() {
           {/* Logo */}
           <Link to="/" className="group flex items-center gap-2.5">
             <img
-              src="/logo-cropped.png"
-              alt="DevAura Tech"
+              src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+              alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
               className="brand-logo-cropped h-8 md:h-9 w-auto"
             />
           </Link>

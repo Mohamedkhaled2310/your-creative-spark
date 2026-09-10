@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { Marquee } from "@/components/site/Marquee";
 import { buttonClass } from "@/components/site/Button";
+import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { useApp } from "@/lib/app-context";
 import { techStackList } from "@/lib/translations";
 import {
@@ -268,6 +269,11 @@ function Home() {
               {dir === "rtl" ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
             </Link>
           </div>
+        </Section>
+
+        {/* Real Projects & Services Showcase */}
+        <Section className="py-16 md:py-24 border-t border-border/70 bg-surface/20">
+          <ProjectsShowcase />
         </Section>
 
         {/* Why Choose Us */}
