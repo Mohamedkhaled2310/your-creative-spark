@@ -99,7 +99,7 @@ export function Contact() {
                   {t.contactPage.consultCardBody}
                 </p>
                 <a
-                  href="mailto:contact@devaura.pro?subject=Free%20Consultation%20Request"
+                  href="mailto:info@devaura.tech?subject=Free%20Consultation%20Request"
                   className={buttonClass("outline", "mt-5 w-full justify-center text-xs py-2.5")}
                 >
                   <Clock className="h-3.5 w-3.5 me-2" />
@@ -128,11 +128,11 @@ export function Contact() {
                 </p>
                 <div className="mt-4 flex flex-col gap-3">
                   <a
-                    href="mailto:contact@devaura.pro"
+                    href="mailto:info@devaura.tech"
                     className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent hover:underline"
                   >
                     <Mail className="h-3.5 w-3.5" />
-                    <span>contact@devaura.pro</span>
+                    <span>info@devaura.tech</span>
                   </a>
 
                   <div className="flex items-center gap-3 pt-2 border-t border-border/60">

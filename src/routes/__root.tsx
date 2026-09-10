@@ -160,7 +160,7 @@ function RootShell({ children }: { children: ReactNode }) {
               ],
               "contactPoint": {
                 "@type": "ContactPoint",
-                "email": "contact@devaura.pro",
+                "email": "info@devaura.tech",
                 "contactType": "customer service",
                 "availableLanguage": ["Arabic", "English"]
               },

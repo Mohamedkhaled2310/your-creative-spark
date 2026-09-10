@@ -56,10 +56,10 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
             <li>
               <a
-                href="mailto:contact@devaura.pro"
+                href="mailto:info@devaura.tech"
                 className="transition-colors hover:text-foreground"
               >
-                contact@devaura.pro
+                info@devaura.tech
               </a>
             </li>
             <li className="text-xs text-muted-foreground">
