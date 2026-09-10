@@ -3,8 +3,8 @@ import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tan
 import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as clsx } from "../_libs/clsx.mjs";
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
-import { S as ArrowLeft, i as Sun, l as Moon, n as X, p as Globe, u as Menu, x as ArrowRight } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/Section-DlLwUCr0.js
+import { C as ArrowRight, h as Facebook, i as Sun, l as Moon, m as Globe, n as X, p as Instagram, u as Menu, w as ArrowLeft } from "../_libs/lucide-react.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/Section-D_laYPVy.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var translations = {
@@ -580,56 +580,55 @@ var techStackList = [
 var AppContext = (0, import_react.createContext)(void 0);
 var LANG_STORAGE_KEY = "devaura_lang";
 var THEME_STORAGE_KEY = "devaura_theme";
+/**
+* Read initial values synchronously from the DOM attributes that were already
+* set by the inline <script> in __root.tsx (runs before React hydration).
+* This guarantees the first React render matches the server HTML and avoids
+* hydration mismatches.
+*/
+function getInitialLang() {
+	if (typeof document === "undefined") return "ar";
+	const attr = document.documentElement.getAttribute("lang");
+	if (attr === "en" || attr === "ar") return attr;
+	return "ar";
+}
+function getInitialTheme() {
+	if (typeof document === "undefined") return "dark";
+	const attr = document.documentElement.getAttribute("data-theme");
+	if (attr === "light" || attr === "dark") return attr;
+	return "dark";
+}
 function AppProvider({ children }) {
-	const [lang, setLangState] = (0, import_react.useState)("ar");
-	const [theme, setThemeState] = (0, import_react.useState)("dark");
-	const [mounted, setMounted] = (0, import_react.useState)(false);
-	(0, import_react.useEffect)(() => {
-		const storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-		if (storedLang && (storedLang === "ar" || storedLang === "en")) setLangState(storedLang);
-		else if ((navigator.language?.toLowerCase() || "").startsWith("en")) setLangState("en");
-		else setLangState("ar");
-		const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-		if (storedTheme && (storedTheme === "dark" || storedTheme === "light")) setThemeState(storedTheme);
-		else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) setThemeState("light");
-		else setThemeState("dark");
-		setMounted(true);
-	}, []);
+	const [lang, setLangState] = (0, import_react.useState)(getInitialLang);
+	const [theme, setThemeState] = (0, import_react.useState)(getInitialTheme);
 	(0, import_react.useEffect)(() => {
 		if (typeof document === "undefined") return;
 		const root = document.documentElement;
 		root.setAttribute("lang", lang);
 		root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-		if (lang === "ar") root.classList.add("font-arabic");
-		else root.classList.remove("font-arabic");
-		if (mounted) localStorage.setItem(LANG_STORAGE_KEY, lang);
-	}, [lang, mounted]);
+		try {
+			localStorage.setItem(LANG_STORAGE_KEY, lang);
+		} catch {}
+	}, [lang]);
 	(0, import_react.useEffect)(() => {
 		if (typeof document === "undefined") return;
 		const root = document.documentElement;
 		if (theme === "dark") {
 			root.classList.add("dark");
 			root.classList.remove("light");
-			root.setAttribute("data-theme", "dark");
 		} else {
 			root.classList.add("light");
 			root.classList.remove("dark");
-			root.setAttribute("data-theme", "light");
 		}
-		if (mounted) localStorage.setItem(THEME_STORAGE_KEY, theme);
-	}, [theme, mounted]);
-	const setLang = (newLang) => {
-		setLangState(newLang);
-	};
-	const toggleLang = () => {
-		setLangState((prev) => prev === "ar" ? "en" : "ar");
-	};
-	const setTheme = (newTheme) => {
-		setThemeState(newTheme);
-	};
-	const toggleTheme = () => {
-		setThemeState((prev) => prev === "dark" ? "light" : "dark");
-	};
+		root.setAttribute("data-theme", theme);
+		try {
+			localStorage.setItem(THEME_STORAGE_KEY, theme);
+		} catch {}
+	}, [theme]);
+	const setLang = (newLang) => setLangState(newLang);
+	const toggleLang = () => setLangState((prev) => prev === "ar" ? "en" : "ar");
+	const setTheme = (newTheme) => setThemeState(newTheme);
+	const toggleTheme = () => setThemeState((prev) => prev === "dark" ? "light" : "dark");
 	const dir = lang === "ar" ? "rtl" : "ltr";
 	const t = translations[lang];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppContext.Provider, {
@@ -840,20 +839,41 @@ function SiteFooter() {
 						}) })
 					]
 				})] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-					className: "text-sm font-semibold text-foreground",
-					children: t.footer.contactHeading
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
-					className: "mt-4 space-y-2.5 text-sm text-muted-foreground",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-						href: "mailto:contact@devaura.pro",
-						className: "transition-colors hover:text-foreground",
-						children: "contact@devaura.pro"
-					}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
-						className: "text-xs text-muted-foreground",
-						children: t.footer.locations
-					})]
-				})] })
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+						className: "text-sm font-semibold text-foreground",
+						children: t.footer.contactHeading
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+						className: "mt-4 space-y-2.5 text-sm text-muted-foreground",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							href: "mailto:contact@devaura.pro",
+							className: "transition-colors hover:text-foreground",
+							children: "contact@devaura.pro"
+						}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+							className: "text-xs text-muted-foreground",
+							children: t.footer.locations
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mt-5 flex items-center gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							href: "https://www.instagram.com/devaura_tech/",
+							target: "_blank",
+							rel: "noopener noreferrer",
+							"aria-label": "DevAura Instagram",
+							className: "flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Instagram, { className: "h-4 w-4" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							href: "https://www.facebook.com/profile.php?id=61594002371543",
+							target: "_blank",
+							rel: "noopener noreferrer",
+							"aria-label": "DevAura Facebook",
+							className: "flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Facebook, { className: "h-4 w-4" })
+						})]
+					})
+				] })
 			]
 		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "border-t border-border py-6 text-center text-xs text-muted-foreground",

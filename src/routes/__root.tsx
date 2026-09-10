@@ -78,11 +78,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
+      { title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية" },
       {
         name: "description",
         content:
-          "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
+          "DevAura Tech is a specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems (ERP/CRM), AI solutions, APIs, and system integrations for businesses worldwide.",
       },
       {
         name: "keywords",
@@ -125,11 +125,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { rel: "icon", href: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "icon", href: "/logo-cropped.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/logo-cropped.png" },
     ],
   }),
   shellComponent: RootShell,

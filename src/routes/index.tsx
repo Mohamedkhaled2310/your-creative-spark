@@ -25,11 +25,11 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
+      { title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية" },
       {
         name: "description",
         content:
-          "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، والربط بين الأنظمة.",
+          "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems (ERP/CRM), AI solutions, APIs, and system integrations.",
       },
       {
         name: "keywords",

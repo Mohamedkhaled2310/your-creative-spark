@@ -23,70 +23,111 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 const LANG_STORAGE_KEY = "devaura_lang";
 const THEME_STORAGE_KEY = "devaura_theme";
 
-/**
- * Read initial values synchronously from the DOM attributes that were already
- * set by the inline <script> in __root.tsx (runs before React hydration).
- * This guarantees the first React render matches the server HTML and avoids
- * hydration mismatches.
- */
-function getInitialLang(): Language {
-  if (typeof document === "undefined") return "ar";
-  const attr = document.documentElement.getAttribute("lang");
-  if (attr === "en" || attr === "ar") return attr;
-  return "ar";
-}
-
-function getInitialTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") return attr;
-  return "dark";
-}
-
 export function AppProvider({ children }: { children: ReactNode }) {
-  // Initialize directly from the DOM so server HTML == first client render
-  const [lang, setLangState] = useState<Language>(getInitialLang);
-  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
+  const [lang, setLangState] = useState<Language>("ar");
+  const [theme, setThemeState] = useState<Theme>("dark");
+  const [mounted, setMounted] = useState(false);
 
-  // Sync lang → DOM + localStorage after every change
+  useEffect(() => {
+    // Read stored language
+    const storedLang = localStorage.getItem(LANG_STORAGE_KEY) as Language | null;
+    if (storedLang && (storedLang === "ar" || storedLang === "en")) {
+      setLangState(storedLang);
+    } else {
+      // Default to Arabic or browser language if Arabic
+      const browserLang = navigator.language?.toLowerCase() || "";
+      if (browserLang.startsWith("en")) {
+        setLangState("en");
+      } else {
+        setLangState("ar");
+      }
+    }
+
+    // Read stored theme
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
+    if (storedTheme && (storedTheme === "dark" || storedTheme === "light")) {
+      setThemeState(storedTheme);
+    } else if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: light)").matches
+    ) {
+      setThemeState("light");
+    } else {
+      setThemeState("dark");
+    }
+
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
+
+    // Apply language and direction
     root.setAttribute("lang", lang);
     root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
-    } catch {}
-  }, [lang]);
+    if (lang === "ar") {
+      root.classList.add("font-arabic");
+    } else {
+      root.classList.remove("font-arabic");
+    }
 
-  // Sync theme → DOM + localStorage after every change
+    if (mounted) {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+    }
+  }, [lang, mounted]);
+
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
+
+    // Apply theme
     if (theme === "dark") {
       root.classList.add("dark");
       root.classList.remove("light");
+      root.setAttribute("data-theme", "dark");
     } else {
       root.classList.add("light");
       root.classList.remove("dark");
+      root.setAttribute("data-theme", "light");
     }
-    root.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {}
-  }, [theme]);
 
-  const setLang = (newLang: Language) => setLangState(newLang);
-  const toggleLang = () => setLangState((prev) => (prev === "ar" ? "en" : "ar"));
-  const setTheme = (newTheme: Theme) => setThemeState(newTheme);
-  const toggleTheme = () => setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+    if (mounted) {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
+  }, [theme, mounted]);
+
+  const setLang = (newLang: Language) => {
+    setLangState(newLang);
+  };
+
+  const toggleLang = () => {
+    setLangState((prev) => (prev === "ar" ? "en" : "ar"));
+  };
+
+  const setTheme = (newTheme: Theme) => {
+    setThemeState(newTheme);
+  };
+
+  const toggleTheme = () => {
+    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   const dir = lang === "ar" ? "rtl" : "ltr";
   const t = translations[lang];
 
   return (
     <AppContext.Provider
-      value={{ lang, dir, theme, t, setLang, toggleLang, setTheme, toggleTheme }}
+      value={{
+        lang,
+        dir,
+        theme,
+        t,
+        setLang,
+        toggleLang,
+        setTheme,
+        toggleTheme,
+      }}
     >
       {children}
     </AppContext.Provider>

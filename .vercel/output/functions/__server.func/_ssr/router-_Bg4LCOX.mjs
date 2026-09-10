@@ -1,13 +1,13 @@
 import { r as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
 import { c as HeadContent, d as Outlet, f as lazyRouteComponent, g as useRouter, h as Link, m as createRootRouteWithContext, p as createFileRoute, s as Scripts, u as createRouter } from "../_libs/@tanstack/react-router+[...].mjs";
-import { S as ArrowLeft, _ as Cloud, a as Sparkles, b as Calendar, c as Palette, d as Mail, f as Layers, g as Code, h as Compass, m as Cpu, r as Target, s as Send, t as Zap, v as Clock, x as ArrowRight, y as CircleCheck } from "../_libs/lucide-react.mjs";
-import { a as SiteFooter, i as SectionHeading, l as useApp, n as Reveal, o as SiteHeader, r as Section, s as buttonClass, t as AppProvider } from "./Section-DlLwUCr0.mjs";
+import { C as ArrowRight, S as Calendar, _ as Compass, a as Sparkles, b as Clock, c as Palette, d as Mail, f as Layers, g as Cpu, h as Facebook, p as Instagram, r as Target, s as Send, t as Zap, v as Code, w as ArrowLeft, x as CircleCheck, y as Cloud } from "../_libs/lucide-react.mjs";
+import { a as SiteFooter, i as SectionHeading, l as useApp, n as Reveal, o as SiteHeader, r as Section, s as buttonClass, t as AppProvider } from "./Section-D_laYPVy.mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-zXM5Jm8q.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-_Bg4LCOX.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-DAk2RPVE.css";
+var styles_default = "/assets/styles-CT9jmPbY.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -103,18 +103,30 @@ var Route$4 = createRootRouteWithContext()({
 				name: "viewport",
 				content: "width=device-width, initial-scale=1"
 			},
-			{ title: "Devaura — Modern Software House & Digital Solutions" },
+			{ title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
 			{
 				name: "description",
-				content: "Devaura is a software house specialized in building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI-powered solutions, and system integrations."
+				content: "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs."
+			},
+			{
+				name: "keywords",
+				content: "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech"
 			},
 			{
 				name: "author",
-				content: "Devaura"
+				content: "DevAura Tech"
+			},
+			{
+				name: "robots",
+				content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+			},
+			{
+				property: "og:site_name",
+				content: "DevAura Tech"
 			},
 			{
 				property: "og:title",
-				content: "Devaura — Software House & Digital Solutions"
+				content: "DevAura Tech — Software House & Digital Solutions"
 			},
 			{
 				property: "og:description",
@@ -125,11 +137,47 @@ var Route$4 = createRootRouteWithContext()({
 				content: "website"
 			},
 			{
+				property: "og:url",
+				content: "https://devaura.pro/"
+			},
+			{
+				property: "og:image",
+				content: "https://devaura.pro/logo-full.png"
+			},
+			{
+				property: "og:image:alt",
+				content: "DevAura Tech — Ideas to Code to Real Solutions"
+			},
+			{
+				property: "og:locale",
+				content: "ar_AR"
+			},
+			{
+				property: "og:locale:alternate",
+				content: "en_US"
+			},
+			{
 				name: "twitter:card",
 				content: "summary_large_image"
+			},
+			{
+				name: "twitter:title",
+				content: "DevAura Tech — Software House & Digital Solutions"
+			},
+			{
+				name: "twitter:description",
+				content: "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions."
+			},
+			{
+				name: "twitter:image",
+				content: "https://devaura.pro/logo-full.png"
 			}
 		],
 		links: [
+			{
+				rel: "canonical",
+				href: "https://devaura.pro/"
+			},
 			{
 				rel: "preconnect",
 				href: "https://fonts.googleapis.com"
@@ -149,17 +197,30 @@ var Route$4 = createRootRouteWithContext()({
 			},
 			{
 				rel: "icon",
+				href: "/favicon.png",
+				type: "image/png"
+			},
+			{
+				rel: "icon",
+				href: "/favicon-32x32.png",
+				type: "image/png",
+				sizes: "32x32"
+			},
+			{
+				rel: "icon",
+				href: "/favicon-16x16.png",
+				type: "image/png",
+				sizes: "16x16"
+			},
+			{
+				rel: "icon",
 				href: "/favicon.ico",
 				sizes: "any"
 			},
 			{
-				rel: "icon",
-				href: "/logo-cropped.png",
-				type: "image/png"
-			},
-			{
 				rel: "apple-touch-icon",
-				href: "/logo-cropped.png"
+				href: "/apple-touch-icon.png",
+				sizes: "180x180"
 			}
 		]
 	}),
@@ -173,7 +234,39 @@ function RootShell({ children }) {
 		lang: "ar",
 		dir: "rtl",
 		className: "dark",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("head", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", { dangerouslySetInnerHTML: { __html: `
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("head", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", {
+				type: "application/ld+json",
+				dangerouslySetInnerHTML: { __html: JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "Organization",
+					"name": "DevAura Tech",
+					"alternateName": ["DevAura", "ديف أورا"],
+					"url": "https://devaura.pro",
+					"logo": "https://devaura.pro/logo-full.png",
+					"image": "https://devaura.pro/logo-full.png",
+					"description": "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, APIs, and system integrations.",
+					"sameAs": ["https://www.instagram.com/devaura_tech/", "https://www.facebook.com/profile.php?id=61594002371543"],
+					"contactPoint": {
+						"@type": "ContactPoint",
+						"email": "contact@devaura.pro",
+						"contactType": "customer service",
+						"availableLanguage": ["Arabic", "English"]
+					},
+					"knowsAbout": [
+						"Software Development",
+						"Web Application Development",
+						"Mobile App Development",
+						"AI Solutions",
+						"Custom Business Systems",
+						"ERP Software",
+						"Cloud Architecture",
+						"API Integrations"
+					]
+				}) }
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("script", { dangerouslySetInnerHTML: { __html: `
               try {
                 const storedLang = localStorage.getItem('devaura_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'ar');
                 const storedTheme = localStorage.getItem('devaura_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
@@ -188,7 +281,8 @@ function RootShell({ children }) {
                   document.documentElement.classList.remove('dark');
                 }
               } catch (e) {}
-            ` } })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
+            ` } })
+		] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [children, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})] })]
 	});
 }
 function RootComponent() {
@@ -198,17 +292,21 @@ function RootComponent() {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) })
 	});
 }
-var $$splitComponentImporter = () => import("./routes-C9pBF9OO.mjs");
+var $$splitComponentImporter = () => import("./routes-CcxF6IWn.mjs");
 var Route$3 = createFileRoute("/")({
 	head: () => ({ meta: [
-		{ title: "Devaura — Modern Software House & Digital Solutions" },
+		{ title: "ديف أورا — بيت برمجيات وتطوير حلول رقمية حديثة" },
 		{
 			name: "description",
-			content: "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, and system integrations."
+			content: "بيت برمجيات متخصص في بناء وتطوير الحلول الرقمية الحديثة: تطبيقات الويب والموبايل، الأنظمة الإدارية المخصصة ERP، حلول الذكاء الاصطناعي، والربط بين الأنظمة."
+		},
+		{
+			name: "keywords",
+			content: "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech"
 		},
 		{
 			property: "og:title",
-			content: "Devaura — Software House & Digital Solutions"
+			content: "DevAura Tech — Software House & Digital Solutions"
 		},
 		{
 			property: "og:description",
@@ -219,22 +317,46 @@ var Route$3 = createFileRoute("/")({
 			content: "website"
 		},
 		{
+			property: "og:url",
+			content: "https://devaura.pro/"
+		},
+		{
+			property: "og:image",
+			content: "https://devaura.pro/logo-full.png"
+		},
+		{
 			name: "twitter:card",
 			content: "summary_large_image"
+		},
+		{
+			name: "twitter:title",
+			content: "DevAura Tech — Software House & Digital Solutions"
+		},
+		{
+			name: "twitter:description",
+			content: "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions."
+		},
+		{
+			name: "twitter:image",
+			content: "https://devaura.pro/logo-full.png"
 		}
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter, "component")
 });
 var Route$2 = createFileRoute("/about")({
 	head: () => ({ meta: [
-		{ title: "About Devaura — Modern Software House & Digital Innovation" },
+		{ title: "About DevAura Tech — Software House, Mission & Principles | من نحن" },
 		{
 			name: "description",
-			content: "Devaura is a software house specialized in building modern, scalable, and reliable digital solutions: web & mobile applications, custom business systems, AI solutions, and system integrations."
+			content: "Learn about DevAura Tech: We transform client needs into modern, high-quality software solutions, web & mobile applications, AI solutions, and enterprise systems."
+		},
+		{
+			name: "keywords",
+			content: "about DevAura Tech, software company profile, software engineering team, digital agency, custom coding, software developers, عن ديف أورا, فريق برمجة, شركة برمجيات, تطوير حلول رقمية"
 		},
 		{
 			property: "og:title",
-			content: "About Devaura — Software House"
+			content: "About DevAura Tech — Software House & Digital Innovation"
 		},
 		{
 			property: "og:description",
@@ -243,6 +365,14 @@ var Route$2 = createFileRoute("/about")({
 		{
 			property: "og:type",
 			content: "website"
+		},
+		{
+			property: "og:url",
+			content: "https://devaura.pro/about"
+		},
+		{
+			property: "og:image",
+			content: "https://devaura.pro/logo-full.png"
 		},
 		{
 			name: "twitter:card",
@@ -406,14 +536,18 @@ function About() {
 }
 var Route$1 = createFileRoute("/contact")({
 	head: () => ({ meta: [
-		{ title: "Contact Devaura — Start Your Project & Book Consultation" },
+		{ title: "Contact DevAura Tech — Start Your Software Project | تواصل معنا" },
 		{
 			name: "description",
-			content: "Get in touch with Devaura software house. Book a free project consultation or discuss your software requirements with our expert team."
+			content: "Get in touch with DevAura Tech software house. Book a free project consultation or discuss your custom software requirements with our expert team."
+		},
+		{
+			name: "keywords",
+			content: "contact software house, hire developers, book software consultation, software project quote, custom software developers, تواصل مع شركة برمجة, طلب استشارة برمجية, طلب عرض سعر برمجيات"
 		},
 		{
 			property: "og:title",
-			content: "Contact Devaura — Software House"
+			content: "Contact DevAura Tech — Software House"
 		},
 		{
 			property: "og:description",
@@ -422,6 +556,14 @@ var Route$1 = createFileRoute("/contact")({
 		{
 			property: "og:type",
 			content: "website"
+		},
+		{
+			property: "og:url",
+			content: "https://devaura.pro/contact"
+		},
+		{
+			property: "og:image",
+			content: "https://devaura.pro/logo-full.png"
 		},
 		{
 			name: "twitter:card",
@@ -519,10 +661,28 @@ function Contact() {
 											className: "mt-1.5 text-xs text-muted-foreground leading-relaxed",
 											children: t.contactPage.directCardBody
 										}),
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-											href: "mailto:contact@devaura.pro",
-											className: "mt-4 inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent hover:underline",
-											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "contact@devaura.pro" })
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-4 flex flex-col gap-3",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+												href: "mailto:contact@devaura.pro",
+												className: "inline-flex items-center gap-2 font-mono text-xs font-semibold text-accent hover:underline",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mail, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "contact@devaura.pro" })]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-3 pt-2 border-t border-border/60",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+													href: "https://www.instagram.com/devaura_tech/",
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Instagram, { className: "h-3.5 w-3.5 text-accent" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Instagram" })]
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+													href: "https://www.facebook.com/profile.php?id=61594002371543",
+													target: "_blank",
+													rel: "noopener noreferrer",
+													className: "flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Facebook, { className: "h-3.5 w-3.5 text-accent" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Facebook" })]
+												})]
+											})]
 										})
 									]
 								})
@@ -677,22 +837,34 @@ function Contact() {
 }
 var Route = createFileRoute("/services")({
 	head: () => ({ meta: [
-		{ title: "Services — Software Development & Digital Solutions | Devaura" },
+		{ title: "Software Services — Web, Mobile, AI & Custom Systems | DevAura Tech" },
 		{
 			name: "description",
-			content: "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations."
+			content: "Explore DevAura Tech services: Web & Mobile Application Development, Custom ERP/CRM Business Systems, AI Solutions & LLM Agents, API Integrations, and Cloud Architecture."
+		},
+		{
+			name: "keywords",
+			content: "web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي"
 		},
 		{
 			property: "og:title",
-			content: "Devaura Services — Software House"
+			content: "Software Services — DevAura Tech"
 		},
 		{
 			property: "og:description",
-			content: "Modern software development services including web and mobile applications, custom business systems, AI-powered solutions, APIs, and system integrations."
+			content: "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations."
 		},
 		{
 			property: "og:type",
 			content: "website"
+		},
+		{
+			property: "og:url",
+			content: "https://devaura.pro/services"
+		},
+		{
+			property: "og:image",
+			content: "https://devaura.pro/logo-full.png"
 		},
 		{
 			name: "twitter:card",
@@ -747,7 +919,7 @@ function Services() {
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "grid gap-6 md:grid-cols-2 lg:grid-cols-3",
 						children: t.servicesSection.cards.map((s, i) => {
-							const IconComp = serviceIcons[i % serviceIcons.length];
+							const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Reveal, {
 								delay: i % 3 * 110,
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {

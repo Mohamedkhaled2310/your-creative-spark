@@ -1,8 +1,8 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { h as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { S as ArrowLeft, _ as Cloud, a as Sparkles, c as Palette, f as Layers, g as Code, m as Cpu, o as ShieldCheck, t as Zap, x as ArrowRight, y as CircleCheck } from "../_libs/lucide-react.mjs";
-import { a as SiteFooter, c as techStackList, i as SectionHeading, l as useApp, n as Reveal, o as SiteHeader, r as Section, s as buttonClass } from "./Section-DlLwUCr0.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-C9pBF9OO.js
+import { C as ArrowRight, a as Sparkles, c as Palette, f as Layers, g as Cpu, o as ShieldCheck, t as Zap, v as Code, w as ArrowLeft, x as CircleCheck, y as Cloud } from "../_libs/lucide-react.mjs";
+import { a as SiteFooter, c as techStackList, i as SectionHeading, l as useApp, n as Reveal, o as SiteHeader, r as Section, s as buttonClass } from "./Section-D_laYPVy.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CcxF6IWn.js
 var import_jsx_runtime = require_jsx_runtime();
 function Marquee({ items }) {
 	const doubled = [...items, ...items];
@@ -211,7 +211,7 @@ function Home() {
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3",
 							children: t.servicesSection.cards.map((s, i) => {
-								const IconComp = serviceIcons[i % serviceIcons.length];
+								const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
 								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Reveal, {
 									delay: i % 3 * 110,
 									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
