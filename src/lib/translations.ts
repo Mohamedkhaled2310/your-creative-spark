@@ -251,7 +251,7 @@ export const translations = {
       servicesHeading: "Services",
       contactHeading: "Contact",
       rights: "All rights reserved.",
-      locations: "Cairo",
+      locations: "Cairo, Egypt",
     },
   },
   ar: {
