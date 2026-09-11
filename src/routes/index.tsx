@@ -44,8 +44,8 @@ export const Route = createFileRoute("/")({
           "End-to-end software development: Web & mobile applications, custom business systems, AI solutions, APIs, and system integrations.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.pro/" },
-      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
+      { property: "og:url", content: "https://devaura.tech/" },
+      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "DevAura Tech — Software House & Digital Solutions" },
       {
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/")({
         content:
           "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.pro/logo-full.png" },
+      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
     ],
   }),
   component: Home,

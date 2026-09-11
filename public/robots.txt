@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devaura.pro/sitemap.xml
+Sitemap: https://devaura.tech/sitemap.xml

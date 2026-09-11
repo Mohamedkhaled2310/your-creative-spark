@@ -99,8 +99,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "End-to-end software development: Web & mobile applications, custom business systems, AI solutions, APIs, and system integrations.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.pro/" },
-      { property: "og:image", content: "https://devaura.pro/logo-full.png" },
+      { property: "og:url", content: "https://devaura.tech/" },
+      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
       { property: "og:image:alt", content: "DevAura Tech — Ideas to Code to Real Solutions" },
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
@@ -111,10 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.pro/logo-full.png" },
+      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://devaura.pro/" },
+      { rel: "canonical", href: "https://devaura.tech/" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -149,9 +149,9 @@ function RootShell({ children }: { children: ReactNode }) {
               "@type": "Organization",
               "name": "DevAura Tech",
               "alternateName": ["DevAura", "ديف أورا"],
-              "url": "https://devaura.pro",
-              "logo": "https://devaura.pro/logo-full.png",
-              "image": "https://devaura.pro/logo-full.png",
+              "url": "https://devaura.tech",
+              "logo": "https://devaura.tech/logo-full.png",
+              "image": "https://devaura.tech/logo-full.png",
               "description":
                 "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, APIs, and system integrations.",
               "sameAs": [
