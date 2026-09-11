@@ -503,7 +503,7 @@ export const translations = {
       servicesHeading: "الخدمات",
       contactHeading: "تواصل معنا",
       rights: "جميع الحقوق محفوظة.",
-      locations: "دبي · الرياض · القاهرة · تونس",
+      locations: "القاهرة, مصر",
     },
   },
 };
