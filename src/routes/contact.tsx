@@ -135,6 +135,18 @@ export function Contact() {
                     <span>info@devaura.tech</span>
                   </a>
 
+                  <a
+                    href="https://wa.me/201062437507"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-emerald-400 hover:underline"
+                  >
+                    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">
+                      ✆
+                    </span>
+                    <span>+20 106 243 7507</span>
+                  </a>
+
                   <div className="flex items-center gap-3 pt-2 border-t border-border/60">
                     <a
                       href="https://www.instagram.com/devaura_tech/"

@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppProvider } from "../lib/app-context";
+import { WhatsAppButton } from "../components/site/WhatsAppButton";
 
 function NotFoundComponent() {
   return (
@@ -162,6 +163,7 @@ function RootShell({ children }: { children: ReactNode }) {
               ],
               "contactPoint": {
                 "@type": "ContactPoint",
+                "telephone": "+201062437507",
                 "email": "info@devaura.tech",
                 "contactType": "customer service",
                 "availableLanguage": ["Arabic", "English"]
@@ -215,6 +217,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AppProvider>
         <Outlet />
+        <WhatsAppButton />
       </AppProvider>
     </QueryClientProvider>
   );
