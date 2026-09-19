@@ -98,13 +98,14 @@ export function About() {
                   </div>
                   <div className="relative aspect-video overflow-hidden bg-surface">
                     <img
-                      src="/projects-files/Screenshot 2026-05-10 062640.png"
+                      src="/about-1.webp"
                       alt={
                         lang === "ar"
                           ? "منصات ومواقع المؤسسات — ديف أورا تيك"
                           : "Enterprise & Web Platforms — DevAura Tech"
                       }
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      loading="lazy"
                     />
                   </div>
                   <div className="p-4 sm:p-5">
@@ -135,13 +136,14 @@ export function About() {
                   </div>
                   <div className="relative aspect-video overflow-hidden bg-surface">
                     <img
-                      src="/projects-files/Screenshot 2026-05-01 021848.png"
+                      src="/about-2.webp"
                       alt={
                         lang === "ar"
                           ? "أنظمة الذكاء الاصطناعي — ديف أورا تيك"
                           : "AI & Machine Learning Solutions — DevAura Tech"
                       }
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                      loading="lazy"
                     />
                   </div>
                   <div className="p-4 sm:p-5">
