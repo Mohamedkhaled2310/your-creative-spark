@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { buttonClass } from "./Button";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/lib/app-context";
+import { getLogoPath } from "@/lib/translations";
 import { Sun, Moon, Globe, Menu, X, ArrowRight, ArrowLeft } from "lucide-react";
 
 export function SiteHeader() {
@@ -47,7 +48,7 @@ export function SiteHeader() {
           {/* Logo */}
           <Link to="/" className="group flex items-center gap-2.5">
             <img
-              src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+              src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
               className="brand-logo-cropped h-8 md:h-9 w-auto"
             />

@@ -7,7 +7,7 @@ import { Marquee } from "@/components/site/Marquee";
 import { buttonClass } from "@/components/site/Button";
 import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { useApp } from "@/lib/app-context";
-import { techStackList } from "@/lib/translations";
+import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
   Code,
   Smartphone,
@@ -26,7 +26,9 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية" },
+      {
+        title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+      },
       {
         name: "description",
         content:
@@ -35,7 +37,11 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech",
+          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, " +
+          SEO_KEYWORDS.en +
+          ", شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech, " +
+          SEO_KEYWORDS.ar +
+          ", تيك توك, تسويق تيك توك, مؤثر تيك توك, TikTok, TikTok marketing, TikTok content, TikTok video",
       },
       { property: "og:title", content: "DevAura Tech — Software House & Digital Solutions" },
       {
@@ -45,7 +51,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/logo-en-light.webp" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "DevAura Tech — Software House & Digital Solutions" },
       {
@@ -53,7 +59,7 @@ export const Route = createFileRoute("/")({
         content:
           "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
+      { name: "twitter:image", content: "https://devaura.tech/logo-en-light.webp" },
     ],
   }),
   component: Home,
@@ -62,7 +68,7 @@ export const Route = createFileRoute("/")({
 const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette];
 
 function Home() {
-  const { t, dir, lang } = useApp();
+  const { t, dir, lang, theme } = useApp();
 
   return (
     <div className="min-h-screen">
@@ -147,9 +153,7 @@ function Home() {
         {/* Tech Marquee */}
         <div className="border-y border-border bg-surface/30 py-7">
           <div className="mx-auto max-w-6xl px-6">
-            <p className="eyebrow mb-5 text-center text-xs font-semibold">
-              {t.techMarquee.label}
-            </p>
+            <p className="eyebrow mb-5 text-center text-xs font-semibold">{t.techMarquee.label}</p>
             <Marquee items={techStackList} />
           </div>
         </div>
@@ -169,7 +173,7 @@ function Home() {
               <div className="card-pro p-7 md:p-8 flex flex-col justify-between">
                 <div className="mb-6 flex items-center justify-between border-b border-border/80 pb-5">
                   <img
-                    src="/logo-full.png"
+                    src={getLogoPath(lang, theme, "full")}
                     alt="DevAura Tech — Ideas to Code to Real Solutions"
                     className="brand-logo-full h-16 w-auto"
                   />
@@ -213,12 +217,8 @@ function Home() {
                     >
                       {a.tag}
                     </span>
-                    <h3 className="mt-5 text-lg font-bold text-foreground">
-                      {a.title}
-                    </h3>
-                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                      {a.body}
-                    </p>
+                    <h3 className="mt-5 text-lg font-bold text-foreground">{a.title}</h3>
+                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{a.body}</p>
                   </div>
                 </article>
               </Reveal>
@@ -244,9 +244,7 @@ function Home() {
                         <IconComp className="h-6 w-6" />
                       </div>
                       <h3 className="mt-5 text-lg font-bold text-foreground">{s.title}</h3>
-                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                        {s.body}
-                      </p>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
                     </div>
 
                     <ul className="mt-6 space-y-2 border-t border-border/80 pt-5 text-xs text-muted-foreground">
@@ -265,8 +263,14 @@ function Home() {
 
           <div className="mt-12 text-center">
             <Link to="/services" className={buttonClass("outline", "px-7 py-3")}>
-              <span>{lang === "ar" ? "عرض كافة الخدمات والتفاصيل" : "View All Services & Details"}</span>
-              {dir === "rtl" ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+              <span>
+                {lang === "ar" ? "عرض كافة الخدمات والتفاصيل" : "View All Services & Details"}
+              </span>
+              {dir === "rtl" ? (
+                <ArrowLeft className="h-4 w-4" />
+              ) : (
+                <ArrowRight className="h-4 w-4" />
+              )}
             </Link>
           </div>
         </Section>
@@ -288,12 +292,8 @@ function Home() {
               <Reveal key={c.title} delay={i * 140}>
                 <div className="card-pro h-full p-8">
                   <span className="font-mono text-sm font-bold text-primary">{c.number}</span>
-                  <h3 className="mt-3 text-xl font-bold text-foreground">
-                    {c.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    {c.body}
-                  </p>
+                  <h3 className="mt-3 text-xl font-bold text-foreground">{c.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.body}</p>
                   <ul className="mt-6 space-y-2.5 text-sm text-muted-foreground">
                     {c.points.map((p) => (
                       <li key={p} className="flex items-center gap-2.5">
@@ -319,15 +319,9 @@ function Home() {
             {t.process.steps.map((st, i) => (
               <Reveal key={st.step} delay={i * 100}>
                 <div className="card-pro h-full p-6">
-                  <span className="font-mono text-xs font-bold text-accent">
-                    {st.step}.
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-foreground">
-                    {st.title}
-                  </h3>
-                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                    {st.body}
-                  </p>
+                  <span className="font-mono text-xs font-bold text-accent">{st.step}.</span>
+                  <h3 className="mt-3 text-base font-bold text-foreground">{st.title}</h3>
+                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{st.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -339,19 +333,13 @@ function Home() {
           <SectionHeading eyebrow={t.testimonial.eyebrow} title={t.testimonial.title} />
           <Reveal delay={120}>
             <figure className="card-pro mx-auto mt-12 max-w-2xl p-8 md:p-10">
-              <span className="font-display text-5xl leading-none text-primary/40">
-                &ldquo;
-              </span>
+              <span className="font-display text-5xl leading-none text-primary/40">&ldquo;</span>
               <blockquote className="mt-3 text-base font-medium text-foreground leading-relaxed">
                 {t.testimonial.quote}
               </blockquote>
               <figcaption className="mt-8 border-t border-border pt-5">
-                <div className="text-sm font-bold text-accent">
-                  {t.testimonial.author}
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  {t.testimonial.role}
-                </div>
+                <div className="text-sm font-bold text-accent">{t.testimonial.author}</div>
+                <div className="text-xs text-muted-foreground">{t.testimonial.role}</div>
               </figcaption>
             </figure>
           </Reveal>

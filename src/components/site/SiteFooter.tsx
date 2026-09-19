@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
+import { getLogoPath } from "@/lib/translations";
 import { Instagram, Facebook } from "lucide-react";
 
 export function SiteFooter() {
-  const { t, lang } = useApp();
+  const { t, lang, theme } = useApp();
 
   return (
     <footer className="border-t border-border bg-surface/50 backdrop-blur">
@@ -11,7 +12,7 @@ export function SiteFooter() {
         <div className="md:col-span-2">
           <Link to="/" className="inline-block">
             <img
-              src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+              src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
               className="brand-logo-cropped h-9 md:h-10 w-auto object-contain"
             />
@@ -22,9 +23,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-foreground">
-            {t.footer.companyHeading}
-          </h4>
+          <h4 className="text-sm font-semibold text-foreground">{t.footer.companyHeading}</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
             <li>
               <Link to="/" className="transition-colors hover:text-foreground">
@@ -50,9 +49,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold text-foreground">
-            {t.footer.contactHeading}
-          </h4>
+          <h4 className="text-sm font-semibold text-foreground">{t.footer.contactHeading}</h4>
           <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
             <li>
               <a
@@ -62,9 +59,7 @@ export function SiteFooter() {
                 info@devaura.tech
               </a>
             </li>
-            <li className="text-xs text-muted-foreground">
-              {t.footer.locations}
-            </li>
+            <li className="text-xs text-muted-foreground">{t.footer.locations}</li>
           </ul>
 
           <div className="mt-5 flex items-center gap-3">

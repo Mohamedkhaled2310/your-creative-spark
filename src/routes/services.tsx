@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { useApp } from "@/lib/app-context";
+import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
   Code,
   Layers,
@@ -31,7 +32,10 @@ export const Route = createFileRoute("/services")({
       {
         name: "keywords",
         content:
-          "web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي",
+          "web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي, " +
+          SEO_KEYWORDS.en +
+          ", " +
+          SEO_KEYWORDS.ar,
       },
       { property: "og:title", content: "Software Services — DevAura Tech" },
       {
@@ -41,7 +45,7 @@ export const Route = createFileRoute("/services")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/services" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/logo-en-light.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -96,9 +100,7 @@ export function Services() {
                         <IconComp className="h-6 w-6" />
                       </div>
                       <h2 className="mt-6 text-xl font-bold text-foreground">{s.title}</h2>
-                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                        {s.body}
-                      </p>
+                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
                     </div>
 
                     <ul className="mt-6 space-y-2.5 border-t border-border/80 pt-5 text-xs text-muted-foreground">
@@ -127,12 +129,8 @@ export function Services() {
             {t.process.steps.map((s, i) => (
               <Reveal key={s.title} delay={i * 100}>
                 <div className="card-pro h-full p-6">
-                  <span className="font-mono text-xs font-bold text-accent">
-                    {s.step}.
-                  </span>
-                  <h3 className="mt-3 text-base font-bold text-foreground">
-                    {s.title}
-                  </h3>
+                  <span className="font-mono text-xs font-bold text-accent">{s.step}.</span>
+                  <h3 className="mt-3 text-base font-bold text-foreground">{s.title}</h3>
                   <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{s.body}</p>
                 </div>
               </Reveal>
@@ -156,7 +154,11 @@ export function Services() {
               <div className="mt-8">
                 <Link to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
                   <span>{t.servicesPage.ctaButton}</span>
-                  {dir === "rtl" ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                  {dir === "rtl" ? (
+                    <ArrowLeft className="h-4 w-4" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4" />
+                  )}
                 </Link>
               </div>
             </div>

@@ -55,7 +55,7 @@
   --popover: oklch(0.18 0.03 260);
   --popover-foreground: oklch(0.98 0.005 250);
 
-  --primary: oklch(0.60 0.23 250);
+  --primary: oklch(0.6 0.23 250);
   --primary-foreground: oklch(0.99 0.002 250);
 
   --secondary: oklch(0.23 0.035 260);
@@ -81,19 +81,12 @@
   --font-body: "DM Sans", "Cairo", "Alexandria", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --gradient-hero: radial-gradient(
-      1100px 600px at 50% -10%,
-      oklch(0.60 0.23 250 / 0.32),
-      transparent 70%
-    ),
+  --gradient-hero:
+    radial-gradient(1100px 600px at 50% -10%, oklch(0.6 0.23 250 / 0.32), transparent 70%),
     radial-gradient(700px 400px at 85% 20%, oklch(0.78 0.165 215 / 0.2), transparent 70%);
-  --gradient-cta: linear-gradient(
-    135deg,
-    oklch(0.60 0.23 250 / 0.22),
-    oklch(0.78 0.165 215 / 0.12)
-  );
+  --gradient-cta: linear-gradient(135deg, oklch(0.6 0.23 250 / 0.22), oklch(0.78 0.165 215 / 0.12));
   --grid-line: oklch(0.99 0 0 / 5%);
-  --shadow-glow: 0 18px 60px -22px oklch(0.60 0.23 250 / 0.75);
+  --shadow-glow: 0 18px 60px -22px oklch(0.6 0.23 250 / 0.75);
   --shadow-card: 0 24px 60px -40px oklch(0 0 0 / 0.9);
 }
 
@@ -120,7 +113,7 @@ html.light {
   --muted: oklch(0.94 0.01 250);
   --muted-foreground: oklch(0.46 0.03 255);
 
-  --accent: oklch(0.50 0.19 220);
+  --accent: oklch(0.5 0.19 220);
   --accent-foreground: oklch(0.99 0 0);
 
   --destructive: oklch(0.58 0.22 25);
@@ -133,17 +126,10 @@ html.light {
   --input: oklch(0.2 0.03 260 / 15%);
   --ring: oklch(0.54 0.23 250);
 
-  --gradient-hero: radial-gradient(
-      1100px 600px at 50% -10%,
-      oklch(0.54 0.23 250 / 0.14),
-      transparent 70%
-    ),
-    radial-gradient(700px 400px at 85% 20%, oklch(0.50 0.19 220 / 0.1), transparent 70%);
-  --gradient-cta: linear-gradient(
-    135deg,
-    oklch(0.54 0.23 250 / 0.1),
-    oklch(0.50 0.19 220 / 0.06)
-  );
+  --gradient-hero:
+    radial-gradient(1100px 600px at 50% -10%, oklch(0.54 0.23 250 / 0.14), transparent 70%),
+    radial-gradient(700px 400px at 85% 20%, oklch(0.5 0.19 220 / 0.1), transparent 70%);
+  --gradient-cta: linear-gradient(135deg, oklch(0.54 0.23 250 / 0.1), oklch(0.5 0.19 220 / 0.06));
   --grid-line: oklch(0.2 0.03 260 / 5%);
   --shadow-glow: 0 18px 60px -22px oklch(0.54 0.23 250 / 0.35);
   --shadow-card: 0 16px 45px -25px oklch(0.2 0.03 260 / 0.12), 0 2px 6px oklch(0.2 0.03 260 / 0.04);
@@ -172,7 +158,9 @@ html.light {
     color: var(--color-foreground);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
   h1,
@@ -189,7 +177,8 @@ html.light {
 }
 
 @utility grid-lines {
-  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
 }
@@ -210,22 +199,14 @@ html.light {
 }
 
 @utility text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    oklch(0.85 0.16 215),
-    oklch(0.64 0.24 250)
-  );
+  background-image: linear-gradient(100deg, oklch(0.85 0.16 215), oklch(0.64 0.24 250));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .light .text-gradient {
-  background-image: linear-gradient(
-    100deg,
-    oklch(0.50 0.20 220),
-    oklch(0.44 0.23 250)
-  );
+  background-image: linear-gradient(100deg, oklch(0.5 0.2 220), oklch(0.44 0.23 250));
 }
 
 /* Brand Logos */
@@ -233,28 +214,24 @@ html.light {
   height: 34px;
   width: auto;
   object-fit: contain;
-  transition: filter 0.3s ease, transform 0.3s ease;
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
 }
 
 .dark .brand-logo-cropped {
   filter: drop-shadow(0 0 8px oklch(0.78 0.148 210 / 0.25));
 }
 
-.light .brand-logo-cropped {
-  filter: invert(0.9) hue-rotate(185deg) brightness(0.85) contrast(1.4);
-}
-
 .brand-logo-full {
   object-fit: contain;
-  transition: filter 0.3s ease, transform 0.3s ease;
+  transition:
+    filter 0.3s ease,
+    transform 0.3s ease;
 }
 
 .dark .brand-logo-full {
   filter: drop-shadow(0 0 30px oklch(0.63 0.2 258 / 0.3));
-}
-
-.light .brand-logo-full {
-  filter: invert(0.9) hue-rotate(185deg) brightness(0.85) contrast(1.4);
 }
 
 /* ---------- Motion system ---------- */
@@ -284,10 +261,14 @@ html.light {
 
 @keyframes grid-pan {
   from {
-    background-position: 0 0, 0 0;
+    background-position:
+      0 0,
+      0 0;
   }
   to {
-    background-position: 72px 72px, 72px 72px;
+    background-position:
+      72px 72px,
+      72px 72px;
   }
 }
 
@@ -403,12 +384,7 @@ html.light {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(
-      100deg,
-      transparent,
-      oklch(0.99 0 0 / 0.09),
-      transparent
-    );
+    background: linear-gradient(100deg, transparent, oklch(0.99 0 0 / 0.09), transparent);
     transform: translateX(-120%);
   }
 
@@ -440,12 +416,7 @@ html.light {
     left: 10%;
     right: 10%;
     height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      oklch(0.78 0.148 210 / 0.6),
-      transparent
-    );
+    background: linear-gradient(90deg, transparent, oklch(0.78 0.148 210 / 0.6), transparent);
   }
 }
 

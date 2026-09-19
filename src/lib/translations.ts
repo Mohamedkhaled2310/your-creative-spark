@@ -1,6 +1,23 @@
 export type Language = "ar" | "en";
 export type Theme = "dark" | "light";
 
+export const SEO_KEYWORDS = {
+  en: "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, TikTok marketing, TikTok content creator, TikTok video editing, TikTok ads, TikTok growth, TikTok promotion, TikTok analytics, TikTok app development, تطوير برمجيات, programming, software developer, full-stack development, React development, Next.js, Flutter, Python, Node.js, software engineering, web developer",
+  ar: "شركة برمجة, بيت برمجيات, تطوير برمجيات مخصصة, تطوير ويب, تطبيقات موبايل, حلول ذكاء اصطناعي, أنظمة ERP, أنظمة CRM, أتمتة الأعمال, أنظمة إدارية, واجهات برمجية APIs, حلول سحابية, DevOps, برمجة, تطوير تطبيقات, حلول رقمية, تسويق تيك توك, محتوى تيك توك, تحرير فيديوهات تيك توك, إعلانات تيك توك, نمو حساب تيك توك, الترويج على تيك توك, تحليلات تيك توك, تطوير تطبيقات تيك توك, مبرمج, مطور برمجيات, تطوير مستقل, ديف أورا, DevAura Tech",
+};
+
+export function getLogoPath(
+  lang: Language,
+  theme: Theme,
+  variant: "cropped" | "full" = "cropped",
+): string {
+  const isDark = theme === "dark";
+  if (lang === "ar") {
+    return isDark ? "/logo-ar-dark-cropped.webp" : "/logo-ar-light-cropped.webp";
+  }
+  return isDark ? "/logo-en-dark.webp" : "/logo-en-light.webp";
+}
+
 export const translations = {
   en: {
     meta: {
@@ -54,7 +71,8 @@ export const translations = {
     audiences: {
       eyebrow: "Who We Work With",
       title: "Built for Businesses at Any Scale",
-      subtitle: "Whether you're starting fresh or scaling an enterprise, we engineer solutions tailored to your stage.",
+      subtitle:
+        "Whether you're starting fresh or scaling an enterprise, we engineer solutions tailored to your stage.",
       cards: [
         {
           tag: "Startups & MVPs",
@@ -84,32 +102,56 @@ export const translations = {
         {
           title: "Web & Mobile Applications",
           body: "High-performance web apps, responsive platforms, and native/cross-platform iOS & Android mobile applications crafted with modern UI/UX.",
-          features: ["Next.js & React Web Apps", "iOS & Android (Flutter/React Native)", "High performance & SEO ready"],
+          features: [
+            "Next.js & React Web Apps",
+            "iOS & Android (Flutter/React Native)",
+            "High performance & SEO ready",
+          ],
         },
         {
           title: "Custom Business Systems & ERP",
           body: "Tailor-made software to manage your operations, including ERP, CRM, inventory management, and automated business workflows.",
-          features: ["Custom workflow automation", "Role-based dashboards & analytics", "Scalable database architecture"],
+          features: [
+            "Custom workflow automation",
+            "Role-based dashboards & analytics",
+            "Scalable database architecture",
+          ],
         },
         {
           title: "AI-Powered Solutions",
           body: "Intelligent automation, custom AI agent integrations, LLM models, and predictive data solutions that give your business a competitive edge.",
-          features: ["AI workflow automation", "Smart chatbots & virtual assistants", "Data analytics & insights"],
+          features: [
+            "AI workflow automation",
+            "Smart chatbots & virtual assistants",
+            "Data analytics & insights",
+          ],
         },
         {
           title: "APIs & System Integrations",
           body: "Seamless connectivity between your existing tools, payment gateways, ERPs, and third-party software with robust, secure APIs.",
-          features: ["REST & GraphQL API design", "Payment & SMS gateways", "Legacy system modernization"],
+          features: [
+            "REST & GraphQL API design",
+            "Payment & SMS gateways",
+            "Legacy system modernization",
+          ],
         },
         {
           title: "Cloud Architecture & DevOps",
           body: "Secure, reliable, and auto-scaling cloud infrastructure on AWS, GCP, or Azure with CI/CD automation and 24/7 monitoring.",
-          features: ["Cloud migration & security", "Docker & Kubernetes setup", "Continuous delivery pipelines"],
+          features: [
+            "Cloud migration & security",
+            "Docker & Kubernetes setup",
+            "Continuous delivery pipelines",
+          ],
         },
         {
           title: "UI/UX & Product Design",
           body: "Intuitive, aesthetic, and user-centered interface designs that drive engagement, boost user retention, and ensure effortless usability.",
-          features: ["User research & wireframing", "Interactive design systems", "Conversion-focused interfaces"],
+          features: [
+            "User research & wireframing",
+            "Interactive design systems",
+            "Conversion-focused interfaces",
+          ],
         },
       ],
     },
@@ -122,13 +164,21 @@ export const translations = {
           number: "01.",
           title: "Business-Centric Approach",
           body: "We don't just write code; we deeply analyze your business model to build solutions that generate measurable ROI and streamline operations.",
-          points: ["In-depth discovery & scoping", "Process automation & efficiency", "Transparent project roadmaps"],
+          points: [
+            "In-depth discovery & scoping",
+            "Process automation & efficiency",
+            "Transparent project roadmaps",
+          ],
         },
         {
           number: "02.",
           title: "Modern Tech & Uncompromising Quality",
           body: "We use state-of-the-art tech stacks, rigorous automated testing, and security best practices so your software is fast, safe, and future-proof.",
-          points: ["Modern, maintainable codebases", "Enterprise-grade security", "High scalability & low latency"],
+          points: [
+            "Modern, maintainable codebases",
+            "Enterprise-grade security",
+            "High scalability & low latency",
+          ],
         },
       ],
     },
@@ -208,9 +258,11 @@ export const translations = {
     },
     servicesPage: {
       heroTitle: "End-to-End Software Services",
-      heroSubtitle: "Comprehensive engineering capabilities to take your business from vision to market leadership.",
+      heroSubtitle:
+        "Comprehensive engineering capabilities to take your business from vision to market leadership.",
       ctaTitle: "Need a Custom Solution for Your Business?",
-      ctaSubtitle: "Schedule a free 30-minute discovery session with our technical leads to discuss your scope and budget.",
+      ctaSubtitle:
+        "Schedule a free 30-minute discovery session with our technical leads to discuss your scope and budget.",
       ctaButton: "Get Free Consultation →",
     },
     contactPage: {
@@ -242,7 +294,8 @@ export const translations = {
       formMessageLabel: "Project Details & Goals",
       formMessagePlaceholder: "Tell us about your project, timeline, and key requirements...",
       formSubmit: "Send Project Inquiry",
-      formSuccess: "Thank you! Your message has been received. Our engineering team will review your inquiry and get back to you within 24 hours.",
+      formSuccess:
+        "Thank you! Your message has been received. Our engineering team will review your inquiry and get back to you within 24 hours.",
     },
     footer: {
       tagline:
@@ -306,7 +359,8 @@ export const translations = {
     audiences: {
       eyebrow: "الفئات التي نخدمها",
       title: "حلول مصممة لمختلف أحجام الأعمال",
-      subtitle: "سواء كنت تطلق فكرة جديدة أو تطور نظاماً قائماً لشركة كبرى، فلدينا مسار مخصص لنجاحك.",
+      subtitle:
+        "سواء كنت تطلق فكرة جديدة أو تطور نظاماً قائماً لشركة كبرى، فلدينا مسار مخصص لنجاحك.",
       cards: [
         {
           tag: "الشركات الناشئة و MVPs",
@@ -336,32 +390,56 @@ export const translations = {
         {
           title: "تطبيقات الويب والموبايل",
           body: "تطبيقات ويب متطورة وفائقة السرعة، وتطبيقات هواتف ذكية (iOS و Android) بتجربة مستخدم متميزة وأداء استثنائي.",
-          features: ["تطبيقات ويب Next.js و React", "تطبيقات هواتف (Flutter / React Native)", "سرعة فائقة وتهيئة كاملة لمحركات البحث"],
+          features: [
+            "تطبيقات ويب Next.js و React",
+            "تطبيقات هواتف (Flutter / React Native)",
+            "سرعة فائقة وتهيئة كاملة لمحركات البحث",
+          ],
         },
         {
           title: "الأنظمة الإدارية المخصصة و ERP",
           body: "برمجيات مخصصة لإدارة العمليات التشغيلية، تشمل أنظمة ERP، إدارة علاقات العملاء (CRM)، المخازن وأتمتة المهام اليومية.",
-          features: ["أتمتة مخصصة لمسارات العمل", "لوحات تحكم وتقارير متقدمة", "قواعد بيانات قابلة للتوسع والأمان"],
+          features: [
+            "أتمتة مخصصة لمسارات العمل",
+            "لوحات تحكم وتقارير متقدمة",
+            "قواعد بيانات قابلة للتوسع والأمان",
+          ],
         },
         {
           title: "حلول الذكاء الاصطناعي والأتمتة",
           body: "دمج الذكاء الاصطناعي التوليدي، الوكلاء الأذكياء (AI Agents)، وأدوات معالجة البيانات التي تمنح أعمالك ميزة تنافسية حقيقية.",
-          features: ["أتمتة ذكية للمهام المتكررة", "مساعدين ومحادثات ذكية متطورة", "تحليلات تنبؤية للبيانات والقرارات"],
+          features: [
+            "أتمتة ذكية للمهام المتكررة",
+            "مساعدين ومحادثات ذكية متطورة",
+            "تحليلات تنبؤية للبيانات والقرارات",
+          ],
         },
         {
           title: "واجهات APIs والربط بين الأنظمة",
           body: "ربط سلس وموثوق بين مختلف منصاتك وأدواتك، بوابات الدفع الإلكتروني، وأنظمة الجهات الخارجية عبر واجهات برمجية آمنة.",
-          features: ["تصميم واجهات REST و GraphQL", "بوابات الدفع والرسائل النصية", "تحديث وربط الأنظمة القديمة"],
+          features: [
+            "تصميم واجهات REST و GraphQL",
+            "بوابات الدفع والرسائل النصية",
+            "تحديث وربط الأنظمة القديمة",
+          ],
         },
         {
           title: "الحوسبة السحابية والبنية التحتية",
           body: "هندسة سحابية عالية الاستقرار على AWS و GCP و Azure مع أتمتة عمليات النشر (CI/CD) ومراقبة مستمرة للأداء.",
-          features: ["ترحيل وتأمين الأنظمة السحابية", "تهيئة Docker و Kubernetes", "خطوط نشر مستمر بدون توقف"],
+          features: [
+            "ترحيل وتأمين الأنظمة السحابية",
+            "تهيئة Docker و Kubernetes",
+            "خطوط نشر مستمر بدون توقف",
+          ],
         },
         {
           title: "تصميم تجربة وواجهة المستخدم UI/UX",
           body: "تصميم واجهات رقمية جذابة وبديهية تركز على راحة المستخدم وتضمن تحويل الزوار إلى عملاء دائمين.",
-          features: ["دراسة سلوك المستخدم وبناء النماذج", "أنظمة تصميم رقمية موحدة", "واجهات تركز على معدلات التحويل"],
+          features: [
+            "دراسة سلوك المستخدم وبناء النماذج",
+            "أنظمة تصميم رقمية موحدة",
+            "واجهات تركز على معدلات التحويل",
+          ],
         },
       ],
     },
@@ -374,13 +452,21 @@ export const translations = {
           number: "01.",
           title: "منهجية تركز على نتائج الأعمال",
           body: "لا نكتفي بكتابة الأكواد، بل نحلل نموذج عملك بدقة لبناء برمجيات تحقق عائداً حقيقياً على الاستثمار وتختصر الوقت والجهد.",
-          points: ["تحليل تفصيلي للمتطلبات", "أتمتة العمليات ورفع الإنتاجية", "خطط تنفيذ واضحة وشفافة"],
+          points: [
+            "تحليل تفصيلي للمتطلبات",
+            "أتمتة العمليات ورفع الإنتاجية",
+            "خطط تنفيذ واضحة وشفافة",
+          ],
         },
         {
           number: "02.",
           title: "تقنيات حديثة وجودة لا تقبل المساومة",
           body: "نعتمد أحدث الأطر البرمجية، واختبارات الجودة المؤتمتة، وأفضل ممارسات الأمان السيبراني لضمان برمجيات آمنة وسريعة ومستدامة.",
-          points: ["أكواد نظيفة وقابلة للتطوير المستقبلي", "أمان وحماية بمستويات مؤسسية", "أداء فائق واستجابة لحظية"],
+          points: [
+            "أكواد نظيفة وقابلة للتطوير المستقبلي",
+            "أمان وحماية بمستويات مؤسسية",
+            "أداء فائق واستجابة لحظية",
+          ],
         },
       ],
     },
@@ -462,7 +548,8 @@ export const translations = {
       heroTitle: "خدمات برمجية شاملة ومتكاملة",
       heroSubtitle: "إمكانيات تقنية متقدمة تقود فكرة مشروعك إلى الريادة في السوق.",
       ctaTitle: "هل تبحث عن نظام برمجي مخصص لشركتك؟",
-      ctaSubtitle: "احجز جلسة استشارية مجانية لمدة 30 دقيقة مع مستشارينا التقنيين لمناقشة المتطلبات والميزانية.",
+      ctaSubtitle:
+        "احجز جلسة استشارية مجانية لمدة 30 دقيقة مع مستشارينا التقنيين لمناقشة المتطلبات والميزانية.",
       ctaButton: "احصل على استشارتك المجانية ←",
     },
     contactPage: {
@@ -494,7 +581,8 @@ export const translations = {
       formMessageLabel: "تفاصيل المشروع وأهدافه",
       formMessagePlaceholder: "حدثنا عن فكرة المشروع، المتطلبات الرئيسية والجدول الزمني المتوقع...",
       formSubmit: "إرسال تفاصيل المشروع",
-      formSuccess: "شكراً لك! تم استلام رسالتك بنجاح. سيقوم فريقنا الهندسي بدراسة المتطلبات والتواصل معك خلال 24 ساعة.",
+      formSuccess:
+        "شكراً لك! تم استلام رسالتك بنجاح. سيقوم فريقنا الهندسي بدراسة المتطلبات والتواصل معك خلال 24 ساعة.",
     },
     footer: {
       tagline:

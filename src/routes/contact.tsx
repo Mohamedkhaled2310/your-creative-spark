@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
+import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
   Mail,
   Calendar,
@@ -28,17 +29,19 @@ export const Route = createFileRoute("/contact")({
       {
         name: "keywords",
         content:
-          "contact software house, hire developers, book software consultation, software project quote, custom software developers, تواصل مع شركة برمجة, طلب استشارة برمجية, طلب عرض سعر برمجيات",
+          "contact software house, hire developers, book software consultation, software project quote, custom software developers, تواصل مع شركة برمو, طلب استشارة برمجية, طلب عرض سعر برمجيات, " +
+          SEO_KEYWORDS.en +
+          ", " +
+          SEO_KEYWORDS.ar,
       },
       { property: "og:title", content: "Contact DevAura Tech — Software House" },
       {
         property: "og:description",
-        content:
-          "Book a free 30-minute discovery session with our software development experts.",
+        content: "Book a free 30-minute discovery session with our software development experts.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/contact" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/logo-en-light.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -49,7 +52,7 @@ const fieldClass =
   "mt-2 w-full rounded-xl border border-input bg-surface-2/60 px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 export function Contact() {
-  const { t, lang } = useApp();
+  const { t, lang, theme } = useApp();
   const [sent, setSent] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -112,7 +115,7 @@ export function Contact() {
               <div className="card-pro mt-5 p-7">
                 <div className="flex items-center justify-between border-b border-border/70 pb-4">
                   <img
-                    src={lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png"}
+                    src={getLogoPath(lang, theme)}
                     alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
                     className="brand-logo-cropped h-7 w-auto"
                   />
@@ -176,9 +179,7 @@ export function Contact() {
           <div className="lg:col-span-7">
             <Reveal delay={150}>
               <div className="card-pro p-8 md:p-10 shadow-xl">
-                <h2 className="text-2xl font-bold text-foreground">
-                  {t.contactPage.formTitle}
-                </h2>
+                <h2 className="text-2xl font-bold text-foreground">{t.contactPage.formTitle}</h2>
 
                 {sent ? (
                   <div className="mt-8 rounded-2xl border border-success/30 bg-success/10 p-8 text-center animate-[fade-up_0.3s_ease-out]">
@@ -275,7 +276,10 @@ export function Contact() {
                       />
                     </label>
 
-                    <button type="submit" className={buttonClass("primary", "w-full justify-center py-3.5 text-sm")}>
+                    <button
+                      type="submit"
+                      className={buttonClass("primary", "w-full justify-center py-3.5 text-sm")}
+                    >
                       <Send className="h-4 w-4 me-2" />
                       <span>{t.contactPage.formSubmit}</span>
                     </button>

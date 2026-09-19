@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
+import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import { Target, Compass, Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/about")({
       {
         name: "keywords",
         content:
-          "about DevAura Tech, software company profile, software engineering team, digital agency, custom coding, software developers, عن ديف أورا, فريق برمجة, شركة برمجيات, تطوير حلول رقمية",
+          "about DevAura Tech, software company profile, software engineering team, digital agency, custom coding, software developers, عن ديف أورا, فريق برمجة, شركة برمجيات, تطوير حلول رقمية, " +
+          SEO_KEYWORDS.ar +
+          ", " +
+          SEO_KEYWORDS.en,
       },
       { property: "og:title", content: "About DevAura Tech — Software House & Digital Innovation" },
       {
@@ -29,7 +33,7 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/about" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/logo-en-light.webp" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -37,7 +41,7 @@ export const Route = createFileRoute("/about")({
 });
 
 export function About() {
-  const { t, dir, lang } = useApp();
+  const { t, dir, lang, theme } = useApp();
 
   return (
     <div className="min-h-screen">
@@ -65,7 +69,7 @@ export function About() {
               <div className="mx-auto my-7 flex justify-center">
                 <div className="card-pro inline-flex items-center justify-center p-6 bg-surface/80 backdrop-blur">
                   <img
-                    src="/logo-full.png"
+                    src={getLogoPath(lang, theme, "full")}
                     alt="DevAura Tech — Ideas to Code to Real Solutions"
                     className="brand-logo-full h-28 md:h-36 w-auto"
                   />
@@ -77,6 +81,29 @@ export function About() {
               <p className="mx-auto max-w-2xl text-base text-muted-foreground leading-relaxed md:text-lg">
                 {t.aboutPage.heroSubtitle}
               </p>
+            </Reveal>
+
+            <Reveal delay={300}>
+              <div className="mx-auto mt-10 grid gap-6 md:grid-cols-2">
+                <img
+                  src="/about-1.webp"
+                  alt={
+                    lang === "ar"
+                      ? "ديف أورا تيك — حلول برمجية"
+                      : "DevAura Tech — Software Solutions"
+                  }
+                  className="rounded-xl border border-border shadow-xl"
+                />
+                <img
+                  src="/about-2.webp"
+                  alt={
+                    lang === "ar"
+                      ? "ديف أورا تيك — تطوير برامج"
+                      : "DevAura Tech — Software Development"
+                  }
+                  className="rounded-xl border border-border shadow-xl"
+                />
+              </div>
             </Reveal>
           </div>
         </section>
@@ -131,12 +158,8 @@ export function About() {
                   <span className="font-mono text-xs font-bold text-accent">
                     {String(i + 1).padStart(2, "0")}.
                   </span>
-                  <h3 className="mt-3 text-lg font-bold text-foreground">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                    {p.body}
-                  </p>
+                  <h3 className="mt-3 text-lg font-bold text-foreground">{p.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -149,16 +172,18 @@ export function About() {
             <div className="cta-panel card-pro relative overflow-hidden px-8 py-14 text-center">
               <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
               <div className="relative mx-auto max-w-xl">
-                <h2 className="text-2xl font-bold sm:text-3xl text-foreground">
-                  {t.cta.title}
-                </h2>
+                <h2 className="text-2xl font-bold sm:text-3xl text-foreground">{t.cta.title}</h2>
                 <p className="mx-auto mt-4 text-sm text-muted-foreground leading-relaxed">
                   {t.cta.subtitle}
                 </p>
                 <div className="mt-8 flex justify-center">
                   <Link to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
                     <span>{t.cta.primary}</span>
-                    {dir === "rtl" ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                    {dir === "rtl" ? (
+                      <ArrowLeft className="h-4 w-4" />
+                    ) : (
+                      <ArrowRight className="h-4 w-4" />
+                    )}
                   </Link>
                 </div>
               </div>
