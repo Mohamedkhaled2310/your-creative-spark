@@ -219,6 +219,10 @@ html.light {
     transform 0.3s ease;
 }
 
+.light .brand-logo-cropped {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.15);
+}
+
 .dark .brand-logo-cropped {
   filter: drop-shadow(0 0 8px oklch(0.78 0.148 210 / 0.25));
 }
@@ -228,6 +232,10 @@ html.light {
   transition:
     filter 0.3s ease,
     transform 0.3s ease;
+}
+
+.light .brand-logo-full {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.15);
 }
 
 .dark .brand-logo-full {

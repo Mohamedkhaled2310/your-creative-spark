@@ -2,21 +2,21 @@ export type Language = "ar" | "en";
 export type Theme = "dark" | "light";
 
 export const SEO_KEYWORDS = {
-  en: "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, TikTok marketing, TikTok content creator, TikTok video editing, TikTok ads, TikTok growth, TikTok promotion, TikTok analytics, TikTok app development, تطوير برمجيات, programming, software developer, full-stack development, React development, Next.js, Flutter, Python, Node.js, software engineering, web developer",
-  ar: "شركة برمجة, بيت برمجيات, تطوير برمجيات مخصصة, تطوير ويب, تطبيقات موبايل, حلول ذكاء اصطناعي, أنظمة ERP, أنظمة CRM, أتمتة الأعمال, أنظمة إدارية, واجهات برمجية APIs, حلول سحابية, DevOps, برمجة, تطوير تطبيقات, حلول رقمية, تسويق تيك توك, محتوى تيك توك, تحرير فيديوهات تيك توك, إعلانات تيك توك, نمو حساب تيك توك, الترويج على تيك توك, تحليلات تيك توك, تطوير تطبيقات تيك توك, مبرمج, مطور برمجيات, تطوير مستقل, ديف أورا, DevAura Tech",
+  en: "software house, software company, custom software development, web development company, mobile app development, full-stack developers, frontend developer, backend developer, React development, Next.js, Flutter apps, iOS and Android apps, Python development, Node.js, TypeScript, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering, modern web apps",
+  ar: "شركة برمجة, بيت برمجيات, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, استضافة سحابية, DevOps, برمجة بايثون, رياكت, نيكست جي اس, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية, تحول رقمي",
 };
 
 export function getLogoPath(
   lang: Language,
-  theme: Theme,
+  _theme?: Theme,
   variant: "cropped" | "full" = "cropped",
 ): string {
-  const isDark = theme === "dark";
-  if (lang === "ar") {
-    return isDark ? "/logo-ar-dark-cropped.webp" : "/logo-ar-light-cropped.webp";
+  if (variant === "full") {
+    return "/logo-full.png";
   }
-  return isDark ? "/logo-en-dark.webp" : "/logo-en-light.webp";
+  return lang === "ar" ? "/logo-cropped-ar.png" : "/logo-cropped-en.png";
 }
+
 
 export const translations = {
   en: {
