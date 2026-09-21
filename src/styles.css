@@ -77,8 +77,8 @@
   --input: oklch(0.99 0 0 / 15%);
   --ring: oklch(0.78 0.165 215);
 
-  --font-display: "Space Grotesk", "Alexandria", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", "Cairo", "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --gradient-hero:
@@ -136,7 +136,9 @@ html.light {
 }
 
 [dir="rtl"] {
-  font-family: "Cairo", "Alexandria", ui-sans-serif, system-ui, sans-serif;
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.8;
 }
 
 [dir="rtl"] h1,
@@ -144,8 +146,10 @@ html.light {
 [dir="rtl"] h3,
 [dir="rtl"] h4,
 [dir="rtl"] .font-display {
-  font-family: "Alexandria", "Cairo", ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
 @layer base {
@@ -157,6 +161,8 @@ html.light {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    font-weight: 500;
+    line-height: 1.78;
     -webkit-font-smoothing: antialiased;
     transition:
       background-color 0.3s ease,
@@ -168,7 +174,14 @@ html.light {
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  p {
+    font-weight: 500;
+    line-height: 1.8;
   }
 }
 
@@ -211,7 +224,8 @@ html.light {
 
 /* Brand Logos */
 .brand-logo-cropped {
-  height: 34px;
+  height: auto;
+  max-height: 52px;
   width: auto;
   object-fit: contain;
   transition:
@@ -220,11 +234,11 @@ html.light {
 }
 
 .light .brand-logo-cropped {
-  filter: invert(0.92) hue-rotate(180deg) contrast(1.15);
+  filter: brightness(0.92) contrast(1.15);
 }
 
 .dark .brand-logo-cropped {
-  filter: drop-shadow(0 0 8px oklch(0.78 0.148 210 / 0.25));
+  filter: drop-shadow(0 0 12px oklch(0.78 0.148 210 / 0.35));
 }
 
 .brand-logo-full {

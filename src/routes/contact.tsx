@@ -72,7 +72,7 @@ export function Contact() {
     <div className="min-h-screen">
       <SiteHeader />
 
-      <main className="hero-glow relative overflow-hidden px-6 pt-20 pb-24 md:pt-24 md:pb-32">
+      <main className="hero-glow relative overflow-hidden px-6 pt-10 pb-14 md:pt-14 md:pb-16">
         <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
         <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-12">
           {/* Left Column: Info & Consultation Cards */}

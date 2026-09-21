@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath } from "@/lib/translations";
-import { Instagram, Facebook } from "lucide-react";
+import { Instagram, Facebook, Phone } from "lucide-react";
 
 export function SiteFooter() {
   const { t, lang, theme } = useApp();
@@ -10,11 +10,11 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-surface/50 backdrop-blur">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Link to="/" className="inline-block">
+          <Link to="/" className="inline-block group">
             <img
               src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-              className="brand-logo-cropped h-9 md:h-10 w-auto object-contain"
+              className="brand-logo-cropped h-11 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
@@ -57,6 +57,16 @@ export function SiteFooter() {
                 className="transition-colors hover:text-foreground"
               >
                 info@devaura.tech
+              </a>
+            </li>
+            <li>
+              <a
+                href="tel:+201062437507"
+                dir="ltr"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground font-mono text-xs"
+              >
+                <Phone className="h-3.5 w-3.5 text-accent" />
+                <span>+20 106 243 7507</span>
               </a>
             </li>
             <li className="text-xs text-muted-foreground">{t.footer.locations}</li>

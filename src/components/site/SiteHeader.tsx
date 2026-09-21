@@ -39,29 +39,29 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50 px-4 p-3">
         <div
           className={cn(
-            "mx-auto flex items-center justify-between rounded-full border border-border px-5 backdrop-blur-xl transition-all duration-300",
+            "mx-auto flex items-center justify-between rounded-full border border-border px-4 sm:px-6 backdrop-blur-xl transition-all duration-300",
             scrolled
-              ? "max-w-4xl bg-surface/90 py-2.5 shadow-xl"
-              : "max-w-6xl bg-surface/65 py-3.5",
+              ? "max-w-5xl bg-surface/95 py-2 shadow-xl border-border/80"
+              : "max-w-6xl bg-surface/75 py-3",
           )}
         >
           {/* Logo */}
-          <Link to="/" className="group flex items-center gap-2.5">
+          <Link to="/" className="group flex shrink-0 items-center gap-2 font-bold tracking-tight text-foreground">
             <img
               src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-              className="brand-logo-cropped h-8 md:h-9 w-auto"
+              className="brand-logo-cropped h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-4 lg:gap-6 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
-                activeProps={{ className: "text-foreground font-semibold after:scale-x-100" }}
+                className="relative text-xs lg:text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                activeProps={{ className: "text-foreground font-bold after:scale-x-100" }}
               >
                 {item.label}
               </Link>
@@ -69,16 +69,16 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Action Tools: Language, Theme & CTA */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {/* Language Switcher */}
             <button
               type="button"
               onClick={toggleLang}
               aria-label="Switch Language"
-              className="flex items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
             >
-              <Globe className="h-3.5 w-3.5 text-accent" />
+              <Globe className="h-3.5 w-3.5 text-accent shrink-0" />
               <span>{lang === "ar" ? "EN" : "عربي"}</span>
             </button>
 
@@ -87,7 +87,7 @@ export function SiteHeader() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
             >
               {theme === "dark" ? (
@@ -100,13 +100,13 @@ export function SiteHeader() {
             {/* Primary CTA button */}
             <Link
               to="/contact"
-              className={buttonClass("primary", "hidden px-5 py-2 text-xs sm:inline-flex")}
+              className={buttonClass("primary", "hidden shrink-0 whitespace-nowrap px-4 py-2 text-xs font-bold sm:inline-flex")}
             >
               <span>{t.nav.cta}</span>
               {dir === "rtl" ? (
-                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5" />
               ) : (
-                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" />
               )}
             </Link>
 
