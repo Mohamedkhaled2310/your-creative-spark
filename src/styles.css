@@ -77,8 +77,8 @@
   --input: oklch(0.99 0 0 / 15%);
   --ring: oklch(0.78 0.165 215);
 
-  --font-display: "Space Grotesk", "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  --font-body: "Inter", "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  --font-display: "Cairo", "Alexandria", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Cairo", "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --gradient-hero:
@@ -136,8 +136,8 @@ html.light {
 }
 
 [dir="rtl"] {
-  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  font-weight: 600;
+  font-family: "Cairo", "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  font-weight: 700;
   line-height: 1.8;
 }
 
@@ -146,10 +146,17 @@ html.light {
 [dir="rtl"] h3,
 [dir="rtl"] h4,
 [dir="rtl"] .font-display {
-  font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+  font-family: "Cairo", "Alexandria", system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1.4;
+}
+
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] a,
+[dir="rtl"] button {
+  font-weight: 700;
 }
 
 @layer base {
@@ -161,7 +168,7 @@ html.light {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.78;
     -webkit-font-smoothing: antialiased;
     transition:
@@ -180,7 +187,7 @@ html.light {
   }
 
   p {
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.8;
   }
 }
