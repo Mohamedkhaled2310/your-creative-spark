@@ -53,43 +53,85 @@ export const Route = createFileRoute("/services")({
   component: Services,
 });
 
+import { getServicesImage } from "@/lib/dynamic-images";
+
 const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette];
 
 export function Services() {
-  const { t, dir, lang } = useApp();
+  const { t, dir, lang, theme } = useApp();
 
   return (
     <div className="min-h-screen">
       <SiteHeader />
 
       <main>
-        {/* Hero */}
-        <section className="hero-glow relative overflow-hidden px-6 pt-20 pb-20 md:pt-24 md:pb-24">
+        {/* Hero & Feature Visual Showcase */}
+        <section className="hero-glow relative overflow-hidden px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
           <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
-          <div className="relative mx-auto max-w-3xl text-center">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
-                <Sparkles className="h-3.5 w-3.5 text-accent" />
-                <span>{lang === "ar" ? "خدماتنا الهندسية" : "Engineering Capabilities"}</span>
-              </span>
-            </Reveal>
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              {/* Text Column */}
+              <div
+                className={`lg:col-span-6 text-center ${
+                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                }`}
+              >
+                 <Reveal>
+                  <div className="flex justify-center lg:justify-start">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
+                      <Sparkles className="h-3.5 w-3.5 text-accent" />
+                      <span>{t.servicesPage.heroBadge}</span>
+                    </span>
+                  </div>
+                </Reveal>
 
-            <Reveal delay={100}>
-              <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl text-foreground">
-                {t.servicesPage.heroTitle}
-              </h1>
-            </Reveal>
+                <Reveal delay={100}>
+                  <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground">
+                    {t.servicesPage.heroTitle}
+                  </h1>
+                </Reveal>
 
-            <Reveal delay={200}>
-              <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed md:text-lg">
-                {t.servicesPage.heroSubtitle}
-              </p>
-            </Reveal>
+                <Reveal delay={200}>
+                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-lg font-medium text-foreground/90 leading-relaxed md:text-xl">
+                    {t.servicesPage.heroSubtitle}
+                  </p>
+                </Reveal>
+              </div>
+
+              {/* Dynamic Image Column */}
+              <div className="lg:col-span-6">
+                <Reveal delay={250}>
+                  <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-3xl shadow-2xl transition-all duration-300">
+                    <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
+                      <span className="h-3 w-3 rounded-full bg-destructive/70" />
+                      <span className="h-3 w-3 rounded-full bg-warning/70" />
+                      <span className="h-3 w-3 rounded-full bg-success/70" />
+                      <span className="ms-2 font-mono text-[11px] text-muted-foreground">
+                        DevAura Engineering Workspace
+                      </span>
+                    </div>
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-surface">
+                      <img
+                        key={`services-${lang}-${theme}`}
+                        src={getServicesImage(lang, theme)}
+                        alt={
+                          lang === "ar"
+                            ? "مطورون يعملون على أنظمة إدارية وذكاء اصطناعي وحوسبة سحابية"
+                            : "Software developers engineering ERP systems, AI models, and Cloud Infrastructure"
+                        }
+                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Detailed Services Grid */}
-        <Section className="py-14 md:py-20">
+        <Section className="py-10 md:py-14">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {t.servicesSection.cards.map((s, i) => {
               const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
@@ -120,7 +162,7 @@ export function Services() {
         </Section>
 
         {/* Development Lifecycle Steps */}
-        <Section className="py-14 md:py-20">
+        <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.process.eyebrow}
             title={t.process.title}
@@ -139,13 +181,13 @@ export function Services() {
           </div>
 
           {/* Real Work & Past Deliveries */}
-          <div className="mt-20 border-t border-border/70 pt-16">
+          <div className="mt-12 border-t border-border/70 pt-10">
             <ProjectsShowcase />
           </div>
 
           {/* Inquiry Banner */}
           <Reveal delay={200}>
-            <div className="cta-panel card-pro mt-16 px-8 py-14 text-center">
+            <div className="cta-panel card-pro mt-12 px-8 py-10 text-center">
               <h2 className="text-2xl font-bold sm:text-3xl text-foreground">
                 {t.servicesPage.ctaTitle}
               </h2>

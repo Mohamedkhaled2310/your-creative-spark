@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Section, SectionHeading } from "@/components/site/Section";
@@ -6,6 +7,11 @@ import { Reveal } from "@/components/site/Reveal";
 import { Marquee } from "@/components/site/Marquee";
 import { buttonClass } from "@/components/site/Button";
 import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
+import { FreeConsultationSection } from "@/components/site/FreeConsultationSection";
+import { FaqSection } from "@/components/site/FaqSection";
+import { TestimonialsSection } from "@/components/site/TestimonialsSection";
+import { EngineeringGuaranteesSection } from "@/components/site/EngineeringGuaranteesSection";
+import { ConsultationModal } from "@/components/site/ConsultationModal";
 import { useApp } from "@/lib/app-context";
 import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -21,6 +27,7 @@ import {
   Sparkles,
   ShieldCheck,
   Zap,
+  Calendar,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -67,8 +74,11 @@ export const Route = createFileRoute("/")({
 
 const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette];
 
+import { getHeroImage } from "@/lib/dynamic-images";
+
 function Home() {
   const { t, dir, lang, theme } = useApp();
+  const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen">
@@ -76,7 +86,7 @@ function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative isolate overflow-hidden px-6 pt-20 pb-28 md:pt-24 md:pb-32">
+        <section className="relative isolate overflow-hidden px-4 pt-10 pb-14 sm:px-6 md:pt-14 md:pb-16">
           {/* Ambient Glows */}
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <div className="grid-lines grid-pan absolute inset-0 opacity-60" />
@@ -89,54 +99,102 @@ function Home() {
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
           </div>
 
-          <div className="relative mx-auto max-w-4xl text-center">
-            {/* Top Badge */}
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur shadow-sm">
-                <span className="live-dot h-2 w-2 rounded-full bg-success" />
-                <Sparkles className="h-3.5 w-3.5 text-accent" />
-                <span>{t.hero.badge}</span>
-              </span>
-            </Reveal>
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              {/* Text Column */}
+              <div
+                className={`lg:col-span-6 text-center ${
+                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                }`}
+              >
+                <Reveal>
+                  <div
+                    className={`flex justify-center ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur shadow-sm">
+                      <span className="live-dot h-2 w-2 rounded-full bg-success" />
+                      <Sparkles className="h-3.5 w-3.5 text-accent" />
+                      <span>{t.hero.badge}</span>
+                    </span>
+                  </div>
+                </Reveal>
 
-            {/* Main Headline */}
-            <Reveal delay={100}>
-              <h1 className="mt-8 text-4xl leading-[1.12] font-bold text-balance sm:text-5xl md:text-6xl lg:text-[4.2rem]">
-                <span>{t.hero.titleLine1}</span>
-                <br />
-                <span className="text-gradient">{t.hero.titleLine2}</span>
-              </h1>
-            </Reveal>
+                <Reveal delay={100}>
+                  <h1 className="mt-6 text-3xl font-bold text-balance sm:text-4xl md:text-4xl lg:text-[3rem]">
+                    <span>{t.hero.titleLine1}</span>
+                    <br />
+                    <span className="text-gradient ">{t.hero.titleLine2}</span>
+                  </h1>
+                </Reveal>
 
-            {/* Description */}
-            <Reveal delay={200}>
-              <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground leading-relaxed md:text-lg">
-                {t.hero.description}
-              </p>
-            </Reveal>
+                <Reveal delay={200}>
+                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-base text-muted-foreground leading-relaxed md:text-lg">
+                    {t.hero.description}
+                  </p>
+                </Reveal>
 
-            {/* CTA Buttons */}
-            <Reveal delay={300}>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <Link to="/contact" className={buttonClass("primary", "px-7 py-3.5 text-sm")}>
-                  <span>{t.hero.ctaPrimary}</span>
-                  {dir === "rtl" ? (
-                    <ArrowLeft className="h-4 w-4" />
-                  ) : (
-                    <ArrowRight className="h-4 w-4" />
-                  )}
-                </Link>
-                <Link to="/services" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
-                  {t.hero.ctaSecondary}
-                </Link>
+                <Reveal delay={300}>
+                  <div
+                    className={`mt-8 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setIsConsultModalOpen(true)}
+                      className={buttonClass(
+                        "primary",
+                        "px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm shadow-xl shadow-primary/20"
+                      )}
+                    >
+                      <Sparkles className="h-4 w-4 me-2" />
+                      <span>{t.hero.ctaPrimary}</span>
+                      {dir === "rtl" ? (
+                        <ArrowLeft className="h-4 w-4 ms-2" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4 ms-2" />
+                      )}
+                    </button>
+                    <Link
+                      to="/services"
+                      className={buttonClass("outline", "px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm")}
+                    >
+                      {t.hero.ctaSecondary}
+                    </Link>
+                  </div>
+                </Reveal>
               </div>
-            </Reveal>
+
+              {/* Dynamic Image Column */}
+              <div className="lg:col-span-6">
+                <Reveal delay={250}>
+                  <div className="relative group overflow-hidden rounded-3xl border border-border bg-surface/90 shadow-2xl backdrop-blur-xl">
+                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-30 blur-2xl group-hover:opacity-50 transition duration-700 pointer-events-none" />
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-3xl bg-surface-2">
+                      <img
+                        key={`hero-${lang}-${theme}`}
+                        src={getHeroImage(lang, theme)}
+                        alt={
+                          lang === "ar"
+                            ? "فريق عمل ديف أورا تيك لتطوير البرمجيات والكود"
+                            : "DevAura Tech Software Engineering Team & Live Code"
+                        }
+                        loading="eager"
+                        className="h-full w-full object-cover object-center transition-all duration-700"
+                      />
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
 
             {/* Stats Counter Bar */}
             <Reveal delay={400}>
               <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-xl sm:grid-cols-3">
                 {t.hero.stats.map((s) => (
-                  <div key={s.label} className="bg-surface/85 px-6 py-7 backdrop-blur">
+                  <div key={s.label} className="bg-surface/85 px-6 py-7 backdrop-blur text-center">
                     <div className="font-display text-3xl font-bold text-accent md:text-4xl">
                       {s.value}
                     </div>
@@ -151,7 +209,7 @@ function Home() {
         </section>
 
         {/* Tech Marquee */}
-        <div className="border-y border-border bg-surface/30 py-7">
+        <div className="border-y border-border bg-surface/30 py-5">
           <div className="mx-auto max-w-6xl px-6">
             <p className="eyebrow mb-5 text-center text-xs font-semibold">{t.techMarquee.label}</p>
             <Marquee items={techStackList} />
@@ -159,7 +217,7 @@ function Home() {
         </div>
 
         {/* Intro Mission Statement */}
-        <Section className="py-20 md:py-28">
+        <Section className="py-10 md:py-14">
           <div className="grid items-center gap-10 md:grid-cols-2">
             <Reveal>
               <div className="relative">
@@ -172,11 +230,7 @@ function Home() {
             <Reveal delay={120}>
               <div className="card-pro p-7 md:p-8 flex flex-col justify-between">
                 <div className="mb-6 flex items-center justify-between border-b border-border/80 pb-5">
-                  <img
-                    src={getLogoPath(lang, theme, "full")}
-                    alt="DevAura Tech — Ideas to Code to Real Solutions"
-                    className="brand-logo-full h-16 w-auto"
-                  />
+              
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-[11px] font-semibold text-success">
                     <span className="live-dot h-1.5 w-1.5 rounded-full bg-success" />
                     {lang === "ar" ? "نحول الأفكار إلى واقع" : "Ideas → Code → Solutions"}
@@ -201,7 +255,7 @@ function Home() {
         </Section>
 
         {/* Who We Serve / Audiences */}
-        <Section className="py-16 md:py-20">
+        <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.audiences.eyebrow}
             title={t.audiences.title}
@@ -227,7 +281,7 @@ function Home() {
         </Section>
 
         {/* Services & Capabilities */}
-        <Section className="py-16 md:py-24">
+        <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.servicesSection.eyebrow}
             title={t.servicesSection.title}
@@ -276,12 +330,17 @@ function Home() {
         </Section>
 
         {/* Real Projects & Services Showcase */}
-        <Section className="py-16 md:py-24 border-t border-border/70 bg-surface/20">
-          <ProjectsShowcase />
+        <Section className="py-10 md:py-14 border-t border-border/70 bg-surface/20">
+          <ProjectsShowcase onConsultClick={() => setIsConsultModalOpen(true)} />
+        </Section>
+
+        {/* Free 24-Hour Consultation & NDA Guarantee Section */}
+        <Section className="py-10 md:py-14">
+          <FreeConsultationSection onOpenModal={() => setIsConsultModalOpen(true)} />
         </Section>
 
         {/* Why Choose Us */}
-        <Section className="py-16 md:py-20">
+        <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.whyUs.eyebrow}
             title={t.whyUs.title}
@@ -308,8 +367,11 @@ function Home() {
           </div>
         </Section>
 
-        {/* Development Lifecycle Process */}
-        <Section className="py-16 md:py-20">
+        {/* Engineering Standards & Commitments */}
+        <Section className="py-10 md:py-14 border-t border-border/60 bg-surface/30">
+          <EngineeringGuaranteesSection />
+        </Section>
+        <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.process.eyebrow}
             title={t.process.title}
@@ -328,25 +390,18 @@ function Home() {
           </div>
         </Section>
 
-        {/* Client Testimonial */}
-        <Section className="py-16 md:py-20">
-          <SectionHeading eyebrow={t.testimonial.eyebrow} title={t.testimonial.title} />
-          <Reveal delay={120}>
-            <figure className="card-pro mx-auto mt-12 max-w-2xl p-8 md:p-10">
-              <span className="font-display text-5xl leading-none text-primary/40">&ldquo;</span>
-              <blockquote className="mt-3 text-base font-medium text-foreground leading-relaxed">
-                {t.testimonial.quote}
-              </blockquote>
-              <figcaption className="mt-8 border-t border-border pt-5">
-                <div className="text-sm font-bold text-accent">{t.testimonial.author}</div>
-                <div className="text-xs text-muted-foreground">{t.testimonial.role}</div>
-              </figcaption>
-            </figure>
-          </Reveal>
+        {/* 4-Client Testimonial Showcase */}
+        <Section className="py-10 md:py-14">
+          <TestimonialsSection />
+        </Section>
+
+        {/* FAQ Section */}
+        <Section className="py-10 md:py-14 border-t border-border/60">
+          <FaqSection />
         </Section>
 
         {/* Bottom CTA Banner */}
-        <Section className="pb-24 md:pb-32">
+        <Section className="pb-12 md:pb-16">
           <Reveal>
             <div className="cta-panel card-pro relative overflow-hidden px-8 py-16 text-center">
               <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
@@ -358,10 +413,15 @@ function Home() {
                   {t.cta.subtitle}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                  <Link to="/contact" className={buttonClass("primary", "px-7 py-3.5")}>
-                    {t.cta.primary}
-                  </Link>
-                  <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5")}>
+                  <button
+                    type="button"
+                    onClick={() => setIsConsultModalOpen(true)}
+                    className={buttonClass("primary", "px-7 py-3.5 text-sm shadow-xl shadow-primary/20")}
+                  >
+                    <Sparkles className="h-4 w-4 me-2" />
+                    <span>{t.cta.primary}</span>
+                  </button>
+                  <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
                     {t.cta.secondary}
                   </Link>
                 </div>
@@ -372,6 +432,12 @@ function Home() {
       </main>
 
       <SiteFooter />
+
+      {/* Consultation & NDA Modal */}
+      <ConsultationModal
+        isOpen={isConsultModalOpen}
+        onClose={() => setIsConsultModalOpen(false)}
+      />
     </div>
   );
 }

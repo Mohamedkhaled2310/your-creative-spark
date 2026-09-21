@@ -47,17 +47,17 @@ export const translations = {
       themeToggle: "Toggle theme",
     },
     hero: {
-      badge: "Software House & Modern Digital Solutions",
-      titleLine1: "Modern, Scalable &",
-      titleLine2: "Reliable Digital Solutions",
+      badge: "Custom Software · AI · ERP · Digital Products",
+      titleLine1: "Software that turns complex operations",
+      titleLine2: "into real business growth.",
       description:
-        "We are a software house specialized in building modern, scalable, and reliable digital solutions for businesses of all sizes. From idea to deployment, we deliver secure, high-quality products that accelerate your growth.",
-      ctaPrimary: "Start Your Project",
-      ctaSecondary: "Explore Services ↓",
+        "We build custom web, mobile, ERP, and AI systems that automate workflows, connect your tools, and give your team the visibility to grow with confidence.",
+      ctaPrimary: "Book a Discovery Call",
+      ctaSecondary: "Explore Our Services",
       stats: [
         { value: "50+", label: "Projects Delivered" },
-        { value: "99.9%", label: "System Reliability" },
-        { value: "100%", label: "Client Satisfaction" },
+        { value: "95%+", label: "Client Retention Rate" },
+        { value: "< 2 Hours", label: "Avg. Support Response Time" },
       ],
     },
     techMarquee: {
@@ -209,13 +209,108 @@ export const translations = {
         },
       ],
     },
-    testimonial: {
-      eyebrow: "Client Success",
-      title: "What Our Partners Say",
-      quote:
-        "Devaura transformed our business operations with a custom enterprise system that cut manual processing time by over 60%. Their ability to understand business requirements and translate them into intuitive, reliable software is unmatched.",
-      author: "Aymen Ellouze",
-      role: "Tech Entrepreneur & Product Director",
+    testimonialsSection: {
+      eyebrow: "Client Social Proof",
+      title: "Trusted by Innovators & Enterprise Leaders",
+      subtitle: "See how our engineering solutions empower organizations across key industries.",
+      items: [
+        {
+          quote:
+            "DevAura transformed our business operations with a custom enterprise system that cut manual processing time by over 60%. Their ability to understand business requirements and translate them into intuitive, reliable software is unmatched.",
+          author: "Aymen Ellouze",
+          role: "Product Director & SaaS Entrepreneur",
+          company: "TechProduct Solutions",
+          sector: "SaaS & Tech",
+        },
+        {
+          quote:
+            "The legal ERP and AI-powered document search system built by DevAura revolutionized how our legal team accesses case archives and client contracts. It saved us hundreds of manual research hours.",
+          author: "Dr. Abdulaziz Al-Fahid",
+          role: "Managing Partner",
+          company: "Smart Law ERP & Legal Group",
+          sector: "Legal & Corporate",
+        },
+        {
+          quote:
+            "Connecting 25+ Saudi universities and managing thousands of graduation projects required scalable architecture. DevAura delivered Saudi GradeHub with 100% uptime and exceptional performance during peak cycles.",
+          author: "Dr. Khaled Al-Shammari",
+          role: "Academic Innovation Director",
+          company: "Saudi GradeHub Portal",
+          sector: "Education & EdTech",
+        },
+        {
+          quote:
+            "DevAura built a high-performance corporate portal and field inspection tracking system for our infrastructure projects. Their punctuality, code quality, and engineering standards are top tier.",
+          author: "Eng. Mamdouh El-Sayed",
+          role: "Chairman of the Board",
+          company: "Red Sea Contracting & Road Paving Co.",
+          sector: "Infrastructure & Contracting",
+        },
+        {
+          quote:
+            "The custom pharmacy management & POS system developed by DevAura transformed our daily operations in Qena. Tracking medication stock, expiry dates, and sales has become seamless, ultra-fast, and zero-error.",
+          author: "Dr. Mohamed Mahmoud Abdel Fattah",
+          role: "Founder & Lead Pharmacist",
+          company: "Dr. Mohamed Abdel Fattah Pharmacy (Qena)",
+          sector: "Healthcare & Pharmacy",
+        },
+      ],
+    },
+    freeConsultation: {
+      eyebrow: "Risk-Free Discovery",
+      title: "Free 24-Hour System Analysis & Consultation",
+      subtitle:
+        "Worried about costs or technical ambiguity? We sign a Non-Disclosure Agreement (NDA) before diving into your project details.",
+      ndaBadge: "🔒 Official Non-Disclosure Agreement (NDA) Guarantee",
+      steps: [
+        {
+          num: "01",
+          title: "Request Consultation",
+          desc: "Share your high-level project vision with zero financial commitment.",
+        },
+        {
+          num: "02",
+          title: "Sign NDA Agreement",
+          desc: "We sign an official NDA protecting your IP, idea, and proprietary data.",
+        },
+        {
+          num: "03",
+          title: "Technical Discovery",
+          desc: "Our software architects analyze your requirements, tech stack, and workflow.",
+        },
+        {
+          num: "04",
+          title: "Detailed Proposal in 24h",
+          desc: "Receive a comprehensive technical roadmap, timeline, and exact scope within 24 hours.",
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "Frequently Asked Questions",
+      title: "Everything You Need to Know Before Starting",
+      subtitle: "Clear answers to your engineering, IP ownership, support, and timeline questions.",
+      items: [
+        {
+          q: "How long does it typically take to build a custom web app or ERP system?",
+          a: "Timelines depend on project complexity. An MVP or focused web application usually takes 3 to 6 weeks, while a comprehensive custom ERP/CRM system takes 8 to 14 weeks. We provide clear milestone timelines before coding begins.",
+        },
+        {
+          q: "Will our company own 100% of the source code and intellectual property (IP)?",
+          a: "Yes, absolutely. Upon final milestone delivery, 100% of the source code, repository rights, database schemas, and intellectual property belong entirely to your company under our formal contract.",
+        },
+        {
+          q: "What technical support and maintenance mechanisms do you offer after launch?",
+          a: "We provide 30 to 90 days of complementary post-launch support with every project. Afterwards, we offer flexible SLA maintenance agreements covering server uptime, security patches, feature updates, and technical assistance.",
+        },
+        {
+          q: "How do you ensure data security and privacy during development?",
+          a: "We implement industry-grade security protocols including data encryption in transit & at rest, role-based access control (RBAC), OWASP compliance, and strict NDA confidentiality protocols from day one.",
+        },
+        {
+          q: "Can the system be upgraded or expanded in the future without rebuilding?",
+          a: "Yes. All our solutions are architected modularly with clean code practices, microservices/modular structures, and scalable APIs, allowing future developers or teams to add new features effortlessly without rewrites.",
+        },
+      ],
     },
     cta: {
       title: "Ready to Build Something Extraordinary?",
@@ -225,10 +320,10 @@ export const translations = {
       secondary: "Send a Message",
     },
     aboutPage: {
-      badge: "About Devaura",
-      heroTitle: "We Engineer High-Impact Software Solutions",
+      badge: "How We Think",
+      heroTitle: "We build technology around real business challenges.",
       heroSubtitle:
-        "We are a software house passionate about solving real-world business challenges with modern technology, sleek design, and scalable architecture.",
+        "DevAura helps startups and organizations turn complex requirements into secure, scalable digital systems. We combine product thinking, clean engineering, and practical delivery to create software that people can actually use.",
       missionTitle: "Our Mission",
       missionBody:
         "To empower businesses with custom, intelligent, and scalable digital solutions that automate operations, enhance customer experience, and accelerate long-term growth.",
@@ -257,9 +352,10 @@ export const translations = {
       ],
     },
     servicesPage: {
-      heroTitle: "End-to-End Software Services",
+      heroBadge: "Our Capabilities",
+      heroTitle: "From business idea to reliable digital system.",
       heroSubtitle:
-        "Comprehensive engineering capabilities to take your business from vision to market leadership.",
+        "We bring product strategy, engineering, AI, and cloud expertise together to build systems that solve real operational problems.",
       ctaTitle: "Need a Custom Solution for Your Business?",
       ctaSubtitle:
         "Schedule a free 30-minute discovery session with our technical leads to discuss your scope and budget.",
@@ -305,6 +401,7 @@ export const translations = {
       contactHeading: "Contact",
       rights: "All rights reserved.",
       locations: "Cairo, Egypt",
+      phone: "+20 106 243 7507",
     },
   },
   ar: {
@@ -335,17 +432,17 @@ export const translations = {
       themeToggle: "تبديل المظهر",
     },
     hero: {
-      badge: "بيت برمجيات وحلول رقمية متكاملة",
-      titleLine1: "حلول رقمية حديثة،",
-      titleLine2: "قابلة للتوسع وموثوقة لكافة الأعمال",
+      badge: "برمجيات مخصصة · ذكاء اصطناعي · ERP · منتجات رقمية",
+      titleLine1: "نحوّل العمليات المعقدة",
+      titleLine2: "إلى برمجيات تصنع نموًا حقيقيًا.",
       description:
-        "نحن بيت برمجيات متخصص في بناء حلول رقمية حديثة وموثوقة للشركات من مختلف الأحجام. من الفكرة وحتى الإطلاق، نقدم منتجات برمجية آمنة وعالية الجودة تدعم نمو أعمالك وأتمتة عملياتك.",
-      ctaPrimary: "ابدأ مشروعك الآن",
-      ctaSecondary: "استكشف خدماتنا ↓",
+        "نبني أنظمة ويب وموبايل وERP وحلول ذكاء اصطناعي مخصصة تساعد الشركات على أتمتة عملياتها وربط أدواتها واتخاذ قرارات أفضل بثقة.",
+      ctaPrimary: "احجز جلسة اكتشاف",
+      ctaSecondary: "استكشف خدماتنا",
       stats: [
-        { value: "+50", label: "مشروعاً تم تسليمه بنجاح" },
-        { value: "99.9%", label: "معدل استقرار وموثوقية الأنظمة" },
-        { value: "100%", label: "رضا العملاء والشركاء" },
+        { value: "+50", label: "أنظمة ومشروعاً مُسلماً" },
+        { value: "+15", label: "شراكة تقنية مستمرة" },
+        { value: "< ساعتين", label: "متوسط سرعة استجابة الدعم" },
       ],
     },
     techMarquee: {
@@ -363,7 +460,7 @@ export const translations = {
         "سواء كنت تطلق فكرة جديدة أو تطور نظاماً قائماً لشركة كبرى، فلدينا مسار مخصص لنجاحك.",
       cards: [
         {
-          tag: "الشركات الناشئة و MVPs",
+          tag: "الشركات الناشئة (Startups & MVPs)",
           tagClass: "bg-primary/15 text-accent",
           title: "من الفكرة إلى الإطلاق السريع",
           body: "تسريع إطلاق منتجك بنماذج أولية قوية (MVP)، وهندسة برمجية حديثة قابلة للتوسع لاستقبال أولى شرائح المستخدمين.",
@@ -461,7 +558,7 @@ export const translations = {
         {
           number: "02.",
           title: "تقنيات حديثة وجودة لا تقبل المساومة",
-          body: "نعتمد أحدث الأطر البرمجية، واختبارات الجودة المؤتمتة، وأفضل ممارسات الأمان السيبراني لضمان برمجيات آمنة وسريعة ومستدامة.",
+          body: "نعتمد أحدث الأطر البرمجية، وااختبارات الجودة المؤتمتة، وأفضل ممارسات الأمان السيبراني لضمان برمجيات آمنة وسريعة ومستدامة.",
           points: [
             "أكواد نظيفة وقابلة للتطوير المستقبلي",
             "أمان وحماية بمستويات مؤسسية",
@@ -497,13 +594,108 @@ export const translations = {
         },
       ],
     },
-    testimonial: {
-      eyebrow: "قصص النجاح",
-      title: "ماذا يقول شركاؤنا",
-      quote:
-        "نجحت ديف أورا في تطوير نظام إداري مخصص لشركتنا ساهم في تقليص وقت معالجة المعاملات بنسبة تجاوزت 60%. قدرتهم على فهم متطلبات العمل وتحويلها إلى برمجيات سهلة وموثوقة هي سر تميزهم الحقيقي.",
-      author: "أيمن اللوز",
-      role: "رائد أعمال ومدير منتجات رقمية",
+    testimonialsSection: {
+      eyebrow: "آراء وشركاء النجاح",
+      title: "ثقة راسخة من مؤسسين وقادة أعمال",
+      subtitle: "تعرف على انطباعات عملائنا في قطاعات التكنولوجيا، القانون، التعليم، والمقاولات.",
+      items: [
+        {
+          quote:
+            "نجحت ديف أورا في تطوير نظام إداري مخصص لشركتنا ساهم في تقليص وقت معالجة المعاملات بنسبة تجاوزت 60%. قدرتهم على فهم متطلبات العمل وتحويلها إلى برمجيات سهلة وموثوقة هي سر تميزهم الحقيقي.",
+          author: "أيمن اللوز",
+          role: "رائد أعمال ومدير منتجات رقمية",
+          company: "TechProduct Solutions",
+          sector: "التكنولوجيا والبرمجيات",
+        },
+        {
+          quote:
+            "نظام إدارة القضايا والبحث الذكي في المستندات الذي طورته ديف أورا أحدث نقلة نوعية في سرعة الوصول لأرشيف العقود والقضايا. دقة البحث بالذكاء الاصطناعي مذهلة ووفرت عشرات الساعات.",
+          author: "د. عبد العزيز الفهيد",
+          role: "الشريك التنفيذي",
+          company: "مجموعة Smart Law القانونية",
+          sector: "القطاع القانوني والمؤسسي",
+        },
+        {
+          quote:
+            "ربط 25 جامعة سعودية وتوثيق مشاريع التخرج كان تحدياً تقنياً كبيراً، لكن فريق ديف أورا سلم المنظومة بأعلى أداء وأمان سحابي دون أي انقطاع خلال فترات الضغط العالي.",
+          author: "د. خالد الشمري",
+          role: "مشرف المنظومة الأكاديمية",
+          company: "منصة Saudi GradeHub الوطنية",
+          sector: "التعليم والتكنولوجيا التعليمية",
+        },
+        {
+          quote:
+            "البوابة الرقمية ونظام متابعة المشاريع الميدانية ساعدانا في استعراض سابقة أعمالنا أمام الجهات الحكومية والشركاء بشكل متميز وعملي، الالتزام بالمواعيد والجودة كان ممتازاً.",
+          author: "م. ممدوح السيد",
+          role: "رئيس مجلس الإدارة",
+          company: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
+          sector: "المقاولات والبنية التحتية",
+        },
+        {
+          quote:
+            "نظام إدارة الصيدلية ونقاط البيع والمخزون المخصص الذي طورته لنا ديف أورا أحدث فارقاً كبيراً في سرعة العمل ودقة متابعة الأدوية والمبيعات اليومية بكل سهولة وبدون أي أخطاء.",
+          author: "د. محمد محمود عبد الفتاح",
+          role: "طبيب صيدلي ومؤسس الصيدلية",
+          company: "صيدلية د. محمد عبد الفتاح — بقنا",
+          sector: "الرعاية الصحية والصيدلة",
+        },
+      ],
+    },
+    freeConsultation: {
+      eyebrow: "استشارة وبدء مرن",
+      title: "استشارة مجانية لتحليل متطلبات نظامك خلال 24 ساعة",
+      subtitle:
+        "هل تتخوف من غموض التكلفة أو حساسية الفكرة؟ نوقع اتفاقية سرية معلومات (NDA) رسمية لحماية بياناتك قبل البدء في التفاصيل.",
+      ndaBadge: "🔒 ضمان توقيع اتفاقية عدم افصاح وسرية معلومات (NDA) رسمية",
+      steps: [
+        {
+          num: "01",
+          title: "طلب استشارة بدون التزام",
+          desc: "شاركنا رؤية مشروعك الأولية وسيقوم مهندسونا بالتواصل معك مباشرة.",
+        },
+        {
+          num: "02",
+          title: "توقيع اتفاقية NDA",
+          desc: "نوقع اتفاقية حفظ سرية رسمية لحماية فكرتك وملكيتك الفكرية وبياناتك.",
+        },
+        {
+          num: "03",
+          title: "التحليل الفني والهندسي",
+          desc: "دراسة شاملة لمتطلبات النظام، البنية التحتية والميزات المطلوبة.",
+        },
+        {
+          num: "04",
+          title: "استلام العرض خلال 24 ساعة",
+          desc: "احصل على خطة عمل تقنية كاملة بالجدول الزمني والتكلفة المحددة مجاناً.",
+        },
+      ],
+    },
+    faq: {
+      eyebrow: "الأسئلة الشائعة",
+      title: "كل ما تحتاج معرفته قبل البدء معنا",
+      subtitle: "إجابات شفافة ومباشرة على أكثر الاستفسارات شيوعاً حول التطوير، الملكية، والدعم.",
+      items: [
+        {
+          q: "كم يستغرق بناء تطبيق أو نظام ERP عادةً؟",
+          a: "تعتمد المدة على نطاق وتعقيد المشروع. عادة ما يستغرق بناء تطبيق ويب أو MVP من 3 إلى 6 أسابيع، بينما تستغرق الأنظمة الإدارية الشاملة (ERP/CRM) من 8 إلى 14 أسبوعاً. نحدد خطة زمنية واضحة ومرحلية قبل بدء التنفيذ.",
+        },
+        {
+          q: "هل الكود المصدري (Source Code) والملكية الفكرية تكون ملكاً للعميل بعد التسليم؟",
+          a: "نعم 100%. عند اكتمال المشروع وتحديث المستحقات، تنتقل جميع حقوق الملكية الفكرية والكود المصدري (Source Code) وقواعد البيانات والمستودعات بالكامل لملكية شركتك بموجب العقد الرسمي.",
+        },
+        {
+          q: "ما هي آليات الدعم الفني والصيانة بعد الإطلاق؟",
+          a: "نقدم فترة ضمان ودعم فني مجاني تتراوح بين 30 إلى 90 يوماً بعد الإطلاق. كما نوفر عقود صيانة ودعم فني مرنة (SLA) تضمن استقرار السيرفرات، تحديثات الأمان، وإضافة الميزات الجديدة.",
+        },
+        {
+          q: "كيف تضمنون أمان النظام وحماية البيانات؟",
+          a: "نتبع أعلى معايير الأمان البرمجي وتشفير البيانات (In-Transit & At-Rest)، مع تطبيق صلاحيات الوصول (RBAC)، ومعايير OWASP للسلامة، وتوقيع اتفاقيات NDA صارمة لحماية معلوماتك.",
+        },
+        {
+          q: "هل يمكن التحديث والإضافة على النظام مستقبلاً دون إعادة بنائه؟",
+          a: "بالتأكيد. جميع برمجياتنا تُبنى بهيكلية حديثة ومنظمة (Clean Architecture & Modular APIs)، مما يسمح بالتوسع وتطوير ميزات جديدة في المستقبل بسلاسة تامة ودون الحاجة لإعادة كتابة النظام.",
+        },
+      ],
     },
     cta: {
       title: "جاهز لبناء حل رقمي متميز لأعمالك؟",
@@ -513,10 +705,10 @@ export const translations = {
       secondary: "أرسل لنا رسالة",
     },
     aboutPage: {
-      badge: "عن ديف أورا",
-      heroTitle: "نهندس حلولاً برمجية تصنع الفارق الحقيقي",
+      badge: "كيف نعمل",
+      heroTitle: "نبني التكنولوجيا حول تحديات العمل الحقيقية.",
       heroSubtitle:
-        "نحن بيت برمجيات شغوف بحل تحديات الأعمال المعاصرة باستخدام أحدث التقنيات والتصاميم العصرية والبنى البرمجية القابلة للتوسع.",
+        "تساعد DevAura الشركات الناشئة والمؤسسات على تحويل المتطلبات المعقدة إلى أنظمة رقمية آمنة وقابلة للتوسع. نجمع بين فهم المنتج والهندسة النظيفة والتنفيذ العملي لبناء برمجيات يمكن للناس استخدامها فعليًا.",
       missionTitle: "رسالتنا",
       missionBody:
         "تمكين الشركات والمؤسسات من خلال حلول رقمية مخصصة وذكية تؤتمت العمليات، ترتقي بتجربة العملاء وتسرع وتيرة النمو المستدام.",
@@ -545,8 +737,10 @@ export const translations = {
       ],
     },
     servicesPage: {
-      heroTitle: "خدمات برمجية شاملة ومتكاملة",
-      heroSubtitle: "إمكانيات تقنية متقدمة تقود فكرة مشروعك إلى الريادة في السوق.",
+      heroBadge: "خدماتنا",
+      heroTitle: "من فكرة العمل إلى نظام رقمي موثوق.",
+      heroSubtitle:
+        "نجمع بين استراتيجية المنتج والهندسة والذكاء الاصطناعي والخبرات السحابية لبناء أنظمة تحل مشاكل التشغيل الحقيقية.",
       ctaTitle: "هل تبحث عن نظام برمجي مخصص لشركتك؟",
       ctaSubtitle:
         "احجز جلسة استشارية مجانية لمدة 30 دقيقة مع مستشارينا التقنيين لمناقشة المتطلبات والميزانية.",
@@ -592,6 +786,7 @@ export const translations = {
       contactHeading: "تواصل معنا",
       rights: "جميع الحقوق محفوظة.",
       locations: "القاهرة، مصر",
+      phone: "+20 106 243 7507",
     },
   },
 };

@@ -153,8 +153,8 @@ export const portfolioProjects: ProjectItem[] = [
   {
     id: "redsea",
     title: {
-      en: "Red Sea Roads & Contracting Platform",
-      ar: "شركة البحر الأحمر للمقاولات والطرق — منصة مؤسسية",
+      en: "Red Sea Contracting & Road Paving Platform",
+      ar: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
     },
     subtitle: {
       en: "Infrastructure & Heavy Contracting Portal",
@@ -170,6 +170,28 @@ export const portfolioProjects: ProjectItem[] = [
     description: {
       en: "A high-performance corporate portal representing 20+ years of infrastructure leadership, showcasing asphalt paving, waterproofing, and mega road operations.",
       ar: "بوابة مؤسسية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تدعم اللغتين وتستعرض المشاريع الكبرى وسابقة الأعمال.",
+    },
+  },
+  {
+    id: "pharma-pos",
+    title: {
+      en: "Pharmacy ERP & Smart POS System (Qena)",
+      ar: "نظام إدارة الصيدليات والمخزون ونقاط البيع — بقنا",
+    },
+    subtitle: {
+      en: "Medication Expiry Tracking & Inventory Automation",
+      ar: "منظومة إدارة المخزون الذكي، تواريخ الصلاحية، والمبيعات اللحظية",
+    },
+    category: "systems",
+    categoryLabel: {
+      en: "Healthcare & POS ERP",
+      ar: "أنظمة طبية ونقاط بيع",
+    },
+    image: "/projects-files/pharmacy-pos-dashboard.png",
+    tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation"],
+    description: {
+      en: "A tailored pharmacy management system engineered for Dr. Mohamed Mahmoud Abdel Fattah (Qena), featuring barcode POS checkout, inventory alerts, and real-time sales reporting.",
+      ar: "نظام إداري ونقاط بيع مخصص لصيدلية د. محمد محمود عبد الفتاح بقنا، يتيح جرد المخزون، التنبيه بتواريخ الصلاحية، وإدارة المبيعات بسرعة فائقة بدون أخطاء.",
     },
   },
   {
@@ -265,9 +287,11 @@ export const portfolioProjects: ProjectItem[] = [
 export function ProjectsShowcase({
   showHeading = true,
   className = "",
+  onConsultClick,
 }: {
   showHeading?: boolean;
   className?: string;
+  onConsultClick?: () => void;
 }) {
   const { lang, dir } = useApp();
   const [activeCategory, setActiveCategory] = useState<"all" | "ai" | "web" | "systems">("all");
@@ -317,7 +341,9 @@ export function ProjectsShowcase({
     };
   }, [isAutoPlay, filteredProjects.length]);
 
-  const currentProject = filteredProjects[currentIndex] || filteredProjects[0];
+  const currentProject = filteredProjects[currentIndex] || filteredProjects[0] || portfolioProjects[0];
+
+  if (!currentProject) return null;
 
   return (
     <div className={`relative ${className}`}>
@@ -346,25 +372,7 @@ export function ProjectsShowcase({
         </div>
       ) : null}
 
-      {/* Category Tabs */}
-      <Reveal delay={160}>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => handleCategoryChange(cat.id)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 ${
-                activeCategory === cat.id
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-105"
-                  : "border border-border bg-surface/70 text-muted-foreground hover:bg-surface-2 hover:text-foreground"
-              }`}
-            >
-              {cat.label[lang]}
-            </button>
-          ))}
-        </div>
-      </Reveal>
+
 
       {/* Main Interactive Showcase Carousel Card */}
       <Reveal delay={200}>
@@ -374,51 +382,78 @@ export function ProjectsShowcase({
           onMouseLeave={() => setIsAutoPlay(true)}
         >
           <div className="grid gap-0 lg:grid-cols-12">
-            {/* Left/Main Column: Image Viewer with Interactive Lightbox Zoom */}
-            <div className="group relative overflow-hidden bg-surface-2/60 lg:col-span-7 flex items-center justify-center min-h-[280px] sm:min-h-[360px] lg:min-h-[440px]">
-              <img
-                src={currentProject.image}
-                alt={currentProject.title[lang]}
-                className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-end p-6">
-                <button
-                  type="button"
-                  onClick={() => setSelectedImage(currentProject)}
-                  className="flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-xs font-bold text-foreground shadow-lg backdrop-blur hover:bg-surface"
-                >
-                  <Eye className="h-4 w-4 text-accent" />
-                  <span>{lang === "ar" ? "معاينة الصورة بالحجم الكامل" : "Click to view full preview"}</span>
-                </button>
-              </div>
+            {/* Left/Main Column: 3D Device & Laptop Window Mockup Container */}
+            <div className="group relative overflow-hidden bg-gradient-to-br from-surface-2 via-surface-3/50 to-surface-2 p-4 sm:p-6 lg:col-span-7 flex flex-col justify-center min-h-[320px] sm:min-h-[400px] lg:min-h-[460px]">
 
-              {/* Tag overlay */}
-              <div className="absolute top-4 start-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-background/80 px-3 py-1 text-[11px] font-semibold text-foreground backdrop-blur shadow-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  {currentProject.categoryLabel[lang]}
-                </span>
+              {/* Device Window Frame */}
+              <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-background/90 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
+                {/* Browser/System Bar Header */}
+                <div className="flex items-center justify-between border-b border-border/70 bg-surface/80 px-4 py-2.5 backdrop-blur">
+                  <div className="flex items-center gap-1.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-red-500/80 inline-block" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80 inline-block" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                  </div>
+                  <div className="flex items-center gap-2 rounded-full border border-border/60 bg-surface-2/60 px-3 py-0.5 text-[10px] font-mono text-muted-foreground max-w-[200px] sm:max-w-xs truncate">
+                    <span className="text-emerald-400">https://</span>
+                    <span>devaura.tech/preview/{currentProject.id}</span>
+                  </div>
+                  <div className="w-10 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedImage(currentProject)}
+                      title={lang === "ar" ? "معاينة مكبرة" : "Expand preview"}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Screenshot Image Container */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2 cursor-pointer" onClick={() => setSelectedImage(currentProject)}>
+                  <img
+                    src={currentProject.image}
+                    alt={currentProject.title[lang]}
+                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  />
+                  {/* Subtle Zoom Hint Overlay */}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-xs font-semibold text-foreground backdrop-blur shadow-xl">
+                      <Eye className="h-4 w-4 text-accent" />
+                      <span>{lang === "ar" ? "اضغط للتكبير والمناظرة الكاملة" : "Click to view full preview"}</span>
+                    </span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right Column: Project Info & Controls */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10 border-t border-border lg:border-t-0 lg:border-s">
+            {/* Right Column: Clean Visual Hierarchy & Actions */}
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-8 border-t border-border lg:border-t-0 lg:border-s">
               <div>
-                <span className="eyebrow text-xs font-semibold text-primary">
+                {/* 1. Single Top Category Badge */}
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {currentProject.categoryLabel[lang]}
                 </span>
+
+                {/* 2. Main Title (H3) */}
                 <h3 className="mt-3 text-2xl font-bold text-foreground sm:text-3xl leading-snug">
                   {currentProject.title[lang]}
                 </h3>
-                <p className="mt-2 text-xs font-semibold text-accent">
+
+                {/* 3. Subtitle / Tagline */}
+                <p className="mt-2 text-xs font-semibold text-primary">
                   {currentProject.subtitle[lang]}
                 </p>
+
+                {/* 4. Short Description */}
                 <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
                   {currentProject.description[lang]}
                 </p>
 
-                {/* Tech Tags */}
-                <div className="mt-6 flex flex-wrap gap-2">
+                {/* 5. Tech Stack Badges */}
+                <div className="mt-6 flex flex-wrap gap-1.5">
                   {currentProject.tags.map((tag) => (
                     <span
                       key={tag}
@@ -430,41 +465,58 @@ export function ProjectsShowcase({
                 </div>
               </div>
 
-              {/* Carousel Controls */}
-              <div className="mt-8 flex items-center justify-between border-t border-border/80 pt-6">
-                <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
-                  <span className="text-base font-bold text-foreground">
-                    {String(currentIndex + 1).padStart(2, "0")}
-                  </span>
-                  <span>/</span>
-                  <span>{String(filteredProjects.length).padStart(2, "0")}</span>
-                </div>
+              {/* 6. Carousel Controls & Action Button */}
+              <div className="mt-8 border-t border-border/80 pt-6 space-y-4">
+                {onConsultClick ? (
+                  <button
+                    type="button"
+                    onClick={onConsultClick}
+                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary/10 border border-primary/30 px-4 py-2.5 text-xs font-bold text-accent hover:bg-primary/20 transition-colors"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>
+                      {lang === "ar"
+                        ? "عرض دراسة الحالة"
+                        : "View Case Study"}
+                    </span>
+                  </button>
+                ) : null}
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={prevSlide}
-                    aria-label="Previous project"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary/60 hover:bg-surface-2 active:scale-95"
-                  >
-                    {dir === "rtl" ? (
-                      <ChevronRight className="h-5 w-5" />
-                    ) : (
-                      <ChevronLeft className="h-5 w-5" />
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextSlide}
-                    aria-label="Next project"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary/60 hover:bg-surface-2 active:scale-95"
-                  >
-                    {dir === "rtl" ? (
-                      <ChevronLeft className="h-5 w-5" />
-                    ) : (
-                      <ChevronRight className="h-5 w-5" />
-                    )}
-                  </button>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+                    <span className="text-base font-bold text-foreground">
+                      {String(currentIndex + 1).padStart(2, "0")}
+                    </span>
+                    <span>/</span>
+                    <span>{String(filteredProjects.length).padStart(2, "0")}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={prevSlide}
+                      aria-label="Previous project"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                    >
+                      {dir === "rtl" ? (
+                        <ChevronRight className="h-5 w-5" />
+                      ) : (
+                        <ChevronLeft className="h-5 w-5" />
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextSlide}
+                      aria-label="Next project"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                    >
+                      {dir === "rtl" ? (
+                        <ChevronLeft className="h-5 w-5" />
+                      ) : (
+                        <ChevronRight className="h-5 w-5" />
+                      )}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -472,39 +524,7 @@ export function ProjectsShowcase({
         </div>
       </Reveal>
 
-      {/* Grid Thumbnail Quick Selector */}
-      <Reveal delay={250}>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-          {filteredProjects.map((p, idx) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => setCurrentIndex(idx)}
-              className={`group relative overflow-hidden rounded-2xl border text-start transition-all duration-300 ${
-                idx === currentIndex
-                  ? "border-primary ring-2 ring-primary/40 shadow-lg scale-[1.02]"
-                  : "border-border/80 bg-surface/50 opacity-70 hover:opacity-100 hover:border-primary/40"
-              }`}
-            >
-              <div className="h-20 sm:h-24 w-full overflow-hidden bg-surface-2">
-                <img
-                  src={p.image}
-                  alt={p.title[lang]}
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-2.5 bg-surface/90">
-                <p className="line-clamp-1 text-[11px] font-bold text-foreground">
-                  {p.title[lang]}
-                </p>
-                <p className="line-clamp-1 text-[9px] text-muted-foreground">
-                  {p.categoryLabel[lang]}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-      </Reveal>
+
 
       {/* Lightbox Modal */}
       {selectedImage ? (
@@ -526,11 +546,11 @@ export function ProjectsShowcase({
             >
               <X className="h-5 w-5" />
             </button>
-            <div className="max-h-[80vh] overflow-auto rounded-xl">
+            <div className="max-h-[75vh] w-full flex items-center justify-center overflow-hidden rounded-xl bg-background/50">
               <img
                 src={selectedImage.image}
                 alt={selectedImage.title[lang]}
-                className="w-full h-auto object-contain"
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-lg shadow-xl"
               />
             </div>
             <div className="p-4 border-t border-border bg-surface/90 flex items-center justify-between">
