@@ -234,7 +234,7 @@ html.light {
 }
 
 .light .brand-logo-cropped {
-  filter: brightness(0.92) contrast(1.15);
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.2);
 }
 
 .dark .brand-logo-cropped {
