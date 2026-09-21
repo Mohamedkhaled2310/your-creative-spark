@@ -62,7 +62,7 @@
   --secondary-foreground: oklch(0.98 0.005 250);
 
   --muted: oklch(0.22 0.025 260);
-  --muted-foreground: oklch(0.72 0.022 255);
+  --muted-foreground: oklch(0.82 0.025 255);
 
   --accent: oklch(0.78 0.165 215);
   --accent-foreground: oklch(0.14 0.03 260);
@@ -94,24 +94,24 @@
 :root.light,
 html.light {
   --background: oklch(0.985 0.006 250);
-  --foreground: oklch(0.16 0.035 260);
+  --foreground: oklch(0.12 0.04 260);
 
   --surface: oklch(1 0 0);
   --surface-2: oklch(0.955 0.01 250);
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.035 260);
+  --card-foreground: oklch(0.12 0.04 260);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.035 260);
+  --popover-foreground: oklch(0.12 0.04 260);
 
   --primary: oklch(0.54 0.23 250);
   --primary-foreground: oklch(0.99 0 0);
 
   --secondary: oklch(0.94 0.012 250);
-  --secondary-foreground: oklch(0.18 0.03 260);
+  --secondary-foreground: oklch(0.14 0.04 260);
 
   --muted: oklch(0.94 0.01 250);
-  --muted-foreground: oklch(0.46 0.03 255);
+  --muted-foreground: oklch(0.32 0.035 255);
 
   --accent: oklch(0.5 0.19 220);
   --accent-foreground: oklch(0.99 0 0);
@@ -137,7 +137,7 @@ html.light {
 
 [dir="rtl"] {
   font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.8;
 }
 
@@ -147,7 +147,7 @@ html.light {
 [dir="rtl"] h4,
 [dir="rtl"] .font-display {
   font-family: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 1.4;
 }
@@ -161,7 +161,7 @@ html.light {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.78;
     -webkit-font-smoothing: antialiased;
     transition:
@@ -180,7 +180,7 @@ html.light {
   }
 
   p {
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.8;
   }
 }
