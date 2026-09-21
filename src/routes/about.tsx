@@ -13,7 +13,7 @@ import { getAboutImage } from "@/lib/dynamic-images";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About DevAura Tech — Software House, Mission & Principles | من نحن" },
+      { title: "About DevAura Tech - Software House, Mission & Principles | من نحن" },
       {
         name: "description",
         content:
@@ -57,9 +57,8 @@ export function About() {
             <div className="grid items-center gap-10 lg:grid-cols-12">
               {/* Text Column */}
               <div
-                className={`lg:col-span-6 text-center ${
-                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
-                }`}
+                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                  }`}
               >
                 <Reveal>
                   <div className="flex justify-center lg:justify-start">
