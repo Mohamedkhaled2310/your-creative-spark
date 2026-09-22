@@ -50,6 +50,10 @@ export function SiteHeader() {
             <img
               src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
+              fetchPriority="high"
+              decoding="async"
+              width={140}
+              height={36}
               className="brand-logo-cropped h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
             />
           </Link>

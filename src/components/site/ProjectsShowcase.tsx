@@ -55,7 +55,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "AI & Machine Learning",
       ar: "ذكاء اصطناعي",
     },
-    image: "/projects-files/Screenshot 2026-05-01 021848.png",
+    image: "/projects-files/acceda-ai.webp",
     tags: ["Python", "FastAPI", "React", "PyTorch", "Computer Vision"],
     description: {
       en: "An innovative AI-powered web platform that analyzes children's drawings to classify emotional indicators for early psychological and emotional support.",
@@ -77,7 +77,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Web & Portals",
       ar: "تطبيقات الويب",
     },
-    image: "/projects-files/Screenshot 2026-05-10 062640.png",
+    image: "/projects-files/gradehub-saudi.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
     description: {
       en: "A comprehensive digital ecosystem connecting Saudi university students, innovative graduation projects, and enterprise sponsors across 25+ universities.",
@@ -99,7 +99,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Custom Business ERP",
       ar: "أنظمة أعمال و ERP",
     },
-    image: "/projects-files/Screenshot 2026-06-13 013541.png",
+    image: "/projects-files/legal-erp.webp",
     tags: ["React", "Express.js", "MySQL", "Full-Text Search", "Docx OCR"],
     description: {
       en: "A robust law firm management system featuring category classification, deep full-text search inside legal Word documents, client billing, and court case tracking.",
@@ -121,7 +121,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "AI & Security",
       ar: "ذكاء اصطناعي وأمان",
     },
-    image: "/projects-files/Screenshot 2026-05-06 160005.png",
+    image: "/projects-files/deepeye-security.webp",
     tags: ["Deep Learning", "TensorFlow", "FastAPI", "React", "Cybersecurity"],
     description: {
       en: "State-of-the-art security platform detecting AI-generated synthetic media, deepfakes, and facial manipulation with visual risk assessments and heatmaps.",
@@ -143,7 +143,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Web & Digital Platforms",
       ar: "تطبيقات الويب",
     },
-    image: "/projects-files/Screenshot 2026-09-10 230442.png",
+    image: "/projects-files/athar-digital.webp",
     tags: ["Next.js", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
     description: {
       en: "A sleek, conversion-focused corporate platform built for Athar to showcase digital branding, growth strategies, and enterprise client portfolio.",
@@ -165,7 +165,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Enterprise Portal",
       ar: "بوابات مؤسسية",
     },
-    image: "/projects-files/Screenshot 2026-09-10 230514.png",
+    image: "/projects-files/redsea-contracting.webp",
     tags: ["React", "Tailwind CSS", "CMS Integration", "Multilingual"],
     description: {
       en: "A high-performance corporate portal representing 20+ years of infrastructure leadership, showcasing asphalt paving, waterproofing, and mega road operations.",
@@ -187,7 +187,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Healthcare & POS ERP",
       ar: "أنظمة طبية ونقاط بيع",
     },
-    image: "/projects-files/pharmacy-pos-dashboard.png",
+    image: "/projects-files/pharmacy-pos.webp",
     tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation"],
     description: {
       en: "A tailored pharmacy management system engineered for Dr. Mohamed Mahmoud Abdel Fattah (Qena), featuring barcode POS checkout, inventory alerts, and real-time sales reporting.",
@@ -209,7 +209,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Academic ERP",
       ar: "أنظمة تعليمية وإدارية",
     },
-    image: "/projects-files/Screenshot 2026-05-13 150702.png",
+    image: "/projects-files/attendexa-academic.webp",
     tags: ["React", "TypeScript", "REST APIs", "PostgreSQL", "Auth0"],
     description: {
       en: "An intuitive student and university management portal integrating weekly academic schedules, attendance telemetry, course enrollment, and analytics.",
@@ -231,7 +231,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "3D & Telemetry",
       ar: "محاكاة ثلاثية الأبعاد",
     },
-    image: "/projects-files/Screenshot 2026-08-16 152901.png",
+    image: "/projects-files/var-simulation.webp",
     tags: ["Three.js", "WebGL", "Real-Time Telemetry", "Simulation", "AI"],
     description: {
       en: "An interactive 3D physics and telemetry visualization system for sports decisions, measuring ball positioning, sensor distance, and rule violations.",
@@ -253,7 +253,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Analytics Dashboard",
       ar: "لوحات تحكم وتحليل بيانات",
     },
-    image: "/projects-files/Screenshot 2026-04-28 155358.png",
+    image: "/projects-files/field-safety.webp",
     tags: ["Chart.js", "React", "Data Analytics", "IoT Telemetry"],
     description: {
       en: "A comprehensive analytics and field inspection dashboard displaying real-time safety risk levels, violation charts, and station audits.",
@@ -275,7 +275,7 @@ export const portfolioProjects: ProjectItem[] = [
       en: "Interactive Web Portal",
       ar: "منصات ويب تفاعلية",
     },
-    image: "/projects-files/Screenshot 2026-09-08 150144.png",
+    image: "/projects-files/istilham-guidance.webp",
     tags: ["React", "Tailwind CSS", "Interactive Quizzes", "Node.js"],
     description: {
       en: "A dedicated career orientation platform that evaluates student preferences through real-world simulation scenarios rather than traditional questionnaires.",
@@ -415,6 +415,10 @@ export function ProjectsShowcase({
                   <img
                     src={currentProject.image}
                     alt={currentProject.title[lang]}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={500}
                     className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle Zoom Hint Overlay */}
