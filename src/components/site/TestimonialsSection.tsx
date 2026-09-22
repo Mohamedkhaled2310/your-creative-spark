@@ -103,10 +103,10 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
                 <h3 className="text-base sm:text-lg font-bold text-foreground truncate w-full tracking-tight">
                   {current.author}
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
+                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
                   <span className="truncate">{current.role}</span>
                   <span className="hidden sm:inline text-border">&bull;</span>
-                  <span className="text-accent font-semibold bg-accent/10 px-2 py-0.5 rounded-md border border-accent/20 truncate">
+                  <span className="text-accent font-semibold bg-accent/10 px-2.5 py-0.5 rounded-md border border-accent/20 truncate w-fit max-w-full inline-block">
                     {current.company}
                   </span>
                 </p>
