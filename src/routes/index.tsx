@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+        title: "DevAura Tech - Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
       },
       {
         name: "description",
@@ -220,7 +220,7 @@ function Home() {
         <Section className="py-10 md:py-14">
           <div className="grid items-center gap-10 md:grid-cols-2">
             <Reveal>
-              <div className="relative">
+              <div className={`relative text-center ${dir === "rtl" ? "md:text-right" : "md:text-left"}`}>
                 <span className="eyebrow mb-2 block">{t.meta.siteName}</span>
                 <h2 className="text-3xl font-bold leading-tight text-balance sm:text-4xl lg:text-[2.6rem]">
                   {t.intro.title}

@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+        title: "DevAura Tech - Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
       },
       {
         name: "description",
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { property: "og:site_name", content: "DevAura Tech" },
-      { property: "og:title", content: "DevAura Tech — Software House & Digital Solutions" },
+      { property: "og:title", content: "DevAura Tech - Software House & Digital Solutions" },
       {
         property: "og:description",
         content:

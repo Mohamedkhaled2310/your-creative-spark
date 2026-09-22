@@ -20,7 +20,7 @@ import {
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact DevAura Tech — Start Your Software Project | تواصل معنا" },
+      { title: "Contact DevAura Tech - Start Your Software Project | تواصل معنا" },
       {
         name: "description",
         content:
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/contact")({
           ", " +
           SEO_KEYWORDS.ar,
       },
-      { property: "og:title", content: "Contact DevAura Tech — Software House" },
+      { property: "og:title", content: "Contact DevAura Tech - Software House" },
       {
         property: "og:description",
         content: "Book a free 30-minute discovery session with our software development experts.",

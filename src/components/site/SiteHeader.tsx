@@ -36,21 +36,21 @@ export function SiteHeader() {
       </div>
 
       {/* Main Navbar */}
-      <header className="sticky top-0 z-50 px-4 p-3">
+      <header className="sticky top-0 z-50 w-full px-2 sm:px-4 py-2 sm:py-3">
         <div
           className={cn(
-            "mx-auto flex items-center justify-between rounded-full border border-border px-4 sm:px-6 backdrop-blur-xl transition-all duration-300",
+            "mx-auto flex items-center justify-between rounded-full border border-border px-3 sm:px-6 backdrop-blur-xl transition-all duration-300 min-w-0 max-w-full",
             scrolled
               ? "max-w-5xl bg-surface/95 py-2 shadow-xl border-border/80"
-              : "max-w-6xl bg-surface/75 py-3",
+              : "max-w-6xl bg-surface/75 py-2.5 sm:py-3",
           )}
         >
           {/* Logo */}
-          <Link to="/" className="group flex shrink-0 items-center gap-2 font-bold tracking-tight text-foreground">
+          <Link to="/" className="group flex shrink min-w-0 items-center gap-2 font-bold tracking-tight text-foreground me-1 sm:me-0">
             <img
               src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-              className="brand-logo-cropped h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="brand-logo-cropped h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
             />
           </Link>
 
@@ -69,16 +69,16 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Action Tools: Language, Theme & CTA */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {/* Language Switcher */}
             <button
               type="button"
               onClick={toggleLang}
               aria-label="Switch Language"
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              className="flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full border border-border bg-surface/70 px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
             >
-              <Globe className="h-3.5 w-3.5 text-accent shrink-0" />
+              <Globe className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent shrink-0" />
               <span>{lang === "ar" ? "EN" : "عربي"}</span>
             </button>
 
@@ -87,13 +87,13 @@ export function SiteHeader() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
             >
               {theme === "dark" ? (
-                <Sun className="h-4 w-4 text-warning" />
+                <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-warning" />
               ) : (
-                <Moon className="h-4 w-4 text-primary" />
+                <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary" />
               )}
             </button>
 
@@ -115,7 +115,7 @@ export function SiteHeader() {
               type="button"
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 md:hidden"
+              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 md:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
