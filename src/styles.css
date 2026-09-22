@@ -489,3 +489,36 @@ body {
     animation: none !important;
   }
 }
+
+.footer-draw-link {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+.footer-draw-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[dir="rtl"] .footer-draw-link::after {
+  transform-origin: left;
+}
+.footer-draw-link:hover {
+  color: var(--foreground) !important;
+}
+.footer-draw-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+[dir="rtl"] .footer-draw-link:hover::after {
+  transform-origin: right;
+}
+
