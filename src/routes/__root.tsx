@@ -83,21 +83,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "DevAura Tech - Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+        title: "شركة برمجيات | Software House - DevAura Tech | تطوير تطبيقات ويب وموبايل",
       },
       {
         name: "description",
         content:
-          "DevAura Tech is a specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems (ERP/CRM), AI solutions, APIs, and system integrations for businesses worldwide.",
+          "DevAura Tech - شركة برمجيات متخصصة في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM، حلول الذكاء الاصطناعي، وتكامل الأنظمة. Software house delivering modern, scalable digital solutions for businesses in Egypt, Saudi Arabia & the Arab world.",
       },
       {
         name: "keywords",
         content:
-          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, " +
+          "شركة برمجيات, بيت برمجيات, software house, software company, شركة برمجة, شركات برمجة, افضل شركة برمجيات, شركة تطوير تطبيقات, تطوير برمجيات مخصصة, برمجة مواقع, تصميم مواقع, تطوير تطبيقات موبايل, custom software development, web development, mobile app development, تطبيقات ويب, تطبيقات جوال, AI solutions, ذكاء اصطناعي, ERP systems, انظمة ERP, CRM software, business automation, اتمتة اعمال, API integrations, cloud solutions, DevOps, programming agency, digital solutions, Egypt software company, Saudi Arabia software house, مصر, السعودية, " +
           SEO_KEYWORDS.en +
           ", " +
           SEO_KEYWORDS.ar +
-          ", تيك توك, تسويق تيك توك, مؤثر تيك توك, TikTok, TikTok marketing, TikTok content, TikTok video, برمجة, مطور برمجيات",
+          ", برمجة, مطور برمجيات, مبرمج",
       },
       { name: "author", content: "DevAura Tech" },
       {
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { property: "og:site_name", content: "DevAura Tech" },
-      { property: "og:title", content: "DevAura Tech - Software House & Digital Solutions" },
+      { property: "og:title", content: "DevAura Tech - شركة برمجيات | Software House & Digital Solutions" },
       {
         property: "og:description",
         content:
@@ -164,38 +164,55 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "DevAura Tech",
-              alternateName: ["DevAura", "ديف أورا"],
-              url: "https://devaura.tech",
-              logo: "https://devaura.tech/og-image.png",
-              image: "https://devaura.tech/og-image.png",
-              description:
-                "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, APIs, and system integrations.",
-              sameAs: [
-                "https://www.instagram.com/devaura_tech/",
-                "https://www.facebook.com/profile.php?id=61594002371543",
-              ],
-              contactPoint: {
-                "@type": "ContactPoint",
-                telephone: "+201062437507",
-                email: "info@devaura.tech",
-                contactType: "customer service",
-                availableLanguage: ["Arabic", "English"],
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": ["Organization", "ProfessionalService", "SoftwareApplication"],
+                name: "DevAura Tech",
+                alternateName: ["DevAura", "ديف أورا", "بيت برمجيات ديف أورا", "شركة ديف أورا للبرمجيات"],
+                url: "https://devaura.tech",
+                logo: { "@type": "ImageObject", url: "https://devaura.tech/logo-full.png", width: 400, height: 200 },
+                image: "https://devaura.tech/og-image.png",
+                description: "DevAura Tech — شركة برمجيات متخصصة في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM، حلول الذكاء الاصطناعي. Software house delivering modern, scalable digital solutions: web & mobile apps, AI & ERP systems.",
+                slogan: "Software House & Digital Solutions | شركة برمجيات وحلول رقمية",
+                foundingDate: "2024",
+                areaServed: ["EG", "SA", "AE", "KW", "QA", "BH", "OM", "JO", "LY", "MA", "TN", "Worldwide"],
+                serviceType: ["Software Development", "Web Development", "Mobile App Development", "AI Solutions", "ERP Systems", "Custom Business Software"],
+                sameAs: [
+                  "https://www.instagram.com/devaura_tech/",
+                  "https://www.facebook.com/profile.php?id=61594002371543",
+                ],
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  telephone: "+201062437507",
+                  email: "info@devaura.tech",
+                  contactType: "customer service",
+                  availableLanguage: ["Arabic", "English"],
+                  areaServed: "Worldwide",
+                },
+                hasOfferCatalog: {
+                  "@type": "OfferCatalog",
+                  name: "Software Development Services",
+                  itemListElement: [
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", description: "Custom web apps using React, Next.js, Node.js" } },
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", description: "iOS & Android apps using Flutter & React Native" } },
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom ERP & Business Systems", description: "Tailored ERP, CRM, and business automation software" } },
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI-Powered Solutions", description: "AI agents, LLM integration, and intelligent automation" } },
+                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "API & System Integration", description: "REST APIs, payment gateways, and third-party integrations" } },
+                  ],
+                },
+                aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: "50", bestRating: "5" },
               },
-              knowsAbout: [
-                "Software Development",
-                "Web Application Development",
-                "Mobile App Development",
-                "AI Solutions",
-                "Custom Business Systems",
-                "ERP Software",
-                "Cloud Architecture",
-                "API Integrations",
-              ],
-            }),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "DevAura Tech — Software House",
+                url: "https://devaura.tech",
+                description: "شركة برمجيات متخصصة — Software house specializing in web, mobile, AI & ERP solutions",
+                inLanguage: ["ar", "en"],
+                potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: "https://devaura.tech/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
+              },
+            ]),
           }}
         />
         <script
