@@ -148,7 +148,7 @@ export function Contact() {
                     <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">
                       ✆
                     </span>
-                    <span>+20 106 243 7507</span>
+                    <span>+201062437507</span>
                   </a>
 
                   <div className="flex items-center gap-3 pt-2 border-t border-border/60">

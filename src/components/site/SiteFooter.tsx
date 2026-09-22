@@ -66,7 +66,7 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground font-mono text-xs"
               >
                 <Phone className="h-3.5 w-3.5 text-accent" />
-                <span>+20 106 243 7507</span>
+                <span>+201062437507</span>
               </a>
             </li>
             <li className="text-xs text-muted-foreground">{t.footer.locations}</li>

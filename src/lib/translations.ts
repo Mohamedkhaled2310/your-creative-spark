@@ -405,8 +405,7 @@ export const translations = {
       servicesHeading: "Services",
       contactHeading: "Contact",
       rights: "All rights reserved.",
-      locations: "Cairo, Egypt",
-      phone: "+20 106 243 7507",
+      phone: "+201062437507",
     },
   },
   ar: {
@@ -796,7 +795,7 @@ export const translations = {
       contactHeading: "تواصل معنا",
       rights: "جميع الحقوق محفوظة.",
       locations: "القاهرة، مصر",
-      phone: "+20 106 243 7507",
+      phone: "+201062437507",
     },
   },
 };

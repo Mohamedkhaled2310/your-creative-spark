@@ -403,22 +403,23 @@ function Home() {
         {/* Bottom CTA Banner */}
         <Section className="pb-12 md:pb-16">
           <Reveal>
-            <div className="cta-panel card-pro relative overflow-hidden px-8 py-16 text-center">
-              <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
-              <div className="relative mx-auto max-w-2xl">
-                <h2 className="text-3xl font-bold text-balance sm:text-4xl text-foreground">
+            <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-surface/95 via-surface/90 to-surface-2/95 p-8 sm:p-14 lg:p-16 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] backdrop-blur-2xl group">
+              <div className="absolute -top-24 -end-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
+              <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-30" />
+              <div className="relative mx-auto max-w-2xl z-10">
+                <h2 className="text-2xl sm:text-4xl text-balance font-bold text-foreground tracking-tight leading-tight">
                   {t.cta.title}
                 </h2>
-                <p className="mx-auto mt-4 text-sm text-muted-foreground leading-relaxed">
+                <p className="mx-auto mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
                   {t.cta.subtitle}
                 </p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <button
                     type="button"
                     onClick={() => setIsConsultModalOpen(true)}
-                    className={buttonClass("primary", "px-7 py-3.5 text-sm shadow-xl shadow-primary/20")}
+                    className={buttonClass("primary", "px-7 py-3.5 text-sm")}
                   >
-                    <Sparkles className="h-4 w-4 me-2" />
+                    <Sparkles className="h-4 w-4 me-2 text-accent" />
                     <span>{t.cta.primary}</span>
                   </button>
                   <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
