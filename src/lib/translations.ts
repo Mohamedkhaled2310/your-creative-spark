@@ -221,6 +221,7 @@ export const translations = {
           role: "Product Director & SaaS Entrepreneur",
           company: "TechProduct Solutions",
           sector: "SaaS & Tech",
+          avatar: "/avatars/aymen-ellouze.webp",
         },
         {
           quote:
@@ -229,6 +230,7 @@ export const translations = {
           role: "Managing Partner",
           company: "Smart Law ERP & Legal Group",
           sector: "Legal & Corporate",
+          avatar: "/avatars/abdulaziz-al-fahid.webp",
         },
         {
           quote:
@@ -237,6 +239,7 @@ export const translations = {
           role: "Academic Innovation Director",
           company: "Saudi GradeHub Portal",
           sector: "Education & EdTech",
+          avatar: "/avatars/khaled-al-shammari.webp",
         },
         {
           quote:
@@ -245,6 +248,7 @@ export const translations = {
           role: "Chairman of the Board",
           company: "Red Sea Contracting & Road Paving Co.",
           sector: "Infrastructure & Contracting",
+          avatar: "/avatars/mamdouh-el-sayed.webp",
         },
         {
           quote:
@@ -253,6 +257,7 @@ export const translations = {
           role: "Founder & Lead Pharmacist",
           company: "Dr. Mohamed Abdel Fattah Pharmacy (Qena)",
           sector: "Healthcare & Pharmacy",
+          avatar: "/avatars/mohamed-abdel-fattah.webp",
         },
       ],
     },
@@ -606,6 +611,7 @@ export const translations = {
           role: "رائد أعمال ومدير منتجات رقمية",
           company: "TechProduct Solutions",
           sector: "التكنولوجيا والبرمجيات",
+          avatar: "/avatars/aymen-ellouze.webp",
         },
         {
           quote:
@@ -614,6 +620,7 @@ export const translations = {
           role: "الشريك التنفيذي",
           company: "مجموعة Smart Law القانونية",
           sector: "القطاع القانوني والمؤسسي",
+          avatar: "/avatars/abdulaziz-al-fahid.webp",
         },
         {
           quote:
@@ -622,6 +629,7 @@ export const translations = {
           role: "مشرف المنظومة الأكاديمية",
           company: "منصة Saudi GradeHub الوطنية",
           sector: "التعليم والتكنولوجيا التعليمية",
+          avatar: "/avatars/khaled-al-shammari.webp",
         },
         {
           quote:
@@ -630,6 +638,7 @@ export const translations = {
           role: "رئيس مجلس الإدارة",
           company: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
           sector: "المقاولات والبنية التحتية",
+          avatar: "/avatars/mamdouh-el-sayed.webp",
         },
         {
           quote:
@@ -638,6 +647,7 @@ export const translations = {
           role: "طبيب صيدلي ومؤسس الصيدلية",
           company: "صيدلية د. محمد عبد الفتاح — بقنا",
           sector: "الرعاية الصحية والصيدلة",
+          avatar: "/avatars/mohamed-abdel-fattah.webp",
         },
       ],
     },

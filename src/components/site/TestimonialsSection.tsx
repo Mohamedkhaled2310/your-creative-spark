@@ -52,66 +52,87 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
 
       {/* Main Interactive Testimonial Card */}
       <Reveal delay={180}>
-        <div className="mt-8 sm:mt-10 mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-surface/90 p-5 sm:p-8 lg:p-12 shadow-2xl backdrop-blur-xl relative">
+        <div className="mt-8 sm:mt-12 mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-surface/95 via-surface/90 to-surface-2/95 p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] backdrop-blur-2xl relative group">
           
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold text-accent">
-              <Building2 className="h-3 sm:h-3.5 w-3 sm:w-3.5 shrink-0" />
+          {/* Subtle Accent Glow effect inside card */}
+          <div className="absolute -top-24 -end-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
+          
+          <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold text-accent shadow-sm">
+              <Building2 className="h-3.5 w-3.5 shrink-0" />
               <span>{current.sector}</span>
             </span>
 
-            {/* Rating Stars */}
-            <div className="flex items-center gap-0.5 sm:gap-1 text-amber-400">
+            {/* 5-Star Rating */}
+            <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-surface/70 px-3 py-1 text-amber-400 shadow-sm backdrop-blur-sm">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-400" />
+                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
               ))}
+              <span className="text-xs font-bold text-foreground ms-1">5.0</span>
             </div>
           </div>
 
-          <div className="mt-5 sm:mt-6 relative">
-            <Quote className="h-7 w-7 sm:h-10 sm:w-10 text-primary/20 absolute -top-3 -start-3 sm:-top-4 sm:-start-4 pointer-events-none" />
-            <blockquote className="text-sm sm:text-lg md:text-xl font-medium text-foreground leading-relaxed ps-3 sm:ps-6 border-s-2 border-primary/40">
+          {/* Testimonial Quote */}
+          <div className="mt-6 sm:mt-8 relative z-10">
+            <Quote className="h-8 w-8 sm:h-12 sm:w-12 text-primary/25 absolute -top-4 -start-3 sm:-top-5 sm:-start-5 pointer-events-none" />
+            <blockquote className="text-base sm:text-lg lg:text-xl font-medium text-foreground leading-relaxed sm:leading-loose ps-4 sm:ps-7 border-s-2 border-primary/50">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
           </div>
 
-          <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-4 text-start">
-            <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto text-start">
-              <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 text-base sm:text-lg font-bold text-accent shrink-0">
-                {current.author.charAt(0)}
-              </div>
+          {/* Author & Controls Footer */}
+          <div className="mt-8 pt-6 sm:pt-8 border-t border-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
+            
+            {/* Client Profile Info */}
+            <div className="flex items-center gap-4 w-full sm:w-auto text-start">
+              {current.avatar ? (
+                <img
+                  src={current.avatar}
+                  alt={current.author}
+                  className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border-2 border-primary/40 ring-4 ring-primary/10 shadow-md shrink-0 transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border-2 border-primary/40 ring-4 ring-primary/10 text-lg sm:text-xl font-bold text-accent shrink-0">
+                  {current.author.charAt(0)}
+                </div>
+              )}
+
               <div className="flex flex-col items-start text-start min-w-0 flex-1">
-                <h3 className="text-sm sm:text-base font-bold text-foreground truncate w-full">
+                <h3 className="text-base sm:text-lg font-bold text-foreground truncate w-full tracking-tight">
                   {current.author}
                 </h3>
-                <p className="text-xs text-muted-foreground flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 mt-0.5 text-start w-full">
+                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
                   <span className="truncate">{current.role}</span>
-                  <span className="hidden sm:inline">&bull;</span>
-                  <span className="text-accent font-semibold truncate">{current.company}</span>
+                  <span className="hidden sm:inline text-border">&bull;</span>
+                  <span className="text-accent font-semibold bg-accent/10 px-2 py-0.5 rounded-md border border-accent/20 truncate">
+                    {current.company}
+                  </span>
                 </p>
               </div>
             </div>
 
-            {/* Carousel Controls - Centered on Mobile */}
-            <div className="flex items-center justify-center gap-2.5 w-full sm:w-auto">
+            {/* Carousel Controls */}
+            <div className="flex items-center justify-center gap-3 w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={prevTestimonial}
                 aria-label="Previous testimonial"
-                className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95 shadow-sm"
               >
-                {dir === "rtl" ? <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" /> : <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" />}
+                {dir === "rtl" ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
               </button>
               
-              <div className="flex items-center gap-1.5 px-2">
+              <div className="flex items-center gap-2 px-2">
                 {items.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`Go to testimonial ${idx + 1}`}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === activeIdx ? "w-5 sm:w-6 bg-primary" : "w-2 bg-border hover:bg-muted-foreground"
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      idx === activeIdx ? "w-7 bg-primary shadow-sm shadow-primary/50" : "w-2.5 bg-border hover:bg-muted-foreground"
                     }`}
                   />
                 ))}
@@ -121,9 +142,9 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
                 type="button"
                 onClick={nextTestimonial}
                 aria-label="Next testimonial"
-                className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95 shadow-sm"
               >
-                {dir === "rtl" ? <ChevronLeft className="h-4.5 w-4.5 sm:h-5 sm:w-5" /> : <ChevronRight className="h-4.5 w-4.5 sm:h-5 sm:w-5" />}
+                {dir === "rtl" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
               </button>
             </div>
           </div>
