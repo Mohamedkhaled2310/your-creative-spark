@@ -23,7 +23,7 @@ import {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Software Services — Web, Mobile, AI & Custom Systems | DevAura Tech" },
+      { title: "Software Services - Web, Mobile, AI & Custom Systems | DevAura Tech" },
       {
         name: "description",
         content:
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/services")({
           ", " +
           SEO_KEYWORDS.ar,
       },
-      { property: "og:title", content: "Software Services — DevAura Tech" },
+      { property: "og:title", content: "Software Services - DevAura Tech" },
       {
         property: "og:description",
         content:
@@ -64,21 +64,35 @@ export function Services() {
     <div className="min-h-screen">
       <SiteHeader />
 
-      <main>
+      <main className="pt-32 md:pt-28">
         {/* Hero & Feature Visual Showcase */}
-        <section className="hero-glow relative overflow-hidden px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
-          <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
+        <section className="relative isolate overflow-hidden px-4 pt-8 pb-14 sm:px-6 md:pt-12 md:pb-20">
+          {/* Ambient Glows */}
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="grid-lines grid-pan absolute inset-0 opacity-40" />
+            <div className="aurora top-[-15%] left-[25%] h-[500px] w-[500px] bg-primary/30 blur-3xl" />
+            <div
+              className="aurora top-[20%] right-[10%] h-[400px] w-[400px] bg-accent/20 blur-3xl"
+              style={{ animationDelay: "-3s" }}
+            />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+          </div>
+
           <div className="relative mx-auto max-w-7xl">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
                 className={`lg:col-span-6 text-center ${
                   dir === "rtl" ? "lg:text-right" : "lg:text-left"
                 }`}
               >
-                 <Reveal>
-                  <div className="flex justify-center lg:justify-start">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
+                <Reveal>
+                  <div
+                    className={`flex justify-center ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10">
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
                       <span>{t.servicesPage.heroBadge}</span>
                     </span>
@@ -86,31 +100,61 @@ export function Services() {
                 </Reveal>
 
                 <Reveal delay={100}>
-                  <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground">
-                    {t.servicesPage.heroTitle}
+                  <h1 className="mt-6 text-3xl font-extrabold sm:text-4xl lg:text-5xl text-foreground leading-[1.2] tracking-tight">
+                    <span className="bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
+                      {t.servicesPage.heroTitle}
+                    </span>
                   </h1>
                 </Reveal>
 
                 <Reveal delay={200}>
-                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-lg font-medium text-foreground/90 leading-relaxed md:text-xl">
+                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-base font-normal text-muted-foreground leading-relaxed md:text-lg">
                     {t.servicesPage.heroSubtitle}
                   </p>
+                </Reveal>
+
+                {/* Service Domain Badges */}
+                <Reveal delay={300}>
+                  <div
+                    className={`mt-8 flex flex-wrap gap-2 justify-center ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+                      💻 {lang === "ar" ? "تطبيقات الويب" : "Web Applications"}
+                    </span>
+                    <span className="rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+                      📱 {lang === "ar" ? "تطبيقات الموبايل" : "Mobile Apps"}
+                    </span>
+                    <span className="rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+                      📊 {lang === "ar" ? "أنظمة ERP وإدارة" : "ERP & Business Systems"}
+                    </span>
+                    <span className="rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
+                      🤖 {lang === "ar" ? "حلول الذكاء الاصطناعي" : "AI Integration"}
+                    </span>
+                  </div>
                 </Reveal>
               </div>
 
               {/* Dynamic Image Column */}
               <div className="lg:col-span-6">
                 <Reveal delay={250}>
-                  <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-3xl shadow-2xl transition-all duration-300">
-                    <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
-                      <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                      <span className="h-3 w-3 rounded-full bg-warning/70" />
-                      <span className="h-3 w-3 rounded-full bg-success/70" />
-                      <span className="ms-2 font-mono text-[11px] text-muted-foreground">
-                        DevAura Engineering Workspace
+                  <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
+                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 via-accent/20 to-sky-500/30 opacity-40 blur-2xl group-hover:opacity-70 transition duration-700 pointer-events-none" />
+
+                    <div className="relative flex items-center justify-between border-b border-border/70 bg-surface-2/90 px-4 py-2.5 rounded-t-2xl">
+                      <div className="flex items-center gap-2">
+                        <span className="h-3 w-3 rounded-full bg-rose-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-amber-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                      </div>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        devaura.tech / services-workspace
                       </span>
+                      <div className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                     </div>
-                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-surface">
+
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-b-2xl bg-surface-2">
                       <img
                         key={`services-${lang}-${theme}`}
                         src={getServicesImage(lang, theme)}
@@ -119,7 +163,7 @@ export function Services() {
                             ? "مطورون يعملون على أنظمة إدارية وذكاء اصطناعي وحوسبة سحابية"
                             : "Software developers engineering ERP systems, AI models, and Cloud Infrastructure"
                         }
-                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                     </div>

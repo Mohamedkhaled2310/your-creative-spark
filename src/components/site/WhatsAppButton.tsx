@@ -18,26 +18,21 @@ export function WhatsAppButton() {
   return (
     <aside
       aria-label={lang === "ar" ? "زر التواصل عبر واتساب" : "WhatsApp Chat"}
-      className={`fixed bottom-6 z-50 flex items-center gap-3 transition-all duration-300 ${
-        dir === "rtl" ? "left-6 flex-row-reverse" : "right-6 flex-row"
-      }`}
+      className={`fixed bottom-6 z-50 flex items-center gap-3 transition-all duration-300 ${dir === "rtl" ? "left-6 flex-row-reverse" : "right-6 flex-row"
+        }`}
     >
       {/* Interactive Tooltip Badge */}
       <div
-        className={`pointer-events-none hidden select-none items-center gap-2 rounded-2xl border border-emerald-500/20 bg-background/90 px-3.5 py-2 text-xs font-semibold text-foreground shadow-xl backdrop-blur-md transition-all duration-300 sm:flex ${
-          isHovered
+        className={`pointer-events-none hidden select-none items-center gap-2 rounded-2xl border border-emerald-500/20 bg-background/90 px-3.5 py-2 text-xs font-semibold text-foreground shadow-xl backdrop-blur-md transition-all duration-300 sm:flex ${isHovered
             ? "translate-x-0 opacity-100 scale-100"
             : dir === "rtl"
-            ? "-translate-x-2 opacity-0 scale-95"
-            : "translate-x-2 opacity-0 scale-95"
-        }`}
+              ? "-translate-x-2 opacity-0 scale-95"
+              : "translate-x-2 opacity-0 scale-95"
+          }`}
       >
         <span className="relative flex h-2 w-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-        </span>
-        <span>
-          {lang === "ar" ? "تواصل مباشرة عبر واتساب" : "Chat with us on WhatsApp"}
         </span>
       </div>
 

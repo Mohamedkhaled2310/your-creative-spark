@@ -204,6 +204,15 @@ body {
   background-image: var(--gradient-hero);
 }
 
+/* Fixed header offset - adjust if ticker height changes */
+:root {
+  --header-h: 112px;
+}
+
+html {
+  scroll-padding-top: var(--header-h);
+}
+
 @utility grid-lines {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -278,6 +287,7 @@ body {
     opacity: 0;
     transform: translateY(28px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -288,9 +298,11 @@ body {
   0% {
     transform: translate3d(-6%, -4%, 0) scale(1);
   }
+
   50% {
     transform: translate3d(6%, 6%, 0) scale(1.15);
   }
+
   100% {
     transform: translate3d(-6%, -4%, 0) scale(1);
   }
@@ -302,6 +314,7 @@ body {
       0 0,
       0 0;
   }
+
   to {
     background-position:
       72px 72px,
@@ -313,6 +326,7 @@ body {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(-50%);
   }
@@ -322,6 +336,7 @@ body {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(50%);
   }
@@ -331,16 +346,19 @@ body {
   from {
     transform: translateX(-120%);
   }
+
   to {
     transform: translateX(220%);
   }
 }
 
 @keyframes live-dot {
+
   0%,
   100% {
     box-shadow: 0 0 0 0 oklch(0.74 0.16 155 / 0.6);
   }
+
   70% {
     box-shadow: 0 0 0 8px oklch(0.74 0.16 155 / 0);
   }
@@ -351,9 +369,11 @@ body {
     transform: translateY(-100%);
     opacity: 0;
   }
+
   35% {
     opacity: 1;
   }
+
   100% {
     transform: translateY(1200%);
     opacity: 0;
@@ -495,6 +515,7 @@ body {
   display: inline-block;
   transition: color 0.3s ease;
 }
+
 .footer-draw-link::after {
   content: "";
   position: absolute;
@@ -508,17 +529,20 @@ body {
   transform-origin: right;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 [dir="rtl"] .footer-draw-link::after {
   transform-origin: left;
 }
+
 .footer-draw-link:hover {
   color: var(--foreground) !important;
 }
+
 .footer-draw-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
+
 [dir="rtl"] .footer-draw-link:hover::after {
   transform-origin: right;
 }
-

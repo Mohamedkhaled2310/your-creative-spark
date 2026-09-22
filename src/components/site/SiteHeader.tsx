@@ -26,9 +26,9 @@ export function SiteHeader() {
   ];
 
   return (
-    <>
+    <header className="fixed top-0 inset-x-0 z-50 w-full bg-background/85 backdrop-blur-xl transition-all duration-300 border-b border-border/40 shadow-sm">
       {/* Top Banner Ticker */}
-      <div className="mask-fade-x w-full overflow-hidden border-b border-border bg-surface-2/70 py-2">
+      <div className="mask-fade-x w-full overflow-hidden border-b border-border/60 bg-surface-2/70 py-1.5">
         <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-success me-2 align-middle" />
           {t.ticker}
@@ -36,13 +36,13 @@ export function SiteHeader() {
       </div>
 
       {/* Main Navbar */}
-      <header className="sticky top-0 z-50 w-full px-2 sm:px-4 py-2 sm:py-3">
+      <div className="px-2 sm:px-4 py-2 sm:py-2.5">
         <div
           className={cn(
             "mx-auto flex items-center justify-between rounded-full border border-border px-3 sm:px-6 backdrop-blur-xl transition-all duration-300 min-w-0 max-w-full",
             scrolled
               ? "max-w-5xl bg-surface/95 py-2 shadow-xl border-border/80"
-              : "max-w-6xl bg-surface/75 py-2.5 sm:py-3",
+              : "max-w-6xl bg-surface/85 py-2.5 sm:py-3",
           )}
         >
           {/* Logo */}
@@ -183,7 +183,7 @@ export function SiteHeader() {
             </div>
           </div>
         ) : null}
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

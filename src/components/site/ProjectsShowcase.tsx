@@ -43,8 +43,8 @@ export const portfolioProjects: ProjectItem[] = [
   {
     id: "acceda",
     title: {
-      en: "ACCEDA — AI Emotion Analysis",
-      ar: "نظام ACCEDA — تحليل مشاعر الأطفال بالذكاء الاصطناعي",
+      en: "ACCEDA - AI Emotion Analysis",
+      ar: "نظام ACCEDA - تحليل مشاعر الأطفال بالذكاء الاصطناعي",
     },
     subtitle: {
       en: "AI Computer Vision & Drawing Emotion Classifier",
@@ -66,7 +66,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "gradehub",
     title: {
       en: "Saudi GradeHub Platform",
-      ar: "منصة مشاريع التخرج السعودية — Saudi GradeHub",
+      ar: "منصة مشاريع التخرج السعودية - Saudi GradeHub",
     },
     subtitle: {
       en: "University Innovation & Projects Hub",
@@ -88,7 +88,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "legal-erp",
     title: {
       en: "Smart Law Firm ERP & Case Management",
-      ar: "مكتب المحاماة الذكي — نظام إدارة القضايا والمستندات",
+      ar: "مكتب المحاماة الذكي - نظام إدارة القضايا والمستندات",
     },
     subtitle: {
       en: "Enterprise Legal ERP & Document Search",
@@ -109,8 +109,8 @@ export const portfolioProjects: ProjectItem[] = [
   {
     id: "deepeye",
     title: {
-      en: "DeepEye — AI Deepfake Detection",
-      ar: "منصة DeepEye — كشف التزييف العميق والمحتوى الاصطناعي",
+      en: "DeepEye - AI Deepfake Detection",
+      ar: "منصة DeepEye - كشف التزييف العميق والمحتوى الاصطناعي",
     },
     subtitle: {
       en: "Synthetic Media & Video Verification Platform",
@@ -132,7 +132,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "athar",
     title: {
       en: "Athar Digital Solutions Platform",
-      ar: "منصة أثر — حلول رقمية متكاملة للعلامات التجارية",
+      ar: "منصة أثر - حلول رقمية متكاملة للعلامات التجارية",
     },
     subtitle: {
       en: "Brand Growth & Digital Transformation Portal",
@@ -176,7 +176,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "pharma-pos",
     title: {
       en: "Pharmacy ERP & Smart POS System (Qena)",
-      ar: "نظام إدارة الصيدليات والمخزون ونقاط البيع — بقنا",
+      ar: "نظام إدارة الصيدليات والمخزون ونقاط البيع - بقنا",
     },
     subtitle: {
       en: "Medication Expiry Tracking & Inventory Automation",
@@ -197,8 +197,8 @@ export const portfolioProjects: ProjectItem[] = [
   {
     id: "attendexa",
     title: {
-      en: "Attendexa — Academic Attendance & Scheduling",
-      ar: "نظام Attendexa — إدارة الحضور والجداول الجامعية",
+      en: "Attendexa - Academic Attendance & Scheduling",
+      ar: "نظام Attendexa - إدارة الحضور والجداول الجامعية",
     },
     subtitle: {
       en: "Smart Student Portal & Schedule Management",
@@ -220,7 +220,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "var-simulation",
     title: {
       en: "3D Sports Simulation & Sensor Telemetry",
-      ar: "نظام المحاكاة الرياضية ثلاثية الأبعاد والمستشعرات — VAR 3D",
+      ar: "نظام المحاكاة الرياضية ثلاثية الأبعاد والمستشعرات - VAR 3D",
     },
     subtitle: {
       en: "Real-Time 3D Ball & Player Telemetry System",
@@ -242,7 +242,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "field-monitoring",
     title: {
       en: "Field Safety & Intelligent Inspection Dashboard",
-      ar: "المراقبة الميدانية — نظام الرصد والتحليل الذكي للسلامة",
+      ar: "المراقبة الميدانية - نظام الرصد والتحليل الذكي للسلامة",
     },
     subtitle: {
       en: "Safety Monitoring & Real-time Inspection Analytics",
@@ -264,7 +264,7 @@ export const portfolioProjects: ProjectItem[] = [
     id: "istilham",
     title: {
       en: "Istilham Career Guidance Platform",
-      ar: "منصة استلهام — الإرشاد المهني والمحاكاة التفاعلية",
+      ar: "منصة استلهام - الإرشاد المهني والمحاكاة التفاعلية",
     },
     subtitle: {
       en: "Interactive Skill Evaluation & Career Orientation",
