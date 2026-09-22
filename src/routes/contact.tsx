@@ -6,12 +6,15 @@ import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { sendContactEmail } from "@/lib/emailjs";
 import {
   Mail,
   Calendar,
   Sparkles,
   Send,
   CheckCircle2,
+  AlertCircle,
+  Loader2,
   Clock,
   Instagram,
   Facebook,
@@ -50,11 +53,13 @@ export const Route = createFileRoute("/contact")({
 });
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-input bg-surface-2/60 px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/20";
+  "mt-2 w-full rounded-xl border border-input bg-surface-2/60 px-4 py-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60 disabled:cursor-not-allowed";
 
 export function Contact() {
   const { t, lang, theme } = useApp();
   const [sent, setSent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     company: "",
@@ -63,9 +68,24 @@ export function Contact() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    setIsSubmitting(true);
+    setErrorMsg(null);
+
+    const res = await sendContactEmail(formData);
+
+    if (res.success) {
+      setSent(true);
+    } else {
+      setErrorMsg(
+        res.error ||
+          (lang === "ar"
+            ? "حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى أو التواصل معنا عبر الواتساب مباشرة."
+            : "Failed to send message. Please try again or reach out via WhatsApp directly."),
+      );
+    }
+    setIsSubmitting(false);
   };
 
   return (
@@ -212,11 +232,19 @@ export function Contact() {
                   </div>
                 ) : (
                   <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+                    {errorMsg && (
+                      <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-xs text-destructive animate-[fade-up_0.2s_ease-out]">
+                        <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                        <div className="flex-1 leading-relaxed">{errorMsg}</div>
+                      </div>
+                    )}
+
                     <div className="grid gap-5 sm:grid-cols-2">
                       <label className="block text-xs font-medium text-foreground">
                         {t.contactPage.formNameLabel} *
                         <input
                           required
+                          disabled={isSubmitting}
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                           className={fieldClass}
@@ -226,6 +254,7 @@ export function Contact() {
                       <label className="block text-xs font-medium text-foreground">
                         {t.contactPage.formCompanyLabel}
                         <input
+                          disabled={isSubmitting}
                           value={formData.company}
                           onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                           className={fieldClass}
@@ -240,6 +269,7 @@ export function Contact() {
                         <input
                           required
                           type="email"
+                          disabled={isSubmitting}
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           className={fieldClass}
@@ -249,6 +279,7 @@ export function Contact() {
                       <label className="block text-xs font-medium text-foreground">
                         {t.contactPage.formServiceLabel}
                         <select
+                          disabled={isSubmitting}
                           className={fieldClass}
                           value={formData.service}
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
@@ -269,6 +300,7 @@ export function Contact() {
                       {t.contactPage.formMessageLabel} *
                       <textarea
                         required
+                        disabled={isSubmitting}
                         rows={5}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -279,10 +311,20 @@ export function Contact() {
 
                     <button
                       type="submit"
+                      disabled={isSubmitting}
                       className={buttonClass("primary", "w-full justify-center py-3.5 text-sm")}
                     >
-                      <Send className="h-4 w-4 me-2" />
-                      <span>{t.contactPage.formSubmit}</span>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="h-4 w-4 me-2 animate-spin" />
+                          <span>{lang === "ar" ? "جاري الإرسال..." : "Sending..."}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-4 w-4 me-2" />
+                          <span>{t.contactPage.formSubmit}</span>
+                        </>
+                      )}
                     </button>
                   </form>
                 )}

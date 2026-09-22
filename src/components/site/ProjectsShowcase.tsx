@@ -317,7 +317,7 @@ export function ProjectsShowcase({
     };
   }, [isAutoPlay, filteredProjects.length]);
 
-  const currentProject = filteredProjects[currentIndex] || filteredProjects[0];
+  const currentProject = (filteredProjects[currentIndex] || filteredProjects[0] || portfolioProjects[0]) as ProjectItem;
 
   return (
     <div className={`relative ${className}`}>
