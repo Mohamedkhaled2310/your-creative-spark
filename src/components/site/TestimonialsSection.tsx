@@ -126,27 +126,6 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
           </div>
         </div>
       </Reveal>
-
-      {/* Grid Quick Selector for all clients */}
-      <Reveal delay={240}>
-        <div className="mt-6 mx-auto max-w-5xl grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {items.map((item, idx) => (
-            <button
-              key={item.author}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={`rounded-2xl border p-4 text-start transition-all duration-300 ${
-                idx === activeIdx
-                  ? "border-primary bg-primary/10 ring-1 ring-primary/30 shadow-md scale-[1.02]"
-                  : "border-border/80 bg-surface/50 opacity-70 hover:opacity-100 hover:border-primary/30"
-              }`}
-            >
-              <p className="text-xs font-bold text-foreground truncate">{item.author}</p>
-              <p className="text-[10px] text-muted-foreground truncate">{item.company}</p>
-            </button>
-          ))}
-        </div>
-      </Reveal>
     </section>
   );
 }
