@@ -8,10 +8,12 @@ import { useApp } from "@/lib/app-context";
 import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import { Target, Compass, Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 
+import { getAboutImage } from "@/lib/dynamic-images";
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About DevAura Tech — Software House, Mission & Principles | من نحن" },
+      { title: "About DevAura Tech - Software House, Mission & Principles | من نحن" },
       {
         name: "description",
         content:
@@ -49,126 +51,71 @@ export function About() {
 
       <main>
         {/* Hero Section */}
-        <section className="hero-glow relative overflow-hidden px-6 pt-20 pb-20 md:pt-24 md:pb-24">
+        <section className="hero-glow relative overflow-hidden px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
           <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
-          <div className="relative mx-auto max-w-4xl text-center">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
-                <Sparkles className="h-3.5 w-3.5 text-accent" />
-                <span>{t.aboutPage.badge}</span>
-              </span>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <h1 className="mt-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl text-foreground">
-                {t.aboutPage.heroTitle}
-              </h1>
-            </Reveal>
-
-            <Reveal delay={150}>
-              <div className="mx-auto my-8 flex justify-center">
-                <div className="card-pro relative group inline-flex items-center justify-center p-6 sm:p-8 bg-surface/90 backdrop-blur-xl border border-border shadow-2xl rounded-2xl">
-                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-40 blur-xl group-hover:opacity-75 transition duration-500 pointer-events-none" />
-                  <img
-                    src={getLogoPath(lang, theme, "full")}
-                    alt="DevAura Tech — Ideas to Code to Real Solutions"
-                    className="brand-logo-full relative h-28 md:h-36 w-auto object-contain"
-                  />
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={200}>
-              <p className="mx-auto max-w-2xl text-base text-muted-foreground leading-relaxed md:text-lg">
-                {t.aboutPage.heroSubtitle}
-              </p>
-            </Reveal>
-
-            {/* Showcase Visual Cards with Browser Chrome */}
-            <Reveal delay={300}>
-              <div className="mx-auto mt-12 grid gap-8 md:grid-cols-2 text-start">
-                <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-2xl shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-2xl">
-                  <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
-                    <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                    <span className="h-3 w-3 rounded-full bg-warning/70" />
-                    <span className="h-3 w-3 rounded-full bg-success/70" />
-                    <span className="ms-2 font-mono text-[11px] text-muted-foreground">
-                      enterprise-platform.devaura.app
+          <div className="relative mx-auto max-w-7xl">
+            <div className="grid items-center gap-10 lg:grid-cols-12">
+              {/* Text Column */}
+              <div
+                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                  }`}
+              >
+                <Reveal>
+                  <div className="flex justify-center lg:justify-start">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
+                      <Sparkles className="h-3.5 w-3.5 text-accent" />
+                      <span>{t.aboutPage.badge}</span>
                     </span>
                   </div>
-                  <div className="relative aspect-video overflow-hidden bg-surface">
-                    <img
-                      src="/about-1.webp"
-                      alt={
-                        lang === "ar"
-                          ? "منصات ومواقع المؤسسات — ديف أورا تيك"
-                          : "Enterprise & Web Platforms — DevAura Tech"
-                      }
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[11px] font-semibold text-primary">
-                      <Sparkles className="h-3 w-3" />
-                      <span>
-                        {lang === "ar"
-                          ? "حلول الويب والمؤسسات"
-                          : "Enterprise & Web Systems"}
-                      </span>
-                    </div>
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                      {lang === "ar"
-                        ? "هندسة وتطوير أنظمة سحابية متقدمة تواكب تطلعات المؤسسات والشركات الناشئة."
-                        : "Engineering advanced cloud architectures and portals tailored for scale and performance."}
-                    </p>
-                  </div>
-                </div>
+                </Reveal>
 
-                <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-2xl shadow-xl transition-all duration-300 hover:border-accent/50 hover:shadow-2xl">
-                  <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
-                    <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                    <span className="h-3 w-3 rounded-full bg-warning/70" />
-                    <span className="h-3 w-3 rounded-full bg-success/70" />
-                    <span className="ms-2 font-mono text-[11px] text-muted-foreground">
-                      ai-intelligence.devaura.app
-                    </span>
-                  </div>
-                  <div className="relative aspect-video overflow-hidden bg-surface">
-                    <img
-                      src="/about-2.webp"
-                      alt={
-                        lang === "ar"
-                          ? "أنظمة الذكاء الاصطناعي — ديف أورا تيك"
-                          : "AI & Machine Learning Solutions — DevAura Tech"
-                      }
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div className="p-4 sm:p-5">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-accent">
-                      <Sparkles className="h-3 w-3" />
-                      <span>
-                        {lang === "ar"
-                          ? "الذكاء الاصطناعي والأتمتة"
-                          : "AI & Smart Automation"}
+                <Reveal delay={100}>
+                  <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground">
+                    {t.aboutPage.heroTitle}
+                  </h1>
+                </Reveal>
+
+                <Reveal delay={200}>
+                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-lg font-medium text-foreground/90 leading-relaxed md:text-xl">
+                    {t.aboutPage.heroSubtitle}
+                  </p>
+                </Reveal>
+              </div>
+
+              {/* Dynamic Image Column */}
+              <div className="lg:col-span-6">
+                <Reveal delay={300}>
+                  <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-3xl shadow-2xl transition-all duration-300">
+                    <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
+                      <span className="h-3 w-3 rounded-full bg-destructive/70" />
+                      <span className="h-3 w-3 rounded-full bg-warning/70" />
+                      <span className="h-3 w-3 rounded-full bg-success/70" />
+                      <span className="ms-2 font-mono text-[11px] text-muted-foreground">
+                        DevAura Engineering Workspace
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                      {lang === "ar"
-                        ? "نماذج ذكاء اصطناعي وأتمتة ذكية تساند قرارات العمل وتحسّن الكفاءة التشغيلية."
-                        : "Custom machine learning models and intelligent automation to streamline operations."}
-                    </p>
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-surface">
+                      <img
+                        key={`about-${lang}-${theme}`}
+                        src={getAboutImage(lang, theme)}
+                        alt={
+                          lang === "ar"
+                            ? "فريق عمل ديف أورا تيك يناقش أتمتة الأنظمة وبنية البرمجيات"
+                            : "DevAura Tech Engineering Team reviewing Architecture & Cloud Systems"
+                        }
+                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
         {/* Mission & Vision Cards */}
-        <Section className="py-14 md:py-20">
+        <Section className="py-10 md:py-14">
           <div className="grid gap-6 md:grid-cols-2">
             <Reveal delay={100}>
               <div className="card-pro flex h-full flex-col justify-between p-8">
@@ -205,7 +152,7 @@ export function About() {
         </Section>
 
         {/* Core Principles */}
-        <Section className="py-14 md:py-20">
+        <Section className="py-10 md:py-14">
           <SectionHeading
             title={t.aboutPage.principlesTitle}
             subtitle={t.aboutPage.principlesSubtitle}
@@ -226,7 +173,7 @@ export function About() {
         </Section>
 
         {/* CTA */}
-        <Section className="pb-24 md:pb-32">
+        <Section className="pb-12 md:pb-16">
           <Reveal>
             <div className="cta-panel card-pro relative overflow-hidden px-8 py-14 text-center">
               <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
