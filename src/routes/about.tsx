@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/about" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),

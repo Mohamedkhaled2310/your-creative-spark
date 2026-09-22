@@ -113,8 +113,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
-      { property: "og:image:alt", content: "DevAura Tech — Ideas to Code to Real Solutions" },
+      { property: "og:image", content: "https://devaura.tech/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:alt", content: "DevAura Tech — Custom Software House & Digital Solutions" },
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -124,7 +127,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
+      { name: "twitter:image", content: "https://devaura.tech/og-image.png" },
+      { name: "twitter:image:alt", content: "DevAura Tech — Custom Software House & Digital Solutions" },
     ],
     links: [
       { rel: "canonical", href: "https://devaura.tech/" },
@@ -166,8 +170,8 @@ function RootShell({ children }: { children: ReactNode }) {
               name: "DevAura Tech",
               alternateName: ["DevAura", "ديف أورا"],
               url: "https://devaura.tech",
-              logo: "https://devaura.tech/logo-full.png",
-              image: "https://devaura.tech/logo-full.png",
+              logo: "https://devaura.tech/og-image.png",
+              image: "https://devaura.tech/og-image.png",
               description:
                 "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, APIs, and system integrations.",
               sameAs: [
