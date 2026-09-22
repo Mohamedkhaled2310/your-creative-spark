@@ -75,19 +75,19 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
             </blockquote>
           </div>
 
-          <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border/80 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-4 text-center sm:text-start">
-            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+          <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-4 text-start">
+            <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto text-start">
               <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 text-base sm:text-lg font-bold text-accent shrink-0">
                 {current.author.charAt(0)}
               </div>
-              <div className="flex flex-col items-center sm:items-start">
-                <h3 className="text-sm sm:text-base font-bold text-foreground">
+              <div className="flex flex-col items-start text-start min-w-0 flex-1">
+                <h3 className="text-sm sm:text-base font-bold text-foreground truncate w-full">
                   {current.author}
                 </h3>
-                <p className="text-xs text-muted-foreground flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 mt-0.5">
-                  <span>{current.role}</span>
+                <p className="text-xs text-muted-foreground flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1.5 mt-0.5 text-start w-full">
+                  <span className="truncate">{current.role}</span>
                   <span className="hidden sm:inline">&bull;</span>
-                  <span className="text-accent font-semibold">{current.company}</span>
+                  <span className="text-accent font-semibold truncate">{current.company}</span>
                 </p>
               </div>
             </div>
