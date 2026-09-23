@@ -27,7 +27,7 @@ export const Route = createFileRoute("/about")({
           ", " +
           SEO_KEYWORDS.en,
       },
-      { property: "og:title", content: "About DevAura Tech — Software House & Digital Innovation" },
+      { property: "og:title", content: "About DevAura Tech - Software House & Digital Innovation" },
       {
         property: "og:description",
         content:
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/about")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/about" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -49,20 +49,35 @@ export function About() {
     <div className="min-h-screen">
       <SiteHeader />
 
-      <main>
+      <main className="pt-32 md:pt-28">
         {/* Hero Section */}
-        <section className="hero-glow relative overflow-hidden px-4 pt-10 pb-12 sm:px-6 md:pt-14 md:pb-16">
-          <div className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
+        <section className="relative isolate overflow-hidden px-4 pt-8 pb-14 sm:px-6 md:pt-12 md:pb-20">
+          {/* Ambient Glows */}
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="grid-lines grid-pan absolute inset-0 opacity-40" />
+            <div className="aurora top-[-15%] left-[20%] h-[500px] w-[500px] bg-primary/25 blur-3xl" />
+            <div
+              className="aurora top-[20%] right-[15%] h-[400px] w-[400px] bg-accent/20 blur-3xl"
+              style={{ animationDelay: "-4s" }}
+            />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+          </div>
+
           <div className="relative mx-auto max-w-7xl">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
-                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
-                  }`}
+                className={`lg:col-span-6 text-center ${
+                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                }`}
               >
                 <Reveal>
-                  <div className="flex justify-center lg:justify-start">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-muted-foreground backdrop-blur shadow-sm">
+                  <div
+                    className={`flex justify-center ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10">
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
                       <span>{t.aboutPage.badge}</span>
                     </span>
@@ -70,31 +85,61 @@ export function About() {
                 </Reveal>
 
                 <Reveal delay={100}>
-                  <h1 className="mt-6 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl text-foreground">
-                    {t.aboutPage.heroTitle}
+                  <h1 className="mt-6 text-3xl font-extrabold sm:text-4xl lg:text-5xl text-foreground leading-[1.2] tracking-tight">
+                    <span className="bg-gradient-to-r from-foreground via-foreground to-muted-foreground bg-clip-text text-transparent">
+                      {t.aboutPage.heroTitle}
+                    </span>
                   </h1>
                 </Reveal>
 
                 <Reveal delay={200}>
-                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-lg font-medium text-foreground/90 leading-relaxed md:text-xl">
+                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-base font-normal text-muted-foreground leading-relaxed md:text-lg">
                     {t.aboutPage.heroSubtitle}
                   </p>
+                </Reveal>
+
+                {/* Quick Highlight Pills */}
+                <Reveal delay={300}>
+                  <div
+                    className={`mt-8 flex flex-wrap gap-2.5 justify-center ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-medium text-foreground">
+                      <span className="h-2 w-2 rounded-full bg-accent" />
+                      <span>{lang === "ar" ? "القاهرة، مصر" : "Cairo, Egypt HQ"}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-medium text-foreground">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      <span>{lang === "ar" ? "دعم الخليج والسعودية عن بُعد" : "KSA & Gulf Support"}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-medium text-foreground">
+                      <span className="h-2 w-2 rounded-full bg-primary" />
+                      <span>{lang === "ar" ? "100% ملكية الكود" : "100% Code Ownership"}</span>
+                    </span>
+                  </div>
                 </Reveal>
               </div>
 
               {/* Dynamic Image Column */}
               <div className="lg:col-span-6">
-                <Reveal delay={300}>
-                  <div className="card-pro group overflow-hidden border border-border bg-surface/85 backdrop-blur-md rounded-3xl shadow-2xl transition-all duration-300">
-                    <div className="flex items-center gap-2 border-b border-border/80 bg-surface-2/80 px-4 py-3">
-                      <span className="h-3 w-3 rounded-full bg-destructive/70" />
-                      <span className="h-3 w-3 rounded-full bg-warning/70" />
-                      <span className="h-3 w-3 rounded-full bg-success/70" />
-                      <span className="ms-2 font-mono text-[11px] text-muted-foreground">
-                        DevAura Engineering Workspace
+                <Reveal delay={250}>
+                  <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
+                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-30 blur-2xl group-hover:opacity-60 transition duration-700 pointer-events-none" />
+
+                    <div className="relative flex items-center justify-between border-b border-border/70 bg-surface-2/90 px-4 py-2.5 rounded-t-2xl">
+                      <div className="flex items-center gap-2">
+                        <span className="h-3 w-3 rounded-full bg-rose-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-amber-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                      </div>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        devaura.tech / engineering-team
                       </span>
+                      <div className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                     </div>
-                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden bg-surface">
+
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-b-2xl bg-surface-2">
                       <img
                         key={`about-${lang}-${theme}`}
                         src={getAboutImage(lang, theme)}
@@ -103,7 +148,7 @@ export function About() {
                             ? "فريق عمل ديف أورا تيك يناقش أتمتة الأنظمة وبنية البرمجيات"
                             : "DevAura Tech Engineering Team reviewing Architecture & Cloud Systems"
                         }
-                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                     </div>

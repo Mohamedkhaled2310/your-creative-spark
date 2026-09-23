@@ -9,9 +9,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary text-primary-foreground glow-ring hover:-translate-y-0.5 hover:brightness-110",
+    "bg-primary/90 hover:bg-primary text-primary-foreground border border-primary/30 shadow-md shadow-primary/10 hover:-translate-y-0.5 hover:shadow-primary/20 transition-all duration-300",
   outline:
-    "border border-border bg-surface/60 text-foreground hover:-translate-y-0.5 hover:border-primary/60 hover:bg-surface-2",
+    "border border-border/80 bg-surface/80 text-foreground backdrop-blur-md hover:-translate-y-0.5 hover:border-primary/50 hover:bg-surface-2 transition-all duration-300 shadow-sm",
   ghost:
     "text-muted-foreground hover:text-foreground after:absolute after:bottom-1.5 after:left-6 after:h-px after:w-[calc(100%-3rem)] after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100",
 };

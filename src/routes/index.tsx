@@ -28,13 +28,14 @@ import {
   ShieldCheck,
   Zap,
   Calendar,
+  Shield,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "DevAura Tech — Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+        title: "DevAura Tech - Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
       },
       {
         name: "description",
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/")({
           SEO_KEYWORDS.ar +
           ", تيك توك, تسويق تيك توك, مؤثر تيك توك, TikTok, TikTok marketing, TikTok content, TikTok video",
       },
-      { property: "og:title", content: "DevAura Tech — Software House & Digital Solutions" },
+      { property: "og:title", content: "DevAura Tech - Software House & Digital Solutions" },
       {
         property: "og:description",
         content:
@@ -58,15 +59,15 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image", content: "https://devaura.tech/og-image.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura Tech — Software House & Digital Solutions" },
+      { name: "twitter:title", content: "DevAura Tech - Software House & Digital Solutions" },
       {
         name: "twitter:description",
         content:
           "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
+      { name: "twitter:image", content: "https://devaura.tech/og-image.png" },
     ],
   }),
   component: Home,
@@ -84,23 +85,23 @@ function Home() {
     <div className="min-h-screen">
       <SiteHeader />
 
-      <main>
+      <main className="pt-32 md:pt-28">
         {/* Hero Section */}
-        <section className="relative isolate overflow-hidden px-4 pt-10 pb-14 sm:px-6 md:pt-14 md:pb-16">
-          {/* Ambient Glows */}
+        <section className="relative isolate overflow-hidden px-4 pt-8 pb-14 sm:px-6 md:pt-12 md:pb-20">
+          {/* Ambient Glows & Grid */}
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="grid-lines grid-pan absolute inset-0 opacity-60" />
-            <div className="aurora top-[-16%] left-[10%] h-[450px] w-[450px] bg-primary/35" />
+            <div className="grid-lines grid-pan absolute inset-0 opacity-40" />
+            <div className="aurora top-[-20%] left-[15%] h-[550px] w-[550px] bg-primary/30 blur-3xl" />
             <div
-              className="aurora top-[10%] right-[10%] h-[380px] w-[380px] bg-accent/25"
-              style={{ animationDelay: "-6s" }}
+              className="aurora top-[15%] right-[10%] h-[480px] w-[480px] bg-accent/20 blur-3xl"
+              style={{ animationDelay: "-5s" }}
             />
-            <div className="scanline absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-accent/10 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+            <div className="scanline absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-primary/10 via-accent/5 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           <div className="relative mx-auto max-w-7xl">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
                 className={`lg:col-span-6 text-center ${
@@ -113,8 +114,11 @@ function Home() {
                       dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
                     }`}
                   >
-                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur shadow-sm">
-                      <span className="live-dot h-2 w-2 rounded-full bg-success" />
+                    <span className="inline-flex items-center gap-2.5 rounded-full border border-primary/30 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
+                      </span>
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
                       <span>{t.hero.badge}</span>
                     </span>
@@ -122,15 +126,17 @@ function Home() {
                 </Reveal>
 
                 <Reveal delay={100}>
-                  <h1 className="mt-6 text-3xl font-bold text-balance sm:text-4xl md:text-4xl lg:text-[3rem]">
-                    <span>{t.hero.titleLine1}</span>
+                  <h1 className="mt-6 text-3xl font-extrabold text-balance sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.18] tracking-tight">
+                    <span className="text-foreground">{t.hero.titleLine1}</span>
                     <br />
-                    <span className="text-gradient ">{t.hero.titleLine2}</span>
+                    <span className="bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text text-transparent drop-shadow-sm">
+                      {t.hero.titleLine2}
+                    </span>
                   </h1>
                 </Reveal>
 
                 <Reveal delay={200}>
-                  <p className="mt-6 max-w-xl mx-auto lg:mx-0 text-base text-muted-foreground leading-relaxed md:text-lg">
+                  <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-muted-foreground leading-relaxed md:text-lg">
                     {t.hero.description}
                   </p>
                 </Reveal>
@@ -146,10 +152,10 @@ function Home() {
                       onClick={() => setIsConsultModalOpen(true)}
                       className={buttonClass(
                         "primary",
-                        "px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm shadow-xl shadow-primary/20"
+                        "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-transform duration-200"
                       )}
                     >
-                      <Sparkles className="h-4 w-4 me-2" />
+                      <Sparkles className="h-4 w-4 me-2 animate-pulse" />
                       <span>{t.hero.ctaPrimary}</span>
                       {dir === "rtl" ? (
                         <ArrowLeft className="h-4 w-4 ms-2" />
@@ -159,20 +165,63 @@ function Home() {
                     </button>
                     <Link
                       to="/services"
-                      className={buttonClass("outline", "px-5 sm:px-7 py-3 sm:py-3.5 text-xs sm:text-sm")}
+                      className={buttonClass(
+                        "outline",
+                        "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold hover:border-primary/50"
+                      )}
                     >
                       {t.hero.ctaSecondary}
                     </Link>
                   </div>
                 </Reveal>
+
+                {/* Trust guarantee micro-pills */}
+                <Reveal delay={350}>
+                  <div
+                    className={`mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-muted-foreground ${
+                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-success">✓</span>
+                      <span>{lang === "ar" ? "استشارة فنية مجانية" : "Free Discovery Call"}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-success">✓</span>
+                      <span>{lang === "ar" ? "اتفاقية NDA لحماية فكرتك" : "Signed NDA Guarantee"}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="text-success">✓</span>
+                      <span>{lang === "ar" ? "ملكية 100% للكود" : "100% Code Ownership"}</span>
+                    </span>
+                  </div>
+                </Reveal>
               </div>
 
-              {/* Dynamic Image Column */}
+              {/* Dynamic Image Column with IDE/Browser Chrome */}
               <div className="lg:col-span-6">
                 <Reveal delay={250}>
-                  <div className="relative group overflow-hidden rounded-3xl border border-border bg-surface/90 shadow-2xl backdrop-blur-xl">
-                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 to-accent/30 opacity-30 blur-2xl group-hover:opacity-50 transition duration-700 pointer-events-none" />
-                    <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-3xl bg-surface-2">
+                  <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
+                    <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 via-accent/20 to-sky-500/30 opacity-40 blur-2xl group-hover:opacity-70 transition duration-700 pointer-events-none" />
+
+                    {/* Window Controls Bar */}
+                    <div className="relative flex items-center justify-between border-b border-border/70 bg-surface-2/90 px-4 py-2.5 rounded-t-2xl">
+                      <div className="flex items-center gap-2">
+                        <span className="h-3 w-3 rounded-full bg-rose-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-amber-500/80" />
+                        <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                      </div>
+                      <div className="rounded-md border border-border/60 bg-surface/70 px-3 py-0.5 text-[10px] font-mono text-muted-foreground flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        <span>devaura.tech / live-production</span>
+                      </div>
+                      <div className="text-[10px] font-mono text-accent font-semibold">
+                        DevAura Workspace
+                      </div>
+                    </div>
+
+                    {/* Hero Image */}
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-b-2xl bg-surface-2">
                       <img
                         key={`hero-${lang}-${theme}`}
                         src={getHeroImage(lang, theme)}
@@ -182,8 +231,23 @@ function Home() {
                             : "DevAura Tech Software Engineering Team & Live Code"
                         }
                         loading="eager"
-                        className="h-full w-full object-cover object-center transition-all duration-700"
+                        className="h-full w-full object-cover object-center transition-all duration-700 group-hover:scale-[1.02]"
                       />
+                    </div>
+
+                    {/* Floating Overlay Badge */}
+                    <div className="absolute -bottom-4 -right-2 sm:bottom-4 sm:right-4 rounded-xl border border-border/80 bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl hidden sm:flex items-center gap-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                        <Shield className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <div className="text-xs font-bold text-foreground">
+                          {lang === "ar" ? "كود نظيف 100%" : "Clean & Scalable Code"}
+                        </div>
+                        <div className="text-[10px] text-muted-foreground">
+                          {lang === "ar" ? "مع توثيق ومعايير أمان" : "Documented & Security Checked"}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </Reveal>
@@ -192,13 +256,16 @@ function Home() {
 
             {/* Stats Counter Bar */}
             <Reveal delay={400}>
-              <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-xl sm:grid-cols-3">
-                {t.hero.stats.map((s) => (
-                  <div key={s.label} className="bg-surface/85 px-6 py-7 backdrop-blur text-center">
-                    <div className="font-display text-3xl font-bold text-accent md:text-4xl">
+              <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-2xl sm:grid-cols-3">
+                {t.hero.stats.map((s, idx) => (
+                  <div
+                    key={s.label}
+                    className="bg-surface/90 px-6 py-6 backdrop-blur-xl text-center group hover:bg-surface transition-colors"
+                  >
+                    <div className="font-display text-3xl font-extrabold text-accent md:text-4xl group-hover:scale-105 transition-transform duration-200">
                       {s.value}
                     </div>
-                    <div className="mt-1.5 eyebrow text-[10px] font-medium text-muted-foreground">
+                    <div className="mt-1 eyebrow text-[11px] font-semibold text-muted-foreground">
                       {s.label}
                     </div>
                   </div>
@@ -220,7 +287,7 @@ function Home() {
         <Section className="py-10 md:py-14">
           <div className="grid items-center gap-10 md:grid-cols-2">
             <Reveal>
-              <div className="relative">
+              <div className={`relative text-center ${dir === "rtl" ? "md:text-right" : "md:text-left"}`}>
                 <span className="eyebrow mb-2 block">{t.meta.siteName}</span>
                 <h2 className="text-3xl font-bold leading-tight text-balance sm:text-4xl lg:text-[2.6rem]">
                   {t.intro.title}
@@ -230,7 +297,7 @@ function Home() {
             <Reveal delay={120}>
               <div className="card-pro p-7 md:p-8 flex flex-col justify-between">
                 <div className="mb-6 flex items-center justify-between border-b border-border/80 pb-5">
-              
+
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-[11px] font-semibold text-success">
                     <span className="live-dot h-1.5 w-1.5 rounded-full bg-success" />
                     {lang === "ar" ? "نحول الأفكار إلى واقع" : "Ideas → Code → Solutions"}
@@ -403,22 +470,23 @@ function Home() {
         {/* Bottom CTA Banner */}
         <Section className="pb-12 md:pb-16">
           <Reveal>
-            <div className="cta-panel card-pro relative overflow-hidden px-8 py-16 text-center">
-              <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
-              <div className="relative mx-auto max-w-2xl">
-                <h2 className="text-3xl font-bold text-balance sm:text-4xl text-foreground">
+            <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-surface/95 via-surface/90 to-surface-2/95 p-8 sm:p-14 lg:p-16 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] backdrop-blur-2xl group">
+              <div className="absolute -top-24 -end-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
+              <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-30" />
+              <div className="relative mx-auto max-w-2xl z-10">
+                <h2 className="text-2xl sm:text-4xl text-balance font-bold text-foreground tracking-tight leading-tight">
                   {t.cta.title}
                 </h2>
-                <p className="mx-auto mt-4 text-sm text-muted-foreground leading-relaxed">
+                <p className="mx-auto mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
                   {t.cta.subtitle}
                 </p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
                   <button
                     type="button"
                     onClick={() => setIsConsultModalOpen(true)}
-                    className={buttonClass("primary", "px-7 py-3.5 text-sm shadow-xl shadow-primary/20")}
+                    className={buttonClass("primary", "px-7 py-3.5 text-sm")}
                   >
-                    <Sparkles className="h-4 w-4 me-2" />
+                    <Sparkles className="h-4 w-4 me-2 text-accent" />
                     <span>{t.cta.primary}</span>
                   </button>
                   <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>

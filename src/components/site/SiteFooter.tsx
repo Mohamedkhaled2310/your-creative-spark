@@ -1,102 +1,167 @@
 import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
-import { getLogoPath } from "@/lib/translations";
-import { Instagram, Facebook, Phone } from "lucide-react";
+import { getLogoPath, techStackList } from "@/lib/translations";
+import { Instagram, Facebook, Phone, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 
 export function SiteFooter() {
   const { t, lang, theme } = useApp();
 
   return (
-    <footer className="border-t border-border bg-surface/50 backdrop-blur">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Link to="/" className="inline-block group">
-            <img
-              src={getLogoPath(lang, theme)}
-              alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-              className="brand-logo-cropped h-11 md:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </Link>
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground leading-relaxed">
-            {t.footer.tagline}
-          </p>
-        </div>
+    <footer className="border-t border-border/80 bg-surface/70 backdrop-blur-xl relative overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
+        <div className="grid grid-cols-2 gap-6 lg:grid-cols-12 relative z-10">
+          
+          {/* Column 1: Brand & Tagline + NDA Shield (Full width on mobile, 4 cols on lg) */}
+          <div className="col-span-2 lg:col-span-4 space-y-3">
+            <Link to="/" className="inline-block group">
+              <img
+                src={getLogoPath(lang, theme)}
+                alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
+                className="brand-logo-cropped h-9 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+            
+            <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
+              {t.footer.tagline}
+            </p>
 
-        <div>
-          <h4 className="text-sm font-semibold text-foreground">{t.footer.companyHeading}</h4>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-            <li>
-              <Link to="/" className="transition-colors hover:text-foreground">
-                {t.nav.home}
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="transition-colors hover:text-foreground">
-                {t.nav.about}
-              </Link>
-            </li>
-            <li>
-              <Link to="/services" className="transition-colors hover:text-foreground">
-                {t.nav.services}
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className="transition-colors hover:text-foreground">
-                {t.nav.contact}
-              </Link>
-            </li>
-          </ul>
-        </div>
+            {/* Guarantee / NDA Shield Badge */}
+            <div className="inline-flex items-center gap-2.5 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2 backdrop-blur-sm">
+              <ShieldCheck className="h-4 w-4 text-accent shrink-0" />
+              <div className="flex flex-col text-start">
+                <span className="text-[11px] font-bold text-foreground">{t.footer.guaranteeTitle}</span>
+                <span className="text-[10px] text-muted-foreground">{t.footer.guaranteeSub}</span>
+              </div>
+            </div>
 
-        <div>
-          <h4 className="text-sm font-semibold text-foreground">{t.footer.contactHeading}</h4>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-            <li>
+            {/* Social Channels Side-by-Side */}
+            <div className="pt-1 flex items-center gap-2.5">
               <a
-                href="mailto:info@devaura.tech"
-                className="transition-colors hover:text-foreground"
+                href="https://www.instagram.com/devaura_tech/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DevAura Instagram"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent shadow-sm"
               >
-                info@devaura.tech
+                <Instagram className="h-3.5 w-3.5" />
               </a>
-            </li>
-            <li>
               <a
-                href="tel:+201062437507"
-                dir="ltr"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground font-mono text-xs"
+                href="https://www.facebook.com/profile.php?id=61594002371543"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DevAura Facebook"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent shadow-sm"
               >
-                <Phone className="h-3.5 w-3.5 text-accent" />
-                <span>+20 106 243 7507</span>
+                <Facebook className="h-3.5 w-3.5" />
               </a>
-            </li>
-            <li className="text-xs text-muted-foreground">{t.footer.locations}</li>
-          </ul>
-
-          <div className="mt-5 flex items-center gap-3">
-            <a
-              href="https://www.instagram.com/devaura_tech/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="DevAura Instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110"
-            >
-              <Instagram className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.facebook.com/profile.php?id=61594002371543"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="DevAura Facebook"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface/80 text-muted-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent hover:scale-110"
-            >
-              <Facebook className="h-4 w-4" />
-            </a>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {t.meta.siteName}. {t.footer.rights}
+          {/* Column 2: Navigation Links (1 col on mobile, 2 cols on lg) */}
+          <div className="col-span-1 lg:col-span-2 space-y-2.5">
+            <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-accent shrink-0" />
+              <span>{t.footer.companyHeading}</span>
+            </h4>
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
+              <li>
+                <Link to="/" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.home}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.about}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.services}</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.contact}</span>
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Core Software Solutions (1 col on mobile, 3 cols on lg) */}
+          <div className="col-span-1 lg:col-span-3 space-y-2.5">
+            <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
+              {t.footer.servicesHeading}
+            </h4>
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
+              {(t.footer.servicesList || []).map((srv, idx) => (
+                <li key={idx} className="flex items-center gap-1.5">
+                  <span className="h-1 w-1 rounded-full bg-accent/70 shrink-0" />
+                  <Link to="/services" className="hover:text-foreground truncate">
+                    <span className="footer-draw-link">{srv}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Direct Contact & Tech Badges (Full width on mobile, 3 cols on lg) */}
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3 space-y-2.5">
+            <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
+              {t.footer.contactHeading}
+            </h4>
+            
+            <ul className="space-y-2 text-xs text-muted-foreground">
+              {/* Mail Icon Side-by-Side */}
+              <li className="flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5 text-accent shrink-0" />
+                <a href="mailto:info@devaura.tech" className="hover:text-foreground truncate">
+                  <span className="footer-draw-link font-medium">info@devaura.tech</span>
+                </a>
+              </li>
+
+              {/* Phone Icon Side-by-Side */}
+              <li className="flex items-center gap-2">
+                <Phone className="h-3.5 w-3.5 text-accent shrink-0" />
+                <a href="tel:+201062437507" dir="ltr" className="hover:text-foreground font-mono text-[11px] sm:text-xs">
+                  <span className="footer-draw-link font-medium">+201062437507</span>
+                </a>
+              </li>
+
+              {/* Location Icon Side-by-Side */}
+              <li className="flex items-center gap-2">
+                <MapPin className="h-3.5 w-3.5 text-accent shrink-0" />
+                <span className="truncate">{t.footer.locations}</span>
+              </li>
+            </ul>
+
+            {/* Tech Badges */}
+            <div className="pt-1">
+              <p className="text-[10px] font-semibold text-muted-foreground mb-1">
+                {t.footer.techHeading}:
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {techStackList.slice(0, 6).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-border/80 bg-surface-2/70 px-1.5 py-0.5 text-[9px] font-mono text-muted-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Footer Bottom Bar */}
+        <div className="mt-8 pt-4 border-t border-border/70 flex flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-muted-foreground relative z-10">
+          <p>© {new Date().getFullYear()} {t.meta.siteName}. {t.footer.rights}</p>
+          <Link to="/contact" className="hover:text-foreground shrink-0">
+            <span className="footer-draw-link">{lang === "ar" ? "استشارة مجانية" : "Free Consultation"}</span>
+          </Link>
+        </div>
+
       </div>
     </footer>
   );

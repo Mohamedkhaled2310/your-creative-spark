@@ -26,9 +26,9 @@ export function SiteHeader() {
   ];
 
   return (
-    <>
+    <header className="fixed top-0 inset-x-0 z-50 w-full bg-background/85 backdrop-blur-xl transition-all duration-300 border-b border-border/40 shadow-sm">
       {/* Top Banner Ticker */}
-      <div className="mask-fade-x w-full overflow-hidden border-b border-border bg-surface-2/70 py-2">
+      <div className="mask-fade-x w-full overflow-hidden border-b border-border/60 bg-surface-2/70 py-1.5">
         <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-success me-2 align-middle" />
           {t.ticker}
@@ -36,31 +36,35 @@ export function SiteHeader() {
       </div>
 
       {/* Main Navbar */}
-      <header className="sticky top-0 z-50 w-full px-3 py-2.5 sm:px-6">
+      <div className="px-2 sm:px-4 py-2 sm:py-2.5">
         <div
           className={cn(
-            "mx-auto flex max-w-6xl items-center justify-between rounded-full border border-border/80 px-4 sm:px-6 backdrop-blur-xl transition-all duration-300",
+            "mx-auto flex items-center justify-between rounded-full border border-border px-3 sm:px-6 backdrop-blur-xl transition-all duration-300 min-w-0 max-w-full",
             scrolled
-              ? "bg-surface/90 py-2 shadow-lg shadow-black/10 border-border"
-              : "bg-surface/65 py-2.5 sm:py-3",
+              ? "max-w-5xl bg-surface/95 py-2 shadow-xl border-border/80"
+              : "max-w-6xl bg-surface/85 py-2.5 sm:py-3",
           )}
         >
           {/* Logo */}
-          <Link to="/" className="group flex shrink-0 items-center gap-2.5 font-bold tracking-tight text-foreground">
+          <Link to="/" className="group flex shrink min-w-0 items-center gap-2 font-bold tracking-tight text-foreground me-1 sm:me-0">
             <img
               src={getLogoPath(lang, theme)}
               alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-              className="brand-logo-cropped h-7 sm:h-8 md:h-9 w-auto shrink-0 object-contain transition-transform duration-200 group-hover:scale-[1.02]"
+              fetchPriority="high"
+              decoding="async"
+              width={140}
+              height={36}
+              className="brand-logo-cropped h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
             />
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden items-center gap-5 lg:gap-8 md:flex shrink-0">
+          <nav className="hidden items-center gap-4 lg:gap-6 md:flex">
             {navItems.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="relative text-xs lg:text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                className="relative text-xs lg:text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
                 activeProps={{ className: "text-foreground font-bold after:scale-x-100" }}
               >
                 {item.label}
@@ -69,16 +73,16 @@ export function SiteHeader() {
           </nav>
 
           {/* Right Action Tools: Language, Theme & CTA */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {/* Language Switcher */}
             <button
               type="button"
               onClick={toggleLang}
               aria-label="Switch Language"
-              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface/70 px-2.5 sm:px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 active:scale-95"
+              className="flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full border border-border bg-surface/70 px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
             >
-              <Globe className="h-3.5 w-3.5 text-accent shrink-0" />
+              <Globe className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent shrink-0" />
               <span>{lang === "ar" ? "EN" : "عربي"}</span>
             </button>
 
@@ -87,7 +91,7 @@ export function SiteHeader() {
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 active:scale-95"
+              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
             >
               {theme === "dark" ? (
@@ -100,7 +104,7 @@ export function SiteHeader() {
             {/* Primary CTA button */}
             <Link
               to="/contact"
-              className={buttonClass("primary", "hidden shrink-0 whitespace-nowrap px-4 sm:px-5 py-2 text-xs font-bold sm:inline-flex")}
+              className={buttonClass("primary", "hidden shrink-0 whitespace-nowrap px-4 py-2 text-xs font-bold sm:inline-flex")}
             >
               <span>{t.nav.cta}</span>
               {dir === "rtl" ? (
@@ -115,7 +119,7 @@ export function SiteHeader() {
               type="button"
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 active:scale-95 md:hidden"
+              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 md:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -124,14 +128,14 @@ export function SiteHeader() {
 
         {/* Mobile Dropdown Menu */}
         {open ? (
-          <div className="mx-auto mt-2 max-w-6xl animate-[fade-up_0.25s_ease-out] rounded-2xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur-xl md:hidden">
-            <nav className="flex flex-col space-y-2">
+          <div className="mx-auto mt-2 max-w-4xl animate-[fade-up_0.25s_ease-out] rounded-2xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur-xl md:hidden">
+            <nav className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
                   activeProps={{ className: "bg-surface-2 text-foreground font-semibold" }}
                 >
                   {item.label}
@@ -140,11 +144,11 @@ export function SiteHeader() {
             </nav>
 
             <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between">
                 <button
                   type="button"
                   onClick={toggleLang}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-surface-2/60 px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
                 >
                   <Globe className="h-4 w-4 text-accent" />
                   <span>{lang === "ar" ? "English" : "العربية"}</span>
@@ -153,17 +157,17 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-border bg-surface-2/60 px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
                 >
                   {theme === "dark" ? (
                     <>
                       <Sun className="h-4 w-4 text-warning" />
-                      <span>{lang === "ar" ? "الوضع المضيء" : "Light"}</span>
+                      <span>{lang === "ar" ? "الوضع المضيء" : "Light Mode"}</span>
                     </>
                   ) : (
                     <>
                       <Moon className="h-4 w-4 text-primary" />
-                      <span>{lang === "ar" ? "الوضع الليلي" : "Dark"}</span>
+                      <span>{lang === "ar" ? "الوضع الليلي" : "Dark Mode"}</span>
                     </>
                   )}
                 </button>
@@ -179,7 +183,7 @@ export function SiteHeader() {
             </div>
           </div>
         ) : null}
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

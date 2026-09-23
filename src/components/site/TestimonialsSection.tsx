@@ -52,63 +52,87 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
 
       {/* Main Interactive Testimonial Card */}
       <Reveal delay={180}>
-        <div className="mt-10 mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border bg-surface/90 p-8 sm:p-12 shadow-2xl backdrop-blur-xl relative">
+        <div className="mt-8 sm:mt-12 mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-surface/95 via-surface/90 to-surface-2/95 p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] backdrop-blur-2xl relative group">
           
-          <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
-              <Building2 className="h-3.5 w-3.5" />
-              {current.sector}
+          {/* Subtle Accent Glow effect inside card */}
+          <div className="absolute -top-24 -end-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
+          
+          <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs font-semibold text-accent shadow-sm">
+              <Building2 className="h-3.5 w-3.5 shrink-0" />
+              <span>{current.sector}</span>
             </span>
 
-            {/* Rating Stars */}
-            <div className="flex items-center gap-1 text-amber-400">
+            {/* 5-Star Rating */}
+            <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-surface/70 px-3 py-1 text-amber-400 shadow-sm backdrop-blur-sm">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-amber-400" />
+                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
               ))}
+              <span className="text-xs font-bold text-foreground ms-1">5.0</span>
             </div>
           </div>
 
-          <div className="mt-6 relative">
-            <Quote className="h-10 w-10 text-primary/20 absolute -top-4 -start-4 pointer-events-none" />
-            <blockquote className="text-base sm:text-lg md:text-xl font-medium text-foreground leading-relaxed ps-4 sm:ps-6 border-s-2 border-primary/40">
+          {/* Testimonial Quote */}
+          <div className="mt-6 sm:mt-8 relative z-10">
+            <Quote className="h-8 w-8 sm:h-12 sm:w-12 text-primary/25 absolute -top-4 -start-3 sm:-top-5 sm:-start-5 pointer-events-none" />
+            <blockquote className="text-base sm:text-lg lg:text-xl font-medium text-foreground leading-relaxed sm:leading-loose ps-4 sm:ps-7 border-s-2 border-primary/50">
               &ldquo;{current.quote}&rdquo;
             </blockquote>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-border/80 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border border-primary/30 text-lg font-bold text-accent">
-                {current.author.charAt(0)}
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-foreground">
+          {/* Author & Controls Footer */}
+          <div className="mt-8 pt-6 sm:pt-8 border-t border-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
+            
+            {/* Client Profile Info */}
+            <div className="flex items-center gap-4 w-full sm:w-auto text-start">
+              {current.avatar ? (
+                <img
+                  src={current.avatar}
+                  alt={current.author}
+                  className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover border-2 border-primary/40 ring-4 ring-primary/10 shadow-md shrink-0 transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary/20 to-accent/20 border-2 border-primary/40 ring-4 ring-primary/10 text-lg sm:text-xl font-bold text-accent shrink-0">
+                  {current.author.charAt(0)}
+                </div>
+              )}
+
+              <div className="flex flex-col items-start text-start min-w-0 flex-1">
+                <h3 className="text-base sm:text-lg font-bold text-foreground truncate w-full tracking-tight">
                   {current.author}
                 </h3>
-                <p className="text-xs text-muted-foreground">
-                  {current.role} &bull; <span className="text-accent font-semibold">{current.company}</span>
+                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
+                  <span className="truncate">{current.role}</span>
+                  <span className="hidden sm:inline text-border">&bull;</span>
+                  <span className="text-accent font-semibold bg-accent/10 px-2.5 py-0.5 rounded-md border border-accent/20 truncate w-fit max-w-full inline-block">
+                    {current.company}
+                  </span>
                 </p>
               </div>
             </div>
 
             {/* Carousel Controls */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center gap-3 w-full sm:w-auto shrink-0">
               <button
                 type="button"
                 onClick={prevTestimonial}
                 aria-label="Previous testimonial"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95 shadow-sm"
               >
                 {dir === "rtl" ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
               </button>
               
-              <div className="flex gap-1.5 px-2">
+              <div className="flex items-center gap-2 px-2">
                 {items.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`h-2 rounded-full transition-all ${
-                      idx === activeIdx ? "w-6 bg-primary" : "w-2 bg-border hover:bg-muted-foreground"
+                    aria-label={`Go to testimonial ${idx + 1}`}
+                    className={`h-2.5 rounded-full transition-all duration-300 ${
+                      idx === activeIdx ? "w-7 bg-primary shadow-sm shadow-primary/50" : "w-2.5 bg-border hover:bg-muted-foreground"
                     }`}
                   />
                 ))}
@@ -118,33 +142,12 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
                 type="button"
                 onClick={nextTestimonial}
                 aria-label="Next testimonial"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all hover:border-primary/60 hover:bg-surface-2 active:scale-95"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 hover:border-primary hover:bg-primary/10 hover:text-primary active:scale-95 shadow-sm"
               >
                 {dir === "rtl" ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
               </button>
             </div>
           </div>
-        </div>
-      </Reveal>
-
-      {/* Grid Quick Selector for all clients */}
-      <Reveal delay={240}>
-        <div className="mt-6 mx-auto max-w-5xl grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {items.map((item, idx) => (
-            <button
-              key={item.author}
-              type="button"
-              onClick={() => setActiveIdx(idx)}
-              className={`rounded-2xl border p-4 text-start transition-all duration-300 ${
-                idx === activeIdx
-                  ? "border-primary bg-primary/10 ring-1 ring-primary/30 shadow-md scale-[1.02]"
-                  : "border-border/80 bg-surface/50 opacity-70 hover:opacity-100 hover:border-primary/30"
-              }`}
-            >
-              <p className="text-xs font-bold text-foreground truncate">{item.author}</p>
-              <p className="text-[10px] text-muted-foreground truncate">{item.company}</p>
-            </button>
-          ))}
         </div>
       </Reveal>
     </section>
