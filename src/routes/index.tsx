@@ -213,7 +213,7 @@ function Home() {
                       </div>
                       <div className="rounded-md border border-border/60 bg-surface/70 px-3 py-0.5 text-[10px] font-mono text-muted-foreground flex items-center gap-1.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        <span>devaura.tech / live-production</span>
+                        <span>live-production</span>
                       </div>
                       <div className="text-[10px] font-mono text-accent font-semibold">
                         DevAura Workspace

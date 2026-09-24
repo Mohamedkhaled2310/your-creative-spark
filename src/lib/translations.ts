@@ -321,7 +321,7 @@ export const translations = {
       title: "Have a project in mind?",
       subtitle:
         "Tell us what you're trying to build or fix. We'll look at it, give you an honest opinion, and if we're a good fit - we'll send you a clear proposal.",
-      primary: "Get a Free Consultation →",
+      primary: "Get a Free Consultation",
       secondary: "Send Us a Message",
     },
     aboutPage: {
@@ -364,7 +364,7 @@ export const translations = {
       ctaTitle: "Not sure what you need?",
       ctaSubtitle:
         "Book a free 30-minute call. Bring your challenge, we'll bring the questions. No sales pitch, just a real conversation about your project.",
-      ctaButton: "Schedule a Free Call →",
+      ctaButton: "Schedule a Free Call",
     },
     contactPage: {
       heroTitle: "Let's talk about your project",
@@ -730,7 +730,7 @@ export const translations = {
       title: "عندك فكرة أو مشروع في بالك؟",
       subtitle:
         "قولنا اللي عايز تبنيه أو تصلحه. هنبص فيه، هنديك رأينا بصراحة، ولو في توافق - هنبعتلك عرض واضح.",
-      primary: "احصل على استشارة مجانية ←",
+      primary: "احصل على استشارة مجانية",
       secondary: "ابعتلنا رسالة",
     },
     aboutPage: {
@@ -773,7 +773,7 @@ export const translations = {
       ctaTitle: "مش عارف إيه اللي محتاجه بالظبط؟",
       ctaSubtitle:
         "احجز مكالمة مجانية 30 دقيقة. جيب التحدي بتاعك، وهنيجي بالأسئلة. من غير أي بيتش مبيعات، مجرد كلام حقيقي عن مشروعك.",
-      ctaButton: "احجز مكالمة مجانية ←",
+      ctaButton: "احجز مكالمة مجانية",
     },
     contactPage: {
       heroTitle: "خلينا نتكلم عن مشروعك",
