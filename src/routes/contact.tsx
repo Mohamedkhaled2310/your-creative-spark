@@ -6,6 +6,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { sendContactEmail } from "@/lib/emailjs";
 import {
   Mail,
   Calendar,
@@ -21,6 +22,7 @@ import {
   Phone,
   MessageSquare,
   AlertCircle,
+  Loader2,
 } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
@@ -145,6 +147,8 @@ const isEmailValid = (email: string) => {
 export function Contact() {
   const { t, lang, theme } = useApp();
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const [emailTouched, setEmailTouched] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -162,10 +166,24 @@ export function Contact() {
 
   const isFormValid = isNameValid && isEmailFieldValid && isPhoneValid && isMessageValid;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isFormValid) return;
-    setSent(true);
+    if (!isFormValid || loading) return;
+    setLoading(true);
+    setSendError(null);
+    const result = await sendContactEmail({
+      name: formData.name,
+      email: formData.email,
+      company: formData.company,
+      service: formData.service,
+      message: `Phone: ${formData.phone}\n\n${formData.message}`,
+    });
+    setLoading(false);
+    if (result.success) {
+      setSent(true);
+    } else {
+      setSendError(result.error || (lang === "ar" ? "حدث خطأ أثناء الإرسال، حاول مرة أخرى." : "Failed to send. Please try again."));
+    }
   };
 
   return (
@@ -447,20 +465,35 @@ export function Contact() {
                     <div className="pt-2">
                       <button
                         type="submit"
-                        disabled={!isFormValid}
+                        disabled={!isFormValid || loading}
                         className={buttonClass(
                           "primary",
-                          `w-full justify-center py-3.5 text-sm transition-all duration-300 ${!isFormValid
+                          `w-full justify-center py-3.5 text-sm transition-all duration-300 ${!isFormValid || loading
                             ? "opacity-40 cursor-not-allowed filter grayscale shadow-none pointer-events-none"
                             : "hover:scale-[1.01] shadow-xl shadow-primary/20"
                           }`
                         )}
                       >
-                        <Send className="h-4 w-4 me-2" />
-                        <span>{t.contactPage.formSubmit}</span>
+                        {loading ? (
+                          <Loader2 className="h-4 w-4 me-2 animate-spin" />
+                        ) : (
+                          <Send className="h-4 w-4 me-2" />
+                        )}
+                        <span>
+                          {loading
+                            ? (lang === "ar" ? "جاري الإرسال..." : "Sending...")
+                            : t.contactPage.formSubmit}
+                        </span>
                       </button>
 
-                      {!isFormValid && (
+                      {sendError && (
+                        <p className="mt-2.5 text-center text-[11px] font-medium text-destructive flex items-center justify-center gap-1.5">
+                          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                          <span>{sendError}</span>
+                        </p>
+                      )}
+
+                      {!isFormValid && !sendError && (
                         <p className="mt-2.5 text-center text-[11px] text-muted-foreground/80 flex items-center justify-center gap-1.5">
                           <AlertCircle className="h-3.5 w-3.5 text-amber-500/90 shrink-0" />
                           <span>

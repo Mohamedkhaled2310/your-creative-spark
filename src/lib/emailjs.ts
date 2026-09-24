@@ -10,7 +10,7 @@ export const EMAILJS_CONFIG = {
   serviceId: (import.meta.env["VITE_EMAILJS_SERVICE_ID"] as string) || "service_q8stdwz",
   templateId: (import.meta.env["VITE_EMAILJS_TEMPLATE_ID"] as string) || "template_xocy743",
   publicKey: (import.meta.env["VITE_EMAILJS_PUBLIC_KEY"] as string) || "2UTtbWSO5Q2Hn6V8tI",
-  toEmail: (import.meta.env["VITE_EMAILJS_TO_EMAIL"] as string) || "info@devaura.tech",
+  toEmail: (import.meta.env["VITE_EMAILJS_TO_EMAIL"] as string) || "mohamedkhaled74222310@gmail.com",
 };
 
 export interface ContactFormData {
