@@ -22,6 +22,7 @@ export function SiteHeader() {
     { label: t.nav.home, to: "/" },
     { label: t.nav.about, to: "/about" },
     { label: t.nav.services, to: "/services" },
+    { label: t.nav.portfolio, to: "/portfolio" },
     { label: t.nav.contact, to: "/contact" },
   ];
 

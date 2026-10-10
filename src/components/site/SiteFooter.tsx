@@ -80,6 +80,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/portfolio" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.portfolio}</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.contact}</span>
                 </Link>
