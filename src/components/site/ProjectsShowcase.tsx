@@ -148,14 +148,14 @@ export function ProjectsShowcase({
                 </div>
 
                 {/* Screenshot Image Container */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2 cursor-pointer" onClick={() => setSelectedImage(currentProject)}>
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2 cursor-pointer" onClick={() => setSelectedImage(currentProject)}>
                   <img
                     src={currentProject.image}
                     alt={currentProject.title[lang]}
                     loading="lazy"
                     decoding="async"
                     width={800}
-                    height={500}
+                    height={450}
                     className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle Zoom Hint Overlay */}
