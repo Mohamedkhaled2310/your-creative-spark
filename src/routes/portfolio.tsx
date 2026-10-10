@@ -63,7 +63,7 @@ export const Route = createFileRoute("/portfolio")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/portfolio" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=20261010" },
+      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "DevAura Tech — Software House & Digital Solutions" },
@@ -74,7 +74,7 @@ export const Route = createFileRoute("/portfolio")({
         content:
           "Discover our production-ready ERPs, corporate web portals, AI platforms, and direct live client deployments.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=20261010" },
+      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
     ],
   }),
   component: PortfolioPage,

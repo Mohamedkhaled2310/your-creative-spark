@@ -59,7 +59,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=20261010" },
+      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "DevAura Tech - Software House & Digital Solutions" },
       {
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/")({
         content:
           "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=20261010" },
+      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
     ],
   }),
   component: Home,
