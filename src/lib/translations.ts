@@ -256,11 +256,11 @@ export const translations = {
         },
         {
           quote:
-            "The custom pharmacy management & POS system developed by DevAura transformed our daily operations in Qena. Tracking medication stock, expiry dates, and sales has become seamless, ultra-fast, and zero-error.",
-          author: "Dr. Mohamed Mahmoud Abdel Fattah",
-          role: "Founder & Lead Pharmacist",
-          company: "Dr. Mohamed Abdel Fattah Pharmacy (Qena)",
-          sector: "Healthcare & Pharmacy",
+            "The custom enterprise ERP & trade operations system developed by DevAura revolutionized our supply chain. Multi-warehouse tracking, commercial invoicing, and sales pipelines are now seamless and ultra-fast.",
+          author: "Mr. Mohamed Mahmoud",
+          role: "Managing Director",
+          company: "Titan Trade Supplies & Commerce",
+          sector: "Commercial Trading & Supplies",
           avatar: "/avatars/mohamed-abdel-fattah.webp",
         },
       ],
@@ -629,7 +629,7 @@ export const translations = {
     testimonialsSection: {
       eyebrow: "كلام عملائنا",
       title: "ردود فعل حقيقية من عملاء حقيقيين",
-      subtitle: "من صيدليات في قنا لشركات قانونية في الرياض - ده اللي قالوه بعد ما اشتغلوا معانا.",
+      subtitle: "من شركات تجارة وتوريدات في مصر لشركات قانونية في الرياض - ده اللي قالوه بعد ما اشتغلوا معانا.",
       items: [
         {
           quote:
@@ -669,11 +669,11 @@ export const translations = {
         },
         {
           quote:
-            "نظام إدارة الصيدلية ونقاط البيع والمخزون المخصص الذي طورته لنا ديف أورا أحدث فارقاً كبيراً في سرعة العمل ودقة متابعة الأدوية والمبيعات اليومية بكل سهولة وبدون أي أخطاء.",
-          author: "د. محمد محمود عبد الفتاح",
-          role: "طبيب صيدلي ومؤسس الصيدلية",
-          company: "صيدلية د. محمد عبد الفتاح - بقنا",
-          sector: "الرعاية الصحية والصيدلة",
+            "نظام إدارة التوريدات والعمليات ونقاط البيع المخصص الذي طورته لنا ديف أورا أحدث فارقاً هائلاً في سرعة العمل ودقة جرد المخازن المتعددة وإصدار الفواتير اللحظية بكل سهولة وبدون أي أخطاء.",
+          author: "أ. محمد محمود",
+          role: "المدير التنفيذي",
+          company: "شركة تيتان تريد للتوريدات والتجارة العامة",
+          sector: "التجارة والتوريدات",
           avatar: "/avatars/mohamed-abdel-fattah.webp",
         },
       ],

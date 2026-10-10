@@ -238,25 +238,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     },
   },
   {
-    id: "pharma-pos",
+    id: "titantrade-pos",
     title: {
-      en: "Pharmacy ERP & Smart POS System",
-      ar: "نظام إدارة الصيدليات والمخزون ونقاط البيع الذكية",
+      en: "Titan Trade — Commercial Supply, Inventory & POS ERP",
+      ar: "تيتان تريد — نظام إدارة العمليات والتوريدات ونقاط البيع و ERP",
     },
     subtitle: {
-      en: "Medication Expiry Tracking & Inventory Automation",
-      ar: "منظومة إدارة المخزون الذكي، تواريخ الصلاحية، والمبيعات اللحظية",
+      en: "Commercial Trading, Multi-Warehouse Inventory & Real-time POS",
+      ar: "منظومة إدارة المخازن المتعددة، التوريدات، وحركة المبيعات اللحظية",
     },
     category: "systems",
     categoryLabel: {
-      en: "Healthcare & POS ERP",
-      ar: "أنظمة طبية ونقاط بيع",
+      en: "Commercial & Trading ERP",
+      ar: "أنظمة تجارة وتوريدات و ERP",
     },
     image: "/projects-files/titan.png",
-    tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation"],
+    tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation", "POS System", "Custom ERP"],
     description: {
-      en: "A tailored pharmacy management system featuring barcode POS checkout, inventory alerts, expiry tracking, and real-time sales reporting.",
-      ar: "نظام إداري ونقاط بيع مخصص لإدارة الصيدليات، يتيح جرد المخزون، التنبيه بتواريخ الصلاحية، وإدارة المبيعات بسرعة فائقة بدون أخطاء.",
+      en: "A tailored commercial enterprise & trade management ERP system featuring multi-warehouse inventory control, automated quotation pipelines, barcode POS checkout, and real-time sales & ledger reporting.",
+      ar: "نظام إداري سحابي متكامل ومخصص لشركات التجارة والتوريدات ونقاط البيع، يتيح جرد المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة المبيعات والتحصيلات لحظياً بدون أخطاء.",
     },
   },
   {
@@ -528,8 +528,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "safe-arabic-secrets",
     title: {
-      en: "Safe Arabic Secrets — Secure Encryption & Cyber Vault",
-      ar: "Safe Arabic Secrets — منصة التشفير وأمن الرسائل والبيانات",
+      en: "CryptoGuard — Secure Arabic Encryption & Cyber Vault",
+      ar: "CryptoGuard — منصة التشفير وأمن الرسائل والبيانات",
     },
     clientType: {
       en: "Cybersecurity & Data Privacy Tool",
@@ -547,7 +547,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://safe-arabic-secrets.vercel.app/",
     displayUrl: "safe-arabic-secrets.vercel.app",
-    image: "/projects-files/deepeye-security.webp",
+    image: "/projects-files/safe-arabic-secrete.png",
     description: {
       en: "A robust client-side cryptographic platform engineered to encrypt, decrypt, and securely transmit sensitive Arabic text and confidential payloads with high entropy keys.",
       ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",

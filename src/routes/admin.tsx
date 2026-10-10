@@ -189,6 +189,7 @@ export interface LiveDeploymentItem {
   };
   url: string;
   displayUrl: string;
+  image: string;
   description: {
     en: string;
     ar: string;
@@ -304,7 +305,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
                 type="password"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder="الرمز الافتراضي: 123456"
+                placeholder="••••••"
                 className={`w-full rounded-xl border px-4 py-3 text-center text-lg tracking-widest outline-none transition ${
                   pinError
                     ? "border-destructive bg-destructive/10 text-destructive"
