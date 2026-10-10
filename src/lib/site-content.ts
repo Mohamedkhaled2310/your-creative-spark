@@ -46,6 +46,7 @@ export interface LiveDeploymentItem {
   };
   url: string;
   displayUrl: string;
+  image: string;
   description: {
     en: string;
     ar: string;
@@ -371,6 +372,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://www.redsearoadseg.com/",
     displayUrl: "redsearoadseg.com",
+    image: "/projects-files/redsea-contracting.webp",
     description: {
       en: "A comprehensive digital infrastructure portal showcasing 20+ years of national road operations, asphalt paving, waterproofing technologies, fleet machinery, and mega project case studies.",
       ar: "بوابة رقمية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تستعرض المشروعات القومية، أسطول المعدات، حلول العزل والأسفلت، وسابقة أعمال تفوق 20 عاماً.",
@@ -405,6 +407,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://system.titantrade-eg.com/",
     displayUrl: "system.titantrade-eg.com",
+    image: "/projects-files/legal-erp.webp",
     description: {
       en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
@@ -439,6 +442,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://esw-co.com/",
     displayUrl: "esw-co.com",
+    image: "/projects-files/redsea-preview.webp",
     description: {
       en: "High-performance digital presence representing advanced electromechanical engineering, industrial plants automation, and technical consultancy services with interactive inquiry funnels.",
       ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
@@ -473,6 +477,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://athar-cfy.pages.dev/",
     displayUrl: "athar-cfy.pages.dev",
+    image: "/projects-files/athar-digital.webp",
     description: {
       en: "An ultra-sleek, interactive digital agency experience showcasing high-impact marketing campaigns, brand identity frameworks, visual design portfolios, and client growth results.",
       ar: "منصة رقمية فائقة الجمال والأناقة لوكالة أثر، مخصصة لعرض الحملات الإعلانية، تصميم الهويات البصرية، استراتيجيات النمو الرقمي، واستعراض نتائج شركاء النجاح.",
@@ -507,6 +512,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://al-nowkhaza-uae-agents.vercel.app/auth",
     displayUrl: "al-nowkhaza-uae-agents.vercel.app",
+    image: "/projects-files/field-safety.webp",
     description: {
       en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
@@ -541,6 +547,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://safe-arabic-secrets.vercel.app/",
     displayUrl: "safe-arabic-secrets.vercel.app",
+    image: "/projects-files/deepeye-security.webp",
     description: {
       en: "A robust client-side cryptographic platform engineered to encrypt, decrypt, and securely transmit sensitive Arabic text and confidential payloads with high entropy keys.",
       ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",
@@ -575,6 +582,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://report-builder-three.vercel.app/",
     displayUrl: "report-builder-three.vercel.app",
+    image: "/projects-files/Screenshot 2026-04-28 155358.png",
     description: {
       en: "An intuitive SaaS dashboard empowering enterprises to aggregate telemetry, build dynamic multi-chart analytics reports, apply granular filters, and export PDF/Excel dossiers.",
       ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
@@ -609,6 +617,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
     displayUrl: "smart-communication.vercel.app",
+    image: "/projects-files/acceda-ai.webp",
     description: {
       en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
@@ -643,6 +652,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://attendance-umber-beta.vercel.app/",
     displayUrl: "attendance-umber-beta.vercel.app",
+    image: "/projects-files/attendexa-academic.webp",
     description: {
       en: "A robust academic scheduling portal managing weekly timetables, lecture telemetry, student attendance tracking, absent warnings, and course completion analytics.",
       ar: "نظام جامعي متطور لإدارة جداول المحاضرات الأسبوعية، رصد الحضور والغياب للطلاب والمحاضرين، وإصدار إنذارات الغياب وإحصائيات المقررات بواجهة فائقة السهولة.",
@@ -677,6 +687,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://ram-stone.vercel.app/",
     displayUrl: "ram-stone.vercel.app",
+    image: "/projects-files/istilham-guidance.webp",
     description: {
       en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
@@ -711,6 +722,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://elbaraka.kesug.com/?i=1",
     displayUrl: "elbaraka.kesug.com",
+    image: "/projects-files/pharmacy-pos.webp",
     description: {
       en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",

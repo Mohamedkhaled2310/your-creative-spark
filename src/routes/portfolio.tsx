@@ -5,10 +5,13 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
-import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { ConsultationModal } from "@/components/site/ConsultationModal";
 import { useApp } from "@/lib/app-context";
 import { SEO_KEYWORDS } from "@/lib/translations";
+import {
+  initialLiveProductionProjects,
+  type LiveDeploymentItem,
+} from "@/lib/site-content";
 import {
   ExternalLink,
   Sparkles,
@@ -28,9 +31,8 @@ import {
   Building2,
   Activity,
   MessageSquare,
-  ChevronRight,
-  ChevronLeft,
-  Calendar,
+  Eye,
+  X,
 } from "lucide-react";
 
 export const Route = createFileRoute("/portfolio")({
@@ -61,442 +63,40 @@ export const Route = createFileRoute("/portfolio")({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/portfolio" },
-      { property: "og:image", content: "https://devaura.tech/og-image.png" },
+      { property: "og:image", content: "https://devaura.tech/logo-full.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "DevAura Tech — Software House & Digital Solutions" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://devaura.tech/og-image.png" },
+      { name: "twitter:title", content: "DevAura Tech — Live Portfolio & Software Case Studies" },
+      {
+        name: "twitter:description",
+        content:
+          "Discover our production-ready ERPs, corporate web portals, AI platforms, and direct live client deployments.",
+      },
+      { name: "twitter:image", content: "https://devaura.tech/logo-full.png" },
     ],
   }),
   component: PortfolioPage,
 });
-
-export interface LiveProject {
-  id: string;
-  title: {
-    en: string;
-    ar: string;
-  };
-  clientType: {
-    en: string;
-    ar: string;
-  };
-  category: "erp" | "portal" | "ai" | "commerce";
-  categoryLabel: {
-    en: string;
-    ar: string;
-  };
-  market: {
-    en: string;
-    ar: string;
-    flag: string;
-  };
-  url: string;
-  displayUrl: string;
-  description: {
-    en: string;
-    ar: string;
-  };
-  features: {
-    en: string[];
-    ar: string[];
-  };
-  tags: string[];
-  gradient: string;
-  accentColor: string;
-}
-
-export const liveProductionProjects: LiveProject[] = [
-  {
-    id: "redsea-contracting",
-    title: {
-      en: "Red Sea General Contracting & Heavy Road Paving",
-      ar: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
-    },
-    clientType: {
-      en: "Infrastructure & Heavy Contracting Enterprise",
-      ar: "شركة مقاولات وبنية تحتية كبرى",
-    },
-    category: "portal",
-    categoryLabel: {
-      en: "Corporate Web Portal",
-      ar: "بوابات مؤسسية",
-    },
-    market: {
-      en: "Egypt & Mega Projects",
-      ar: "جمهورية مصر العربية",
-      flag: "🇪🇬",
-    },
-    url: "https://www.redsearoadseg.com/",
-    displayUrl: "redsearoadseg.com",
-    description: {
-      en: "A comprehensive digital infrastructure portal showcasing 20+ years of national road operations, asphalt paving, waterproofing technologies, fleet machinery, and mega project case studies.",
-      ar: "بوابة رقمية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تستعرض المشروعات القومية، أسطول المعدات، حلول العزل والأسفلت، وسابقة أعمال تفوق 20 عاماً.",
-    },
-    features: {
-      en: ["Multilingual Architecture", "CMS Project Directory", "Heavy Machinery Showcase", "Ultra-fast Loading"],
-      ar: ["دعم كامل للغتين العربية والإنجليزية", "دليل مشاريع تفاعلي", "استعراض المعدات والأسطول", "أداء فائق وسرعة تحميل"],
-    },
-    tags: ["React", "Corporate Portal", "Multilingual", "SEO Optimized", "CMS Architecture"],
-    gradient: "from-blue-600/20 via-cyan-500/10 to-transparent",
-    accentColor: "text-cyan-400",
-  },
-  {
-    id: "titantrade-erp",
-    title: {
-      en: "Titan Trade — Enterprise Supply & Operations ERP",
-      ar: "تيتان تريد — نظام إدارة العمليات والتوريدات و ERP",
-    },
-    clientType: {
-      en: "Commercial Trading & Supplies Firm",
-      ar: "شركة توريدات وتجارة عامة",
-    },
-    category: "erp",
-    categoryLabel: {
-      en: "Custom Business ERP",
-      ar: "أنظمة أعمال و ERP",
-    },
-    market: {
-      en: "Commercial Sector",
-      ar: "قطاع التجارة والتوريدات",
-      flag: "💼",
-    },
-    url: "https://system.titantrade-eg.com/",
-    displayUrl: "system.titantrade-eg.com",
-    description: {
-      en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
-      ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
-    },
-    features: {
-      en: ["Multi-Warehouse Control", "Automated Quotations", "Financial Flow Ledger", "Role-Based Access"],
-      ar: ["إدارة المخازن المتعددة", "توليد عروض الأسعار آلياً", "شجرة حسابات وتدفق مالي", "صلاحيات مستخدمين دقيقة"],
-    },
-    tags: ["Custom ERP", "Inventory Management", "Financial System", "Role Permissions", "Cloud Database"],
-    gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
-    accentColor: "text-amber-400",
-  },
-  {
-    id: "esw-engineering",
-    title: {
-      en: "ESW Integrated Industrial & Engineering Solutions",
-      ar: "شركة الحلول الهندسية والصناعية المتكاملة — ESW",
-    },
-    clientType: {
-      en: "Electromechanical & Industrial Solutions",
-      ar: "حلول كهروميكانيكية وصناعية",
-    },
-    category: "portal",
-    categoryLabel: {
-      en: "Engineering Portal",
-      ar: "منصات هندسية",
-    },
-    market: {
-      en: "Industrial Sector",
-      ar: "القطاع الصناعي والهندسي",
-      flag: "⚙️",
-    },
-    url: "https://esw-co.com/",
-    displayUrl: "esw-co.com",
-    description: {
-      en: "High-performance digital presence representing advanced electromechanical engineering, industrial plants automation, and technical consultancy services with interactive inquiry funnels.",
-      ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
-    },
-    features: {
-      en: ["Engineering Services Matrix", "Project Portfolio", "Client RFP Portal", "Modern Responsive UI"],
-      ar: ["مصفوفة الخدمات الهندسية", "سابقة الأعمال الصناعية", "نظام طلب عروض الأسعار", "تصميم متجاوب وسريع"],
-    },
-    tags: ["Engineering Portal", "High Performance", "Tailwind CSS", "SEO Architecture", "Responsive"],
-    gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
-    accentColor: "text-emerald-400",
-  },
-  {
-    id: "athar-digital",
-    title: {
-      en: "Athar Digital Solutions & Brand Growth Agency",
-      ar: "منصة أثر — حلول نمو العلامات التجارية والتسويق الرقمي",
-    },
-    clientType: {
-      en: "Creative Agency & Growth Portal",
-      ar: "وكالة تسويق رقمي وهوية بصرية",
-    },
-    category: "portal",
-    categoryLabel: {
-      en: "Creative Agency Portal",
-      ar: "منصات إبداعية وتسويقية",
-    },
-    market: {
-      en: "Regional GCC & MENA",
-      ar: "الشرق الأوسط والخليج",
-      flag: "✨",
-    },
-    url: "https://athar-cfy.pages.dev/",
-    displayUrl: "athar-cfy.pages.dev",
-    description: {
-      en: "An ultra-sleek, interactive digital agency experience showcasing high-impact marketing campaigns, brand identity frameworks, visual design portfolios, and client growth results.",
-      ar: "منصة رقمية فائقة الجمال والأناقة لوكالة أثر، مخصصة لعرض الحملات الإعلانية، تصميم الهويات البصرية، استراتيجيات النمو الرقمي، واستعراض نتائج شركاء النجاح.",
-    },
-    features: {
-      en: ["Fluid Micro-Interactions", "Case Studies Layout", "Interactive Client Form", "Dark Theme Aesthetics"],
-      ar: ["تفاعلات وأنيميشن سلسة", "عرض دراسات الحالة", "نموذج تواصل تفاعلي", "تصميم داكن عصري وجذاب"],
-    },
-    tags: ["Modern UI/UX", "Framer Motion", "Agency Showcase", "Tailwind CSS", "Fluid Animations"],
-    gradient: "from-purple-500/20 via-indigo-500/10 to-transparent",
-    accentColor: "text-purple-400",
-  },
-  {
-    id: "alnowkhaza-uae",
-    title: {
-      en: "Al-Nowkhaza UAE Agents & Distribution Ecosystem",
-      ar: "بوابة وكلاء وموزعي النوخذة — الإمارات العربية المتحدة",
-    },
-    clientType: {
-      en: "UAE Commercial Agency Network",
-      ar: "شبكة تجارية ووكلاء توزيع معتمدين",
-    },
-    category: "erp",
-    categoryLabel: {
-      en: "B2B Agent Portal & Auth",
-      ar: "بوابات وكلاء و B2B",
-    },
-    market: {
-      en: "United Arab Emirates",
-      ar: "دولة الإمارات العربية المتحدة",
-      flag: "🇦🇪",
-    },
-    url: "https://al-nowkhaza-uae-agents.vercel.app/auth",
-    displayUrl: "al-nowkhaza-uae-agents.vercel.app",
-    description: {
-      en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
-      ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
-    },
-    features: {
-      en: ["Secure JWT Auth", "Agent Quota Dashboard", "Territory Tracking", "Real-time Order Status"],
-      ar: ["تسجيل دخول ومصادقة مشددة", "لوحة حصص ومبيعات الوكيل", "توزيع النطاقات الجغرافية", "تتبع لحظي للطلبات"],
-    },
-    tags: ["B2B Portal", "Secure Authentication", "Agent Management", "UAE Distribution", "React"],
-    gradient: "from-emerald-600/20 via-emerald-400/10 to-transparent",
-    accentColor: "text-emerald-400",
-  },
-  {
-    id: "safe-arabic-secrets",
-    title: {
-      en: "Safe Arabic Secrets — Secure Encryption & Cyber Vault",
-      ar: "Safe Arabic Secrets — منصة التشفير وأمن الرسائل والبيانات",
-    },
-    clientType: {
-      en: "Cybersecurity & Data Privacy Tool",
-      ar: "أداة أمان سيبراني وتشفير بيانات",
-    },
-    category: "ai",
-    categoryLabel: {
-      en: "Cybersecurity & Encryption",
-      ar: "أمان سيبراني وأدوات ذكية",
-    },
-    market: {
-      en: "Privacy & Cyber Protection",
-      ar: "أمن المعلومات والخصوصية",
-      flag: "🔒",
-    },
-    url: "https://safe-arabic-secrets.vercel.app/",
-    displayUrl: "safe-arabic-secrets.vercel.app",
-    description: {
-      en: "A robust client-side cryptographic platform engineered to encrypt, decrypt, and securely transmit sensitive Arabic text and confidential payloads with high entropy keys.",
-      ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",
-    },
-    features: {
-      en: ["Client-Side Cipher", "Zero Knowledge Storage", "Localized Arabic Keys", "Instant Verification"],
-      ar: ["تشفير كامل في المتصفح", "عدم حفظ البيانات على السيرفر", "دعم كامل للنصوص العربية", "تحقق أمني فوري"],
-    },
-    tags: ["Cybersecurity", "Client-Side Cryptography", "Privacy Tools", "Zero-Knowledge", "React"],
-    gradient: "from-rose-500/20 via-pink-500/10 to-transparent",
-    accentColor: "text-rose-400",
-  },
-  {
-    id: "report-builder",
-    title: {
-      en: "Dynamic Analytics & Executive Report Builder",
-      ar: "Dynamic Report Builder — صانع ومحلل التقارير المتقدم",
-    },
-    clientType: {
-      en: "Data Analytics & Enterprise SaaS",
-      ar: "نظام SaaS لتحليل البيانات واستخراج التقارير",
-    },
-    category: "ai",
-    categoryLabel: {
-      en: "Analytics SaaS",
-      ar: "أنظمة SaaS وتحليل بيانات",
-    },
-    market: {
-      en: "Business Intelligence",
-      ar: "ذكاء الأعمال والإحصاء",
-      flag: "📊",
-    },
-    url: "https://report-builder-three.vercel.app/",
-    displayUrl: "report-builder-three.vercel.app",
-    description: {
-      en: "An intuitive SaaS dashboard empowering enterprises to aggregate telemetry, build dynamic multi-chart analytics reports, apply granular filters, and export PDF/Excel dossiers.",
-      ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
-    },
-    features: {
-      en: ["Dynamic Chart Configurator", "Multi-source Aggregation", "PDF/Excel Export", "Real-time Metrics"],
-      ar: ["محرر ومصمم رسوم بيانية", "تجميع البيانات من مصادر متعددة", "تصدير فوري PDF/Excel", "مؤشرات أداء لحظية"],
-    },
-    tags: ["Analytics SaaS", "Interactive Charts", "Data Visualizer", "Report Generator", "Tailwind CSS"],
-    gradient: "from-sky-500/20 via-indigo-500/10 to-transparent",
-    accentColor: "text-sky-400",
-  },
-  {
-    id: "smart-communication",
-    title: {
-      en: "Smart Enterprise Communication & Real-time Hub",
-      ar: "منظومة التواصل الذكي والرسائل المؤسسية اللحظية",
-    },
-    clientType: {
-      en: "Enterprise Real-time Telemetry & Messaging",
-      ar: "نظام اتصالات وتواصل مؤسسي فوري",
-    },
-    category: "ai",
-    categoryLabel: {
-      en: "Real-time Communication",
-      ar: "أنظمة تواصل لحظي و WebSockets",
-    },
-    market: {
-      en: "Enterprise Operations",
-      ar: "العمليات والتواصل السريع",
-      flag: "💬",
-    },
-    url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
-    displayUrl: "smart-communication.vercel.app",
-    description: {
-      en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
-      ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
-    },
-    features: {
-      en: ["WebSocket Concurrency", "Live Presence Telemetry", "Instant Notifications", "Clean Audit Logs"],
-      ar: ["اتصال لحظي بـ WebSockets", "تتبع حالة التواجد والنشاط", "إشعارات فورية مباشرة", "سجلات تواصل منظمة"],
-    },
-    tags: ["WebSockets", "Real-Time Telemetry", "Instant Messaging", "Cloud Infrastructure", "React"],
-    gradient: "from-teal-500/20 via-cyan-500/10 to-transparent",
-    accentColor: "text-teal-400",
-  },
-  {
-    id: "attendance-academic",
-    title: {
-      en: "Attendexa — Smart Academic Attendance & Schedule ERP",
-      ar: "Attendexa — نظام الحضور والجدولة الأكاديمية والجامعية",
-    },
-    clientType: {
-      en: "University & Academic Institution",
-      ar: "مؤسسات تعليمية وجامعات",
-    },
-    category: "erp",
-    categoryLabel: {
-      en: "Academic ERP",
-      ar: "أنظمة إدارية وتعليمية",
-    },
-    market: {
-      en: "Education Sector",
-      ar: "قطاع التعليم العالي والجامعات",
-      flag: "🎓",
-    },
-    url: "https://attendance-umber-beta.vercel.app/",
-    displayUrl: "attendance-umber-beta.vercel.app",
-    description: {
-      en: "A robust academic scheduling portal managing weekly timetables, lecture telemetry, student attendance tracking, absent warnings, and course completion analytics.",
-      ar: "نظام جامعي متطور لإدارة جداول المحاضرات الأسبوعية، رصد الحضور والغياب للطلاب والمحاضرين، وإصدار إنذارات الغياب وإحصائيات المقررات بواجهة فائقة السهولة.",
-    },
-    features: {
-      en: ["Interactive Timetables", "Live Absence Calculations", "Student Profile Portals", "Exportable Logs"],
-      ar: ["جداول محاضرات تفاعلية", "حساب نسب الغياب آلياً", "ملفات تعريف للطلاب", "تقارير قابلة للطباعة والتصدير"],
-    },
-    tags: ["Academic ERP", "Student Portal", "Attendance System", "Schedule Engine", "React"],
-    gradient: "from-blue-500/20 via-indigo-500/10 to-transparent",
-    accentColor: "text-blue-400",
-  },
-  {
-    id: "ram-stone",
-    title: {
-      en: "RAM Stone — Natural Marble & Granite Luxury Catalog",
-      ar: "رام ستون — منصة توريدات الرخام والجرانيت الطبيعي",
-    },
-    clientType: {
-      en: "Architectural Stone & Granite Supplier",
-      ar: "شركة توريدات رخام وجرانيت طبيعي",
-    },
-    category: "commerce",
-    categoryLabel: {
-      en: "Commercial Showcase",
-      ar: "معارض رقمية وكتالوجات",
-    },
-    market: {
-      en: "Construction & Decor",
-      ar: "قطاع المقاولات والديكور",
-      flag: "🏛️",
-    },
-    url: "https://ram-stone.vercel.app/",
-    displayUrl: "ram-stone.vercel.app",
-    description: {
-      en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
-      ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
-    },
-    features: {
-      en: ["HD Material Gallery", "Specification Sheets", "Direct Quote Estimator", "Mobile-Optimized"],
-      ar: ["معرض خامات عالي الدقة", "جداول المواصفات الفنية", "طلب عروض الأسعار السريعة", "متوافق مع كل الهواتف"],
-    },
-    tags: ["Product Showcase", "Catalog Architecture", "Quote Funnel", "Tailwind CSS", "Fast Load"],
-    gradient: "from-amber-600/20 via-yellow-500/10 to-transparent",
-    accentColor: "text-amber-400",
-  },
-  {
-    id: "elbaraka-trade",
-    title: {
-      en: "El Baraka — Commercial Wholesale & Sales Hub",
-      ar: "منصة البركة — حلول التجارة والتوزيع والمبيعات",
-    },
-    clientType: {
-      en: "Wholesale & Regional Distribution Merchant",
-      ar: "تجارة جملة وتوزيع إقليمي",
-    },
-    category: "commerce",
-    categoryLabel: {
-      en: "Wholesale & Commerce",
-      ar: "تجارة وتوزيع ومبيعات",
-    },
-    market: {
-      en: "Retail & Wholesale",
-      ar: "قطاع التوزيع والمبيعات",
-      flag: "📦",
-    },
-    url: "https://elbaraka.kesug.com/?i=1",
-    displayUrl: "elbaraka.kesug.com",
-    description: {
-      en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
-      ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",
-    },
-    features: {
-      en: ["Wholesale Order Flow", "Category Filtering", "Batch Pricing Matrix", "Instant WhatsApp Checkout"],
-      ar: ["نظام طلبات الجملة السريع", "تصنيف المنتجات والبضائع", "قوائم أسعار متجددة", "طلب مباشر عبر الواتساب"],
-    },
-    tags: ["Wholesale Commerce", "Sales Distribution", "Order Management", "Fast Checkout", "Live Production"],
-    gradient: "from-emerald-500/20 via-lime-500/10 to-transparent",
-    accentColor: "text-emerald-400",
-  },
-];
 
 export function PortfolioPage() {
   const { lang, dir } = useApp();
   const [activeCategory, setActiveCategory] = useState<"all" | "erp" | "portal" | "ai" | "commerce">("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [consultModalOpen, setConsultModalOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<LiveDeploymentItem | null>(null);
 
   const categories: Array<{ id: "all" | "erp" | "portal" | "ai" | "commerce"; label: { en: string; ar: string } }> = [
-    { id: "all", label: { en: "All Live Projects", ar: "كافة المشاريع الحية" } },
+    { id: "all", label: { en: "All Projects", ar: "كافة المشاريع" } },
     { id: "erp", label: { en: "Custom ERPs & Systems", ar: "أنظمة أعمال و ERP" } },
-    { id: "portal", label: { en: "Corporate Web Portals", ar: "بوابات ومواقع شركات" } },
+    { id: "portal", label: { en: "Corporate Portals & Web", ar: "بوابات ومواقع شركات" } },
     { id: "ai", label: { en: "AI, Security & Tools", ar: "ذكاء اصطناعي وأمان وأدوات" } },
     { id: "commerce", label: { en: "Commerce & Catalogs", ar: "تجارة ومعارض رقمية" } },
   ];
 
   const filteredLiveProjects = useMemo(() => {
-    return liveProductionProjects.filter((item) => {
+    return initialLiveProductionProjects.filter((item) => {
       const matchesCategory = activeCategory === "all" || item.category === activeCategory;
       const query = searchQuery.trim().toLowerCase();
       if (!query) return matchesCategory;
@@ -599,7 +199,7 @@ export function PortfolioPage() {
               </div>
             </Reveal>
 
-            {/* Quick Action Buttons for Client Sharing */}
+            {/* Quick Action Buttons */}
             <Reveal delay={260}>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <button
@@ -625,44 +225,11 @@ export function PortfolioPage() {
           </div>
         </section>
 
-        {/* SECTION 1: VISUAL SHOWCASE CAROUSEL (MOCKUPS & DEEP DIVES) */}
-        <Section className="py-12 sm:py-16">
-          <ProjectsShowcase
-            showHeading={true}
-            onConsultClick={() => setConsultModalOpen(true)}
-          />
-        </Section>
-
-        {/* SECTION 2: LIVE PRODUCTION DEPLOYMENTS DIRECTORY */}
-        <section className="relative isolate overflow-hidden bg-surface-2/40 py-14 sm:py-20 border-y border-border/60">
+        {/* PROJECTS GRID SECTION WITH VISUAL SCREENSHOTS */}
+        <section className="relative isolate overflow-hidden bg-surface-2/30 py-14 sm:py-20 border-b border-border/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <Reveal>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-400 backdrop-blur">
-                  <Activity className="h-3.5 w-3.5 animate-pulse" />
-                  <span>{lang === "ar" ? "أنظمة حية تعمل في الإنتاج" : "Live Production Deployments"}</span>
-                </span>
-              </Reveal>
-
-              <Reveal delay={60}>
-                <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl lg:text-4xl text-foreground text-balance">
-                  {lang === "ar"
-                    ? "روابط مباشرة لتجربة أنظمة ومواقع عملائنا الحية"
-                    : "Direct Live Links to Experience Our Client Platforms"}
-                </h2>
-              </Reveal>
-
-              <Reveal delay={120}>
-                <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {lang === "ar"
-                    ? "يمكنك زيارة وتجربة هذه الأنظمة والمواقع الحقيقية مباشرة للتأكد من جودة البناء، سرعة التحميل، وتكامل الأنظمة."
-                    : "Explore these live deployed platforms directly to witness the build quality, performance, and responsive architecture firsthand."}
-                </p>
-              </Reveal>
-            </div>
-
             {/* Filter Pills and Search Bar */}
-            <div className="mt-10 flex flex-col items-center justify-between gap-4 md:flex-row">
+            <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
               {/* Category Filter Pills */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {categories.map((cat) => {
@@ -697,80 +264,124 @@ export function PortfolioPage() {
               </div>
             </div>
 
-            {/* Live Projects Grid */}
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Live Projects Grid with Screenshots */}
+            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {filteredLiveProjects.map((item, idx) => (
-                <Reveal key={item.id} delay={(idx % 3) * 100}>
-                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-surface p-6 shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1">
-                    {/* Top Ambient Glow on Card */}
+                <Reveal key={item.id} delay={(idx % 3) * 80}>
+                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-surface shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5">
+                    {/* Top Ambient Glow */}
                     <div
-                      className={`pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-gradient-to-br ${item.gradient} blur-3xl opacity-60 transition-opacity duration-500 group-hover:opacity-100`}
+                      className={`pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full bg-gradient-to-br ${item.gradient} blur-3xl opacity-50 transition-opacity duration-500 group-hover:opacity-100`}
                     />
 
                     <div>
-                      {/* Status Header */}
-                      <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                      {/* 1. Device Mockup Frame Header */}
+                      <div className="relative border-b border-border/70 bg-surface-2/80 px-4 py-2.5 backdrop-blur flex items-center justify-between">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-red-500/80 inline-block" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80 inline-block" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 inline-block" />
+                        </div>
+                        <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground max-w-[170px] truncate">
+                          <span className="text-emerald-400">https://</span>
+                          <span className="truncate">{item.displayUrl}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedImage(item)}
+                          title={lang === "ar" ? "تكبير الصورة" : "Zoom preview"}
+                          className="flex h-6 w-6 items-center justify-center rounded-md border border-border/70 bg-surface text-muted-foreground hover:text-foreground hover:border-primary/50 transition-colors"
+                        >
+                          <Eye className="h-3 w-3" />
+                        </button>
+                      </div>
+
+                      {/* 2. Visual Project Screenshot Image */}
+                      <div
+                        className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2 cursor-pointer border-b border-border/60"
+                        onClick={() => setSelectedImage(item)}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title[lang]}
+                          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        {/* Zoom Overlay on Hover */}
+                        <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur shadow-xl">
+                            <Eye className="h-3.5 w-3.5 text-accent" />
+                            <span>{lang === "ar" ? "اضغط للتكبير" : "Click to view full"}</span>
                           </span>
-                          <span>{lang === "ar" ? "نظام حي مباشر" : "Live Production"}</span>
+                        </div>
+                      </div>
+
+                      {/* 3. Card Content Details */}
+                      <div className="p-6">
+                        {/* Status & Market Row */}
+                        <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-3">
+                          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+                            <span className="relative flex h-2 w-2">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                            </span>
+                            <span>{lang === "ar" ? "نظام حي مباشر" : "Live Production"}</span>
+                          </div>
+
+                          <span className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-surface-2/80 px-2 py-0.5 text-[11px] font-medium text-foreground">
+                            <span>{item.market.flag}</span>
+                            <span>{item.market[lang]}</span>
+                          </span>
                         </div>
 
-                        <span className="inline-flex items-center gap-1 rounded-md border border-border/70 bg-surface-2/80 px-2 py-0.5 text-[11px] font-medium text-foreground">
-                          <span>{item.market.flag}</span>
-                          <span>{item.market[lang]}</span>
-                        </span>
-                      </div>
-
-                      {/* Category Badge */}
-                      <div className="mt-4">
-                        <span className="inline-block rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-[10px] font-bold text-accent">
-                          {item.categoryLabel[lang]}
-                        </span>
-                      </div>
-
-                      {/* Project Title */}
-                      <h3 className="mt-2.5 text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
-                        {item.title[lang]}
-                      </h3>
-
-                      {/* Client Subtype */}
-                      <p className="mt-1 text-xs font-semibold text-muted-foreground">
-                        {item.clientType[lang]}
-                      </p>
-
-                      {/* Description */}
-                      <p className="mt-3 text-xs text-muted-foreground/90 leading-relaxed">
-                        {item.description[lang]}
-                      </p>
-
-                      {/* Highlight Features */}
-                      <div className="mt-4 space-y-1.5 border-t border-border/50 pt-3">
-                        {item.features[lang].map((f, i) => (
-                          <div key={i} className="flex items-center gap-1.5 text-[11px] text-foreground/80">
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                            <span className="truncate">{f}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Tech Badges */}
-                      <div className="mt-4 flex flex-wrap gap-1">
-                        {item.tags.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-md border border-border/70 bg-surface-2 px-2 py-0.5 text-[10px] font-mono text-muted-foreground"
-                          >
-                            {t}
+                        {/* Category Badge */}
+                        <div className="mt-3.5">
+                          <span className="inline-block rounded-full bg-primary/10 border border-primary/20 px-2.5 py-0.5 text-[10px] font-bold text-accent">
+                            {item.categoryLabel[lang]}
                           </span>
-                        ))}
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="mt-2 text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
+                          {item.title[lang]}
+                        </h3>
+
+                        {/* Client Subtitle */}
+                        <p className="mt-1 text-xs font-semibold text-muted-foreground">
+                          {item.clientType[lang]}
+                        </p>
+
+                        {/* Description */}
+                        <p className="mt-3 text-xs text-muted-foreground/90 leading-relaxed">
+                          {item.description[lang]}
+                        </p>
+
+                        {/* Key Features */}
+                        <div className="mt-4 space-y-1.5 border-t border-border/50 pt-3">
+                          {item.features[lang].map((f, i) => (
+                            <div key={i} className="flex items-center gap-1.5 text-[11px] text-foreground/80">
+                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                              <span className="truncate">{f}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Tech Badges */}
+                        <div className="mt-4 flex flex-wrap gap-1">
+                          {item.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-md border border-border/70 bg-surface-2 px-2 py-0.5 text-[10px] font-mono text-muted-foreground"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
 
                     {/* Bottom Actions */}
-                    <div className="mt-6 border-t border-border/60 pt-4 space-y-2.5">
+                    <div className="p-6 pt-0 border-t border-border/60 mt-2 space-y-2.5">
                       <a
                         href={item.url}
                         target="_blank"
@@ -1001,6 +612,62 @@ export function PortfolioPage() {
       </main>
 
       <SiteFooter />
+
+      {/* Lightbox Modal for Full-Size Screenshot View */}
+      {selectedImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md animate-[fade-up_0.2s_ease-out]"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div
+            className="relative max-h-[90vh] max-w-5xl w-full overflow-hidden rounded-3xl border border-border bg-surface p-2 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            dir={dir}
+          >
+            <button
+              type="button"
+              aria-label="Close modal"
+              onClick={() => setSelectedImage(null)}
+              className="absolute top-4 end-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur hover:bg-background transition-colors"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="max-h-[75vh] w-full flex items-center justify-center overflow-hidden rounded-2xl bg-background/60">
+              <img
+                src={selectedImage.image}
+                alt={selectedImage.title[lang]}
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+              />
+            </div>
+
+            <div className="p-4 border-t border-border bg-surface/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <h4 className="text-base font-bold text-foreground">
+                  {selectedImage.title[lang]}
+                </h4>
+                <p className="text-xs text-muted-foreground">
+                  {selectedImage.clientType[lang]} · {selectedImage.market.flag} {selectedImage.market[lang]}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href={selectedImage.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-1.5 text-xs font-bold text-primary-foreground shadow-md hover:bg-primary/90"
+                >
+                  <span>{lang === "ar" ? "زيارة النظام المباشر" : "Visit Live Platform"}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Free Consultation Modal */}
       <ConsultationModal
