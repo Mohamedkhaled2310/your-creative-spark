@@ -260,10 +260,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     },
   },
   {
-    id: "attendexa",
+    id: "attendance",
     title: {
-      en: "Attendexa — Academic Attendance & Scheduling",
-      ar: "نظام Attendexa — إدارة الحضور والجداول الجامعية",
+      en: "Attendance — Academic Attendance & Scheduling",
+      ar: "نظام Attendance — إدارة الحضور والجداول الجامعية",
     },
     subtitle: {
       en: "Smart Student Portal & Schedule Management",
@@ -274,7 +274,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "Academic ERP",
       ar: "أنظمة تعليمية وإدارية",
     },
-    image: "/projects-files/attendexa-academic.webp",
+    image: "/projects-files/attendance.png",
     tags: ["React", "TypeScript", "REST APIs", "PostgreSQL", "Auth0"],
     description: {
       en: "An intuitive student and university management portal integrating weekly academic schedules, attendance telemetry, course enrollment, and analytics.",
@@ -407,7 +407,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://system.titantrade-eg.com/",
     displayUrl: "system.titantrade-eg.com",
-    image: "/projects-files/Screenshot 2026-05-10 062640.png",
+    image: "/projects-files/titan.png",
     description: {
       en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
@@ -442,7 +442,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://esw-co.com/",
     displayUrl: "esw-co.com",
-    image: "/projects-files/redsea-preview.webp",
+    image: "/projects-files/esw.png",
     description: {
       en: "High-performance digital presence representing advanced electromechanical engineering, industrial plants automation, and technical consultancy services with interactive inquiry funnels.",
       ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
@@ -512,7 +512,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://al-nowkhaza-uae-agents.vercel.app/auth",
     displayUrl: "al-nowkhaza-uae-agents.vercel.app",
-    image: "/projects-files/Screenshot 2026-08-16 152901.png",
+    image: "/projects-files/alnowkhza.png",
     description: {
       en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
@@ -582,7 +582,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://report-builder-three.vercel.app/",
     displayUrl: "report-builder-three.vercel.app",
-    image: "/projects-files/Screenshot 2026-04-28 155358.png",
+    image: "/projects-files/report.png",
     description: {
       en: "An intuitive SaaS dashboard empowering enterprises to aggregate telemetry, build dynamic multi-chart analytics reports, apply granular filters, and export PDF/Excel dossiers.",
       ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
@@ -617,7 +617,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
     displayUrl: "smart-communication.vercel.app",
-    image: "/projects-files/Screenshot 2026-05-01 021848.png",
+    image: "/projects-files/tawaswol.png",
     description: {
       en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
@@ -633,8 +633,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "attendance-academic",
     title: {
-      en: "Attendexa — Smart Academic Attendance & Schedule ERP",
-      ar: "Attendexa — نظام الحضور والجدولة الأكاديمية والجامعية",
+      en: "Attendance — Smart Academic Attendance & Schedule ERP",
+      ar: "Attendance — نظام الحضور والجدولة الأكاديمية والجامعية",
     },
     clientType: {
       en: "University & Academic Institution",
@@ -652,7 +652,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://attendance-umber-beta.vercel.app/",
     displayUrl: "attendance-umber-beta.vercel.app",
-    image: "/projects-files/attendexa-academic.webp",
+    image: "/projects-files/attendance.png",
     description: {
       en: "A robust academic scheduling portal managing weekly timetables, lecture telemetry, student attendance tracking, absent warnings, and course completion analytics.",
       ar: "نظام جامعي متطور لإدارة جداول المحاضرات الأسبوعية، رصد الحضور والغياب للطلاب والمحاضرين، وإصدار إنذارات الغياب وإحصائيات المقررات بواجهة فائقة السهولة.",
@@ -687,7 +687,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://ram-stone.vercel.app/",
     displayUrl: "ram-stone.vercel.app",
-    image: "/projects-files/Screenshot 2026-09-10 230442.png",
+    image: "/projects-files/ram.png",
     description: {
       en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
@@ -722,7 +722,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://elbaraka.kesug.com/?i=1",
     displayUrl: "elbaraka.kesug.com",
-    image: "/projects-files/Screenshot 2026-09-10 230514.png",
+    image: "/projects-files/elbaraka.png",
     description: {
       en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",
