@@ -298,7 +298,7 @@ export function PortfolioPage() {
 
                       {/* 2. Visual Project Screenshot Image */}
                       <div
-                        className="relative aspect-[16/10] w-full overflow-hidden bg-surface-2 cursor-pointer border-b border-border/60"
+                        className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2 cursor-pointer border-b border-border/60"
                         onClick={() => setSelectedImage(item)}
                       >
                         <img

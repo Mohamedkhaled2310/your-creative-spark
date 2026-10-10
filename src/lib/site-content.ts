@@ -407,7 +407,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://system.titantrade-eg.com/",
     displayUrl: "system.titantrade-eg.com",
-    image: "/projects-files/legal-erp.webp",
+    image: "/projects-files/Screenshot 2026-05-10 062640.png",
     description: {
       en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
@@ -512,7 +512,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://al-nowkhaza-uae-agents.vercel.app/auth",
     displayUrl: "al-nowkhaza-uae-agents.vercel.app",
-    image: "/projects-files/field-safety.webp",
+    image: "/projects-files/Screenshot 2026-08-16 152901.png",
     description: {
       en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
@@ -617,7 +617,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
     displayUrl: "smart-communication.vercel.app",
-    image: "/projects-files/acceda-ai.webp",
+    image: "/projects-files/Screenshot 2026-05-01 021848.png",
     description: {
       en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
@@ -687,7 +687,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://ram-stone.vercel.app/",
     displayUrl: "ram-stone.vercel.app",
-    image: "/projects-files/istilham-guidance.webp",
+    image: "/projects-files/Screenshot 2026-09-10 230442.png",
     description: {
       en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
@@ -722,7 +722,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://elbaraka.kesug.com/?i=1",
     displayUrl: "elbaraka.kesug.com",
-    image: "/projects-files/pharmacy-pos.webp",
+    image: "/projects-files/Screenshot 2026-09-10 230514.png",
     description: {
       en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",
