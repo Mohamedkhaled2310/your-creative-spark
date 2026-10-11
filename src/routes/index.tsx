@@ -35,33 +35,32 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "DevAura Tech - Software House & Digital Solutions | بيت برمجيات وتطوير حلول رقمية",
+        title: "Software House | DevAura Tech - شركة برمجيات وتطوير تطبيقات وحلول رقمية",
       },
       {
         name: "description",
         content:
-          "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems (ERP/CRM), AI solutions, APIs, and system integrations.",
+          "DevAura Tech - Leading Software House specializing in custom enterprise software, mobile app development (iOS & Android), high-performance web platforms, ERP/CRM systems, and AI automation. أفضل شركة برمجيات و Software House في مصر والشرق الأوسط.",
       },
       {
         name: "keywords",
         content:
-          "software house, software company, custom software development, web development, mobile app development, AI solutions, AI agents, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud solutions, DevOps, coding, programming agency, digital solutions, " +
+          "software house, software house in egypt, software house egypt, software company, best software house, custom software development company, web development, mobile app development, شركة برمجة, شركة برمجيات, بيت برمجيات, افضل شركة برمجيات, شركات برمجة في مصر, تطوير تطبيقات, انظمة ERP, ذكاء اصطناعي, ديف أورا, DevAura Tech, " +
           SEO_KEYWORDS.en +
-          ", شركة برمجة, بيت برمجيات, تطوير برمجيات, حلول رقمية, تطبيقات ويب وموبايل, أنظمة إدارية, أنظمة ERP, ذكاء اصطناعي, أتمتة الأعمال, ديف أورا, DevAura Tech, " +
-          SEO_KEYWORDS.ar +
-          ", تيك توك, تسويق تيك توك, مؤثر تيك توك, TikTok, TikTok marketing, TikTok content, TikTok video",
+          ", " +
+          SEO_KEYWORDS.ar,
       },
-      { property: "og:title", content: "DevAura Tech - Software House & Digital Solutions" },
+      { property: "og:title", content: "Software House | DevAura Tech - Leading Digital Solutions" },
       {
         property: "og:description",
         content:
-          "End-to-end software development: Web & mobile applications, custom business systems, AI solutions, APIs, and system integrations.",
+          "Leading Software House building high-performance web platforms, mobile apps, custom business ERP/CRM systems, and AI automation.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
       { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura Tech - Software House & Digital Solutions" },
+      { name: "twitter:title", content: "Software House | DevAura Tech - Leading Digital Solutions" },
       {
         name: "twitter:description",
         content:

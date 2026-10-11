@@ -23,7 +23,7 @@ import {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Software Services - Web, Mobile, AI & Custom Systems | DevAura Tech" },
+      { title: "Software House Services — Web, Mobile, AI & Custom ERP | DevAura Tech" },
       {
         name: "description",
         content:
@@ -32,12 +32,12 @@ export const Route = createFileRoute("/services")({
       {
         name: "keywords",
         content:
-          "web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي, " +
+          "software house services, software company services, custom software, web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي, " +
           SEO_KEYWORDS.en +
           ", " +
           SEO_KEYWORDS.ar,
       },
-      { property: "og:title", content: "Software Services - DevAura Tech" },
+      { property: "og:title", content: "Software House Services — DevAura Tech" },
       {
         property: "og:description",
         content:

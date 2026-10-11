@@ -2,8 +2,8 @@ export type Language = "ar" | "en";
 export type Theme = "dark" | "light";
 
 export const SEO_KEYWORDS = {
-  en: "software house, software company, custom software development, web development company, mobile app development, full-stack developers, frontend developer, backend developer, React development, Next.js, Flutter apps, iOS and Android apps, Python development, Node.js, TypeScript, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering, modern web apps",
-  ar: "شركة برمجة, بيت برمجيات, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, استضافة سحابية, DevOps, برمجة بايثون, رياكت, نيكست جي اس, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية, تحول رقمي",
+  en: "software house, software house in egypt, software house egypt, best software house, top software house cairo, software company, custom software development, web development company, mobile app development, full-stack developers, React development, Next.js, Flutter apps, iOS and Android apps, Python development, Node.js, TypeScript, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering",
+  ar: "software house, شركة software house, سوفت وير هاوس, بيت برمجيات, شركات برمجيات في مصر, أفضل software house, شركة برمجة, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, DevOps, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية",
 };
 
 export function getLogoPath(
@@ -21,14 +21,14 @@ export function getLogoPath(
 export const translations = {
   en: {
     meta: {
-      siteName: "Devaura",
+      siteName: "DevAura Tech",
       companySuffix: "Software House & Digital Solutions",
-      homeTitle: "Devaura - Modern, Scalable & Reliable Digital Solutions",
+      homeTitle: "Software House | DevAura Tech - Custom Web, Mobile & Enterprise Solutions",
       homeDescription:
-        "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions, and system integrations.",
-      aboutTitle: "About Devaura - Software House & Digital Innovation",
+        "DevAura Tech is a premier Software House specializing in custom web applications, mobile apps (iOS & Android), custom business ERP/CRM systems, and AI automation.",
+      aboutTitle: "About DevAura Tech - Leading Software House & Digital Innovation",
       aboutDescription:
-        "Learn about Devaura: We transform business needs into practical, high-quality software solutions that improve efficiency and drive growth.",
+        "Learn about DevAura Tech: A high-performance software house transforming complex business challenges into scalable, reliable digital systems.",
       servicesTitle: "Services - Web, Mobile, AI & Custom Systems | Devaura",
       servicesDescription:
         "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations.",
@@ -51,7 +51,7 @@ export const translations = {
       themeToggle: "Toggle theme",
     },
     hero: {
-      badge: "Web · Mobile · AI · ERP · Custom Systems",
+      badge: "Software House · Web · Mobile · AI · ERP · Custom Systems",
       titleLine1: "Software your team actually uses",
       titleLine2: "- built around how your business works.",
       description:
@@ -434,14 +434,14 @@ export const translations = {
   },
   ar: {
     meta: {
-      siteName: "ديف أورا",
-      companySuffix: "بيت برمجيات وحلول رقمية متكاملة",
-      homeTitle: "ديف أورا - حلول برمجية ورقمية حديثة وموثوقة",
+      siteName: "ديف أورا تيك",
+      companySuffix: "Software House رائد وبيت برمجيات متكامل",
+      homeTitle: "Software House | ديف أورا تيك - شركة برمجيات وتطوير أنظمة وتطبيقات",
       homeDescription:
-        "بيت برمجيات متخصص في بناء حلول رقمية حديثة، قابلة للتوسع وموثوقة: تطبيقات الويب والموبايل، الأنظمة الإدارية، حلول الذكاء الاصطناعي والربط بين الأنظمة.",
-      aboutTitle: "عن ديف أورا - بيت برمجيات وابتكار رقمي",
+        "ديف أورا تيك - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM السحابية، حلول الذكاء الاصطناعي، والربط البرمجي في مصر والخليج العربي.",
+      aboutTitle: "عن ديف أورا تيك - Software House رائد وابتكار رقمي",
       aboutDescription:
-        "تعرف على ديف أورا: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
+        "تعرف على ديف أورا تيك: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
       servicesTitle: "خدماتنا - تطبيقات، ذكاء اصطناعي وأنظمة أعمال متخصصة | ديف أورا",
       servicesDescription:
         "تطوير برمجيات متكامل وشامل: تطبيقات الويب والموبايل، أنظمة ERP و CRM، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
@@ -464,7 +464,7 @@ export const translations = {
       themeToggle: "تبديل المظهر",
     },
     hero: {
-      badge: "ويب · موبايل · ذكاء اصطناعي · ERP · أنظمة مخصصة",
+      badge: "Software House رائد · ويب · جوال · ذكاء اصطناعي · أنظمة ERP",
       titleLine1: "برمجيات يستخدمها فريقك فعلاً",
       titleLine2: "- مبنية على طريقة عملك أنت.",
       description:
