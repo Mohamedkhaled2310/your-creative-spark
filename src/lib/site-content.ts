@@ -108,8 +108,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "acceda",
     title: {
-      en: "ACCEDA — AI Emotion Analysis",
-      ar: "نظام ACCEDA — تحليل مشاعر الأطفال بالذكاء الاصطناعي",
+      en: "ACCEDA - AI Emotion Analysis",
+      ar: "نظام ACCEDA - تحليل مشاعر الأطفال بالذكاء الاصطناعي",
     },
     subtitle: {
       en: "AI Computer Vision & Drawing Emotion Classifier",
@@ -131,7 +131,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "gradehub",
     title: {
       en: "Saudi GradeHub Platform",
-      ar: "منصة مشاريع التخرج السعودية — Saudi GradeHub",
+      ar: "منصة مشاريع التخرج السعودية - Saudi GradeHub",
     },
     subtitle: {
       en: "University Innovation & Projects Hub",
@@ -153,7 +153,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "legal-erp",
     title: {
       en: "Smart Law Firm ERP & Case Management",
-      ar: "مكتب المحاماة الذكي — نظام إدارة القضايا والمستندات",
+      ar: "مكتب المحاماة الذكي - نظام إدارة القضايا والمستندات",
     },
     subtitle: {
       en: "Enterprise Legal ERP & Document Search",
@@ -174,8 +174,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "deepeye",
     title: {
-      en: "DeepEye — AI Deepfake Detection",
-      ar: "منصة DeepEye — كشف التزييف العميق والمحتوى الاصطناعي",
+      en: "DeepEye - AI Deepfake Detection",
+      ar: "منصة DeepEye - كشف التزييف العميق والمحتوى الاصطناعي",
     },
     subtitle: {
       en: "Synthetic Media & Video Verification Platform",
@@ -197,7 +197,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "athar",
     title: {
       en: "Athar Digital Solutions Platform",
-      ar: "منصة أثر — حلول رقمية متكاملة للعلامات التجارية",
+      ar: "منصة أثر - حلول رقمية متكاملة للعلامات التجارية",
     },
     subtitle: {
       en: "Brand Growth & Digital Transformation Portal",
@@ -240,8 +240,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "titantrade-pos",
     title: {
-      en: "Titan Trade — Commercial Supply, Inventory & POS ERP",
-      ar: "تيتان تريد — نظام إدارة العمليات والتوريدات ونقاط البيع و ERP",
+      en: "Titan Trade - Commercial Supply, Inventory & POS ERP",
+      ar: "تيتان تريد - نظام إدارة العمليات والتوريدات ونقاط البيع و ERP",
     },
     subtitle: {
       en: "Commercial Trading, Multi-Warehouse Inventory & Real-time POS",
@@ -262,8 +262,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "attendance",
     title: {
-      en: "Attendance — Noura Move Club Staff Attendance",
-      ar: "نظام Attendance — إدارة حضور وانصراف موظفات نادي نورة موڤ",
+      en: "Attendance - Noura Move Club Staff Attendance",
+      ar: "نظام Attendance - إدارة حضور وانصراف موظفات نادي نورة موڤ",
     },
     subtitle: {
       en: "Staff Shifts, Biometric Logging & Payroll Attendance",
@@ -285,7 +285,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "var-simulation",
     title: {
       en: "3D Sports Simulation & Sensor Telemetry",
-      ar: "نظام المحاكاة الرياضية ثلاثية الأبعاد والمستشعرات — VAR 3D",
+      ar: "نظام المحاكاة الرياضية ثلاثية الأبعاد والمستشعرات - VAR 3D",
     },
     subtitle: {
       en: "Real-Time 3D Ball & Player Telemetry System",
@@ -307,7 +307,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "field-monitoring",
     title: {
       en: "Field Safety & Intelligent Inspection Dashboard",
-      ar: "المراقبة الميدانية — نظام الرصد والتحليل الذكي للسلامة",
+      ar: "المراقبة الميدانية - نظام الرصد والتحليل الذكي للسلامة",
     },
     subtitle: {
       en: "Safety Monitoring & Real-time Inspection Analytics",
@@ -329,7 +329,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "istilham",
     title: {
       en: "Istilham Career Guidance Platform",
-      ar: "منصة استلهام — الإرشاد المهني والمحاكاة التفاعلية",
+      ar: "منصة استلهام - الإرشاد المهني والمحاكاة التفاعلية",
     },
     subtitle: {
       en: "Interactive Skill Evaluation & Career Orientation",
@@ -388,8 +388,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "titantrade-erp",
     title: {
-      en: "Titan Trade — Enterprise Supply & Operations ERP",
-      ar: "تيتان تريد — نظام إدارة العمليات والتوريدات و ERP",
+      en: "Titan Trade - Enterprise Supply & Operations ERP",
+      ar: "تيتان تريد - نظام إدارة العمليات والتوريدات و ERP",
     },
     clientType: {
       en: "Commercial Trading & Supplies Firm",
@@ -424,7 +424,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     id: "esw-engineering",
     title: {
       en: "ESW Integrated Industrial & Engineering Solutions",
-      ar: "شركة الحلول الهندسية والصناعية المتكاملة — ESW",
+      ar: "شركة الحلول الهندسية والصناعية المتكاملة - ESW",
     },
     clientType: {
       en: "Electromechanical & Industrial Solutions",
@@ -459,7 +459,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     id: "athar-digital",
     title: {
       en: "Athar Digital Solutions & Brand Growth Agency",
-      ar: "منصة أثر — حلول نمو العلامات التجارية والتسويق الرقمي",
+      ar: "منصة أثر - حلول نمو العلامات التجارية والتسويق الرقمي",
     },
     clientType: {
       en: "Creative Agency & Growth Portal",
@@ -494,7 +494,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     id: "alnowkhaza-uae",
     title: {
       en: "Al-Nowkhaza UAE Agents & Distribution Ecosystem",
-      ar: "بوابة وكلاء وموزعي النوخذة — الإمارات العربية المتحدة",
+      ar: "بوابة وكلاء وموزعي النوخذة - الإمارات العربية المتحدة",
     },
     clientType: {
       en: "UAE Commercial Agency Network",
@@ -528,8 +528,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "safe-arabic-secrets",
     title: {
-      en: "CryptoGuard — Secure Arabic Encryption & Cyber Vault",
-      ar: "CryptoGuard — منصة التشفير وأمن الرسائل والبيانات",
+      en: "CryptoGuard - Secure Arabic Encryption & Cyber Vault",
+      ar: "CryptoGuard - منصة التشفير وأمن الرسائل والبيانات",
     },
     clientType: {
       en: "Cybersecurity & Data Privacy Tool",
@@ -564,7 +564,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     id: "report-builder",
     title: {
       en: "Dynamic Analytics & Executive Report Builder",
-      ar: "Dynamic Report Builder — صانع ومحلل التقارير المتقدم",
+      ar: "Dynamic Report Builder - صانع ومحلل التقارير المتقدم",
     },
     clientType: {
       en: "Data Analytics & Enterprise SaaS",
@@ -633,8 +633,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "attendance-academic",
     title: {
-      en: "Attendance — Noura Move Club Staff Shifts & Attendance System",
-      ar: "Attendance — نظام حضور وانصراف موظفات نادي نورة موڤ",
+      en: "Attendance - Noura Move Club Staff Shifts & Attendance System",
+      ar: "Attendance - نظام حضور وانصراف موظفات نادي نورة موڤ",
     },
     clientType: {
       en: "Sports & Wellness Club (Noura Move)",
@@ -668,8 +668,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "ram-stone",
     title: {
-      en: "RAM Stone — Natural Marble & Granite Luxury Catalog",
-      ar: "رام ستون — منصة توريدات الرخام والجرانيت الطبيعي",
+      en: "RAM Stone - Natural Marble & Granite Luxury Catalog",
+      ar: "رام ستون - منصة توريدات الرخام والجرانيت الطبيعي",
     },
     clientType: {
       en: "Architectural Stone & Granite Supplier",
@@ -703,8 +703,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
     id: "elbaraka-trade",
     title: {
-      en: "El Baraka — Commercial Wholesale & Sales Hub",
-      ar: "منصة البركة — حلول التجارة والتوزيع والمبيعات",
+      en: "El Baraka - Commercial Wholesale & Sales Hub",
+      ar: "منصة البركة - حلول التجارة والتوزيع والمبيعات",
     },
     clientType: {
       en: "Wholesale & Regional Distribution Merchant",

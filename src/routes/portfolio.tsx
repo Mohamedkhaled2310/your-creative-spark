@@ -40,7 +40,7 @@ export const Route = createFileRoute("/portfolio")({
     meta: [
       {
         title:
-          "Portfolio & Live Client Case Studies — DevAura Tech | سابقة أعمالنا ومشاريعنا الحية",
+          "Portfolio & Live Client Case Studies - DevAura Tech | سابقة أعمالنا ومشاريعنا الحية",
       },
       {
         name: "description",
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/portfolio")({
           ", " +
           SEO_KEYWORDS.en,
       },
-      { property: "og:title", content: "DevAura Tech — Live Portfolio & Software Case Studies" },
+      { property: "og:title", content: "DevAura Tech - Live Portfolio & Software Case Studies" },
       {
         property: "og:description",
         content:
@@ -66,9 +66,9 @@ export const Route = createFileRoute("/portfolio")({
       { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "DevAura Tech — Software House & Digital Solutions" },
+      { property: "og:image:alt", content: "DevAura Tech - Software House & Digital Solutions" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura Tech — Live Portfolio & Software Case Studies" },
+      { name: "twitter:title", content: "DevAura Tech - Live Portfolio & Software Case Studies" },
       {
         name: "twitter:description",
         content:
@@ -239,11 +239,10 @@ export function PortfolioPage() {
                       key={cat.id}
                       type="button"
                       onClick={() => setActiveCategory(cat.id)}
-                      className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
-                        isActive
+                      className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${isActive
                           ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
                           : "border border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                      }`}
+                        }`}
                     >
                       {cat.label[lang]}
                     </button>

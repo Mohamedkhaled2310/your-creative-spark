@@ -55,7 +55,7 @@ import {
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "DevAura CMS — Content Management Dashboard | لوحة التحكم" },
+      { title: "DevAura CMS - Content Management Dashboard | لوحة التحكم" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -292,7 +292,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <div className="mt-6 text-center">
             <h1 className="text-2xl font-bold text-foreground">لوحة تحكم محتوى ديف أورا</h1>
             <p className="mt-2 text-xs text-muted-foreground">
-              DevAura Tech — CMS & Content Management
+              DevAura Tech - CMS & Content Management
             </p>
           </div>
 
@@ -306,11 +306,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="••••••"
-                className={`w-full rounded-xl border px-4 py-3 text-center text-lg tracking-widest outline-none transition ${
-                  pinError
+                className={`w-full rounded-xl border px-4 py-3 text-center text-lg tracking-widest outline-none transition ${pinError
                     ? "border-destructive bg-destructive/10 text-destructive"
                     : "border-input bg-surface-2/70 text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
-                }`}
+                  }`}
                 autoFocus
               />
               {pinError && (
@@ -431,55 +430,50 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
         <div className="flex flex-wrap gap-2 border-b border-border/80 pb-3">
           <button
             onClick={() => setActiveTab("live-projects")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === "live-projects"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "live-projects"
                 ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             المشاريع والروابط الحية ({liveProjects.length})
           </button>
 
           <button
             onClick={() => setActiveTab("visual-projects")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === "visual-projects"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "visual-projects"
                 ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             سابقة الأعمال المصورة ({visualProjects.length})
           </button>
 
           <button
             onClick={() => setActiveTab("company")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === "company"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "company"
                 ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             بيانات الشركة والتواصل
           </button>
 
           <button
             onClick={() => setActiveTab("stats")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === "stats"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "stats"
                 ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             الإحصائيات والشريط المتحرك
           </button>
 
           <button
             onClick={() => setActiveTab("github")}
-            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${
-              activeTab === "github"
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "github"
                 ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                 : "bg-surface-2 text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             🔑 إعدادات ربط GitHub
           </button>

@@ -35,7 +35,7 @@ export const translations = {
       contactTitle: "Contact Devaura - Start Your Project",
       contactDescription:
         "Get in touch with Devaura. Book a free project consultation or discuss your software requirements with our expert team.",
-      portfolioTitle: "Portfolio & Live Case Studies — DevAura Tech | سابقة أعمالنا ومشاريعنا",
+      portfolioTitle: "Portfolio & Live Case Studies - DevAura Tech | سابقة أعمالنا ومشاريعنا",
       portfolioDescription:
         "Explore DevAura's real-world software portfolio: Custom ERPs, web & mobile applications, AI platforms, and verified live client deployments across Egypt, UAE, and KSA.",
     },
@@ -448,7 +448,7 @@ export const translations = {
       contactTitle: "تواصل مع ديف أورا - ابدأ مشروعك البرمجي",
       contactDescription:
         "تواصل مع فريق ديف أورا. احصل على استشارة مجانية لمشروعك وناقش متطلباتك التقنية مع خبرائنا الهندسيين.",
-      portfolioTitle: "سابقة الأعمال والمشاريع الحية — ديف أورا تيك | DevAura Portfolio",
+      portfolioTitle: "سابقة الأعمال والمشاريع الحية - ديف أورا تيك | DevAura Portfolio",
       portfolioDescription:
         "استعرض سابقة أعمال ديف أورا: أنظمة ERP سحابية، حلول الذكاء الاصطناعي، تطبيقات الويب والموبايل، وروابط مباشرة لمشاريع عملاء حية في مصر والسعودية والإمارات.",
     },

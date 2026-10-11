@@ -23,7 +23,7 @@ import {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Software House Services — Web, Mobile, AI & Custom ERP | DevAura Tech" },
+      { title: "Software House Services - Web, Mobile, AI & Custom ERP | DevAura Tech" },
       {
         name: "description",
         content:
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/services")({
           ", " +
           SEO_KEYWORDS.ar,
       },
-      { property: "og:title", content: "Software House Services — DevAura Tech" },
+      { property: "og:title", content: "Software House Services - DevAura Tech" },
       {
         property: "og:description",
         content:
@@ -82,15 +82,13 @@ export function Services() {
             <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
-                className={`lg:col-span-6 text-center ${
-                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
-                }`}
+                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                  }`}
               >
                 <Reveal>
                   <div
-                    className={`flex justify-center ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
+                    className={`flex justify-center ${dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                      }`}
                   >
                     <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10">
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
@@ -116,9 +114,8 @@ export function Services() {
                 {/* Service Domain Badges */}
                 <Reveal delay={300}>
                   <div
-                    className={`mt-8 flex flex-wrap gap-2 justify-center ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
+                    className={`mt-8 flex flex-wrap gap-2 justify-center ${dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                      }`}
                   >
                     <span className="rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-semibold text-foreground shadow-sm">
                       💻 {lang === "ar" ? "تطبيقات الويب" : "Web Applications"}
