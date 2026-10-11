@@ -50,6 +50,10 @@ export const Route = createFileRoute("/")({
           ", " +
           SEO_KEYWORDS.ar,
       },
+      { name: "geo.region", content: "EG-C" },
+      { name: "geo.placename", content: "Cairo, Egypt" },
+      { name: "geo.position", content: "30.0444;31.2357" },
+      { name: "ICBM", content: "30.0444, 31.2357" },
       { property: "og:title", content: "Software House | DevAura Tech - Leading Digital Solutions" },
       {
         property: "og:description",

@@ -99,6 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           SEO_KEYWORDS.ar,
       },
       { name: "author", content: "DevAura Tech" },
+      { name: "geo.region", content: "EG-C" },
+      { name: "geo.placename", content: "Cairo, Egypt" },
+      { name: "geo.position", content: "30.0444;31.2357" },
+      { name: "ICBM", content: "30.0444, 31.2357" },
       {
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
@@ -225,6 +229,18 @@ function RootShell({ children }: { children: ReactNode }) {
                   "https://www.instagram.com/devaura_tech/",
                   "https://www.facebook.com/profile.php?id=61594002371543",
                 ],
+                address: {
+                  "@type": "PostalAddress",
+                  streetAddress: "Cairo, Egypt",
+                  addressLocality: "Cairo",
+                  addressRegion: "Cairo Governorate",
+                  addressCountry: "EG",
+                },
+                geo: {
+                  "@type": "GeoCoordinates",
+                  latitude: 30.0444,
+                  longitude: 31.2357,
+                },
                 contactPoint: {
                   "@type": "ContactPoint",
                   telephone: "+201062437507",
