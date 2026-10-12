@@ -238,6 +238,28 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     },
   },
   {
+    id: "hz-construction",
+    title: {
+      en: "HZ Construction - General Contracting Portal",
+      ar: "شركة حسين غازى الزاير للمقاولات العامة - HZ CONSTRUCTION",
+    },
+    subtitle: {
+      en: "Building with Precision, Designing for the Future",
+      ar: "نبني بإتقان، ونصمم للمستقبل - حلول المقاولات والبنية التحتية",
+    },
+    category: "systems",
+    categoryLabel: {
+      en: "Infrastructure & Portals",
+      ar: "مقاولات وبوابات مؤسسية",
+    },
+    image: "/projects-files/hz.png",
+    tags: ["React", "Corporate Portal", "KSA Contracting", "Tailwind CSS", "Architecture"],
+    description: {
+      en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
+      ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
+    },
+  },
+  {
     id: "titantrade-pos",
     title: {
       en: "Titan Trade - Commercial Supply, Inventory & POS ERP",
@@ -384,6 +406,51 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     tags: ["React", "Corporate Portal", "Multilingual", "SEO Optimized", "CMS Architecture"],
     gradient: "from-blue-600/20 via-cyan-500/10 to-transparent",
     accentColor: "text-cyan-400",
+  },
+  {
+    id: "hz-construction",
+    title: {
+      en: "HZ Construction — Hussein Ghazi Al-Zayer General Contracting",
+      ar: "شركة حسين غازى الزاير للمقاولات العامة (HZ CONSTRUCTION)",
+    },
+    clientType: {
+      en: "General Contracting & Infrastructure Enterprise (KSA)",
+      ar: "شركة مقاولات عامة وتصاميم وبنية تحتية بالسعودية",
+    },
+    category: "portal",
+    categoryLabel: {
+      en: "Corporate Web Portal",
+      ar: "بوابات مؤسسية",
+    },
+    market: {
+      en: "Saudi Arabia (KSA)",
+      ar: "المملكة العربية السعودية",
+      flag: "🇸🇦",
+    },
+    url: "https://www.hz-ksa.com/",
+    displayUrl: "hz-ksa.com",
+    image: "/projects-files/hz.png",
+    description: {
+      en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
+      ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
+    },
+    features: {
+      en: [
+        "Integrated General Contracting",
+        "Full Architectural & Structural Design",
+        "Infrastructure, Operation & Maintenance",
+        "Mega Projects Portfolio Showcase",
+      ],
+      ar: [
+        "حلول المقاولات العامة المتكاملة",
+        "تصاميم معمارية وإنشائية شاملة",
+        "أعمال البنية التحتية والتشغيل والصيانة",
+        "معرض المشاريع وسابقة الأعمال الكبرى",
+      ],
+    },
+    tags: ["Saudi Arabia", "KSA Contracting", "General Contracting", "Infrastructure", "Modern Portal", "Live Production"],
+    gradient: "from-amber-600/20 via-yellow-500/10 to-transparent",
+    accentColor: "text-amber-400",
   },
   {
     id: "titantrade-erp",
