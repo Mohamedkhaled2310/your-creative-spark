@@ -5,6 +5,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
+import { RegionalComplianceBanner } from "@/components/site/RegionalComplianceBanner";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -202,6 +203,11 @@ export function Services() {
                 </Reveal>
               );
             })}
+          </div>
+
+          {/* Regional Compliance & Payment Standards Banner */}
+          <div className="mt-14">
+            <RegionalComplianceBanner />
           </div>
         </Section>
 

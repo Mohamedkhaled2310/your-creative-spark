@@ -16,6 +16,8 @@ import { ClientTrustMarquee } from "@/components/site/ClientTrustMarquee";
 import { ProjectCostEstimator } from "@/components/site/ProjectCostEstimator";
 import { MobileBottomBar } from "@/components/site/MobileBottomBar";
 import { BeforeAfterSection } from "@/components/site/BeforeAfterSection";
+import { ComparisonMatrix } from "@/components/site/ComparisonMatrix";
+import { RegionalComplianceBanner } from "@/components/site/RegionalComplianceBanner";
 import { CountUp } from "@/components/site/CountUp";
 import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { BorderBeam } from "@/components/site/BorderBeam";
@@ -89,6 +91,7 @@ export const Route = createFileRoute("/")({
 });
 
 const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette, TrendingUp, PenTool, FileText];
+const processStepIcons = [ShieldCheck, Layers, Zap, Cloud];
 
 import { getHeroImage } from "@/lib/dynamic-images";
 
@@ -189,6 +192,19 @@ function Home() {
                     >
                       {t.hero.ctaSecondary}
                     </Link>
+                    <a
+                      href={`https://wa.me/201062437507?text=${encodeURIComponent(
+                        lang === "ar"
+                          ? "مرحباً ديف أورا تيك 👋\nأود الحصول على بروفايل الشركة (Company Profile PDF) للاطلاع على سابقة الأعمال والخدمات."
+                          : "Hello DevAura Tech 👋\nI would like to receive the official Company Profile PDF to review your portfolio and services."
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-surface/80 px-5 sm:px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground hover:border-accent/50 transition-all shadow-sm"
+                    >
+                      <FileText className="h-4 w-4 text-accent" />
+                      <span>{lang === "ar" ? "بروفايل الشركة PDF" : "Company Profile PDF"}</span>
+                    </a>
                   </div>
                 </Reveal>
 
@@ -424,6 +440,9 @@ function Home() {
         {/* Real Projects & Services Showcase */}
         <Section className="py-10 md:py-14 border-t border-border/70 bg-surface/20">
           <ProjectsShowcase onConsultClick={() => setIsConsultModalOpen(true)} />
+          <div className="mt-12">
+            <RegionalComplianceBanner />
+          </div>
         </Section>
 
         {/* Free 24-Hour Consultation & NDA Guarantee Section */}
@@ -439,6 +458,11 @@ function Home() {
         {/* Before vs After Digital Transformation Section */}
         <Section className="py-12 md:py-16 border-t border-border/60 bg-surface/20">
           <BeforeAfterSection onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        </Section>
+
+        {/* The Decisive Comparison Matrix: DevAura vs Freelancers vs Traditional Agencies */}
+        <Section className="py-12 md:py-16 border-t border-border/60 bg-surface/25">
+          <ComparisonMatrix />
         </Section>
 
         {/* Why Choose Us */}
@@ -483,15 +507,25 @@ function Home() {
             subtitle={t.process.subtitle}
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {t.process.steps.map((st, i) => (
-              <Reveal key={st.step} delay={i * 100}>
-                <div className="card-pro h-full p-6">
-                  <span className="font-mono text-xs font-bold text-accent">{st.step}.</span>
-                  <h3 className="mt-3 text-base font-bold text-foreground">{st.title}</h3>
-                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{st.body}</p>
-                </div>
-              </Reveal>
-            ))}
+            {t.process.steps.map((st, i) => {
+              const StepIcon = processStepIcons[i % processStepIcons.length] ?? ShieldCheck;
+              return (
+                <Reveal key={st.step} delay={i * 100}>
+                  <div className="card-pro h-full p-6 flex flex-col justify-between group hover:border-primary/40 transition-all duration-200">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-xs font-bold text-accent px-2 py-0.5 rounded bg-accent/10 border border-accent/20">
+                          {st.step}
+                        </span>
+                        <StepIcon className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </div>
+                      <h3 className="mt-4 text-base font-bold text-foreground group-hover:text-primary transition-colors">{st.title}</h3>
+                      <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{st.body}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
           </div>
         </Section>
 
