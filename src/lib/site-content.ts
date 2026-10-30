@@ -22,6 +22,17 @@ export interface VisualProjectItem {
     en: string;
     ar: string;
   };
+  impactMetric?: {
+    value: string;
+    label: {
+      en: string;
+      ar: string;
+    };
+  };
+  benefits?: {
+    en: string[];
+    ar: string[];
+  };
 }
 
 export interface LiveDeploymentItem {
@@ -52,6 +63,17 @@ export interface LiveDeploymentItem {
     ar: string;
   };
   features: {
+    en: string[];
+    ar: string[];
+  };
+  impactMetric?: {
+    value: string;
+    label: {
+      en: string;
+      ar: string;
+    };
+  };
+  benefits?: {
     en: string[];
     ar: string[];
   };
@@ -94,7 +116,7 @@ export const initialCompanySettings: CompanySettings = {
     en: "Cairo, Egypt · Gulf & KSA Remote Support",
   },
   stats: {
-    projectsShipped: "+50",
+    projectsShipped: "+100",
     clientSatisfaction: "+95%",
     supportResponseTime: "< ساعتين",
   },
@@ -126,6 +148,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "An innovative AI-powered web platform that analyzes children's drawings to classify emotional indicators for early psychological and emotional support.",
       ar: "منصة ويب متطورة مدعومة بالذكاء الاصطناعي لتحليل رسومات الأطفال بدقة وتصنيف المؤشرات العاطفية لتقديم الدعم النفسي المبكر.",
     },
+    impactMetric: {
+      value: "تشخيص مبكر",
+      label: {
+        ar: "دقة استخراج المؤشرات العاطفية للطفل",
+        en: "Early Psychological Indicators Extraction",
+      },
+    },
+    benefits: {
+      ar: [
+        "تحليل علمي فوري لرسومات الأطفال لمساعدة الأخصائيين النفسيين في التشخيص المبكر",
+        "استخراج خرائط حرارية ودلالات الألوان والخطوط بدقة خوارزميات Computer Vision",
+        "توفير تقارير استرشادية تفصيلية تساند أطباء ومرشدي سلوك الأطفال",
+      ],
+      en: [
+        "Instant scientific analysis of children's art assisting psychologists in early diagnosis",
+        "Extracting heatmaps, color psychology, and stroke indicators via Computer Vision",
+        "Generating structured psychological guidance reports for clinicians and counselors",
+      ],
+    },
   },
   {
     id: "gradehub",
@@ -147,6 +188,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "A comprehensive digital ecosystem connecting Saudi university students, innovative graduation projects, and enterprise sponsors across 25+ universities.",
       ar: "منظومة رقمية متكاملة لتوثيق واستعراض مشاريع التخرج في الجامعات السعودية وربط الطلاب المبتكرين مع الشركات والمستثمرين.",
+    },
+    impactMetric: {
+      value: "25+ جامعة",
+      label: {
+        ar: "ربط وطني لأبحاث وابتكارات التخرج",
+        en: "National University Ecosystem Coverage",
+      },
+    },
+    benefits: {
+      ar: [
+        "حفظ وتوثيق الابتكارات الطلابية في منصة رقمية موحدة لكافة الجامعات السعودية",
+        "تجسير الفجوة بين الأبحاث الأكاديمية والشركات الاستثمارية لتمويل المشروعات",
+        "بوابة سحابية عالية الاستقرار تتحمل آلاف الزيارات المتزامنة خلال مواسم التحكيم",
+      ],
+      en: [
+        "Cataloging and archiving student innovations across 25+ Saudi universities",
+        "Bridging the academic-enterprise divide to fund and commercialize graduation projects",
+        "High-concurrency cloud architecture maintaining zero downtime during evaluation summits",
+      ],
     },
   },
   {
@@ -170,6 +230,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "A robust law firm management system featuring category classification, deep full-text search inside legal Word documents, client billing, and court case tracking.",
       ar: "نظام إدارة قانوني متطور يشمل تصنيف القضايا، البحث الذكي العميق داخل نصوص ومستندات Word، إدارة الموكلين ومتابعة الجلسات.",
     },
+    impactMetric: {
+      value: "+60%",
+      label: {
+        ar: "تسريع البحث في أرشيف القضايا والمستندات",
+        en: "Faster Legal Precedent & File Retrieval",
+      },
+    },
+    benefits: {
+      ar: [
+        "بحث ذكي عميق بالذكاء الاصطناعي داخل نصوص آلاف ملفات Word ومستندات القضايا",
+        "منع فوات مواعيد الجلسات القضائية بجدولة ذكية وتنبيهات مسبقة",
+        "إدارة مالية دقيقة لأتعاب ومصروفات الموكلين مع فواتير فورية",
+      ],
+      en: [
+        "Deep AI-powered search across thousands of legal Word files in milliseconds",
+        "Eliminating missed court dates with automated milestone and hearing reminders",
+        "Granular billing ledger tracking client retainers and court fees with zero leakage",
+      ],
+    },
   },
   {
     id: "deepeye",
@@ -191,6 +270,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "State-of-the-art security platform detecting AI-generated synthetic media, deepfakes, and facial manipulation with visual risk assessments and heatmaps.",
       ar: "نظام أمني متقدم لكشف الصور ومقاطع الفيديو المولدة بالذكاء الاصطناعي والتزييف العميق مع تقارير دقيقة ومستويات الخطورة.",
+    },
+    impactMetric: {
+      value: "99.4%",
+      label: {
+        ar: "دقة كشف التزييف العميق والتلاعب بالوجه",
+        en: "Deepfake Detection Accuracy Rate",
+      },
+    },
+    benefits: {
+      ar: [
+        "كشف فوري وموثوق للصور والفيديوهات المولدة بالذكاء الاصطناعي لحماية المؤسسات من التضليل",
+        "خرائط حرارية توضح بدقة مناطق التلاعب بالوجه وتزييف الهوية",
+        "تأمين عمليات التحقق الرقمي لمنصات الدفع والخدمات الحكومية والبنوك",
+      ],
+      en: [
+        "Instant detection of AI-synthesized media safeguarding organizations from fraud",
+        "Forensic heatmaps highlighting exact facial manipulation and artifact anomalies",
+        "Securing identity verification funnels for fintech, banking, and sensitive portals",
+      ],
     },
   },
   {
@@ -214,6 +312,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "A sleek, conversion-focused corporate platform built for Athar to showcase digital branding, growth strategies, and enterprise client portfolio.",
       ar: "منصة رقمية فائقة الأناقة والسرعة تم تطويرها لشركة أثر لتقديم الخدمات الرقمية واستعراض المشاريع وحلول النمو التجاري.",
     },
+    impactMetric: {
+      value: "+120%",
+      label: {
+        ar: "زيادة طلبات استشارات الهوية والنمو",
+        en: "Growth in Digital Brand Consultations",
+      },
+    },
+    benefits: {
+      ar: [
+        "واجهة تفاعلية حديثة زادت من معدل تحويل زوار المنصة إلى عملاء متعاقدين",
+        "بناء حضور رقمي رائد في سوق الخليج يعكس احترافية وسرعة إنجاز الوكالة",
+        "أتمتة استقبال وتصنيف متطلبات العملاء الجدد عبر مسارات تفاعلية",
+      ],
+      en: [
+        "Modern fluid UI significantly multiplying visitor-to-client conversion rates",
+        "Establishing commanding digital agency presence across regional GCC markets",
+        "Automated intake funnels qualifying client branding needs before the first call",
+      ],
+    },
   },
   {
     id: "redsea",
@@ -235,6 +352,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "A high-performance corporate portal representing 20+ years of infrastructure leadership, showcasing asphalt paving, waterproofing, and mega road operations.",
       ar: "بوابة مؤسسية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تدعم اللغتين وتستعرض المشاريع الكبرى وسابقة الأعمال.",
+    },
+    impactMetric: {
+      value: "+20 عام",
+      label: {
+        ar: "توثيق مشروعات قومية وأسطول معدات ثقيلة",
+        en: "National Projects Leadership Showcase",
+      },
+    },
+    benefits: {
+      ar: [
+        "تعزيز الموقف التنافسي للشركة أمام اللجان الحكومية والمناقصات الكبرى في مصر",
+        "استعراض تفاعلي لأسطول المعدات الثقيلة وجاهزيتها لمشروعات البنية التحتية",
+        "بوابة ثنائية اللغة تدعم تصفح الشركاء والمستثمرين محلياً ودولياً",
+      ],
+      en: [
+        "Empowering tender submissions for mega national infrastructure road contracts",
+        "Interactive heavy fleet machinery catalog demonstrating operational capability",
+        "High-performance bilingual architecture facilitating institutional partner audits",
+      ],
     },
   },
   {
@@ -258,6 +394,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
       ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
     },
+    impactMetric: {
+      value: "100%",
+      label: {
+        ar: "مطابقة لاشتراطات المناقصات ورؤية 2030",
+        en: "Compliance with KSA Enterprise Tenders",
+      },
+    },
+    benefits: {
+      ar: [
+        "بناء حضور رقمي رصين يتوافق مع معايير المشروعات الكبرى ورؤية السعودية 2030",
+        "استعراض متكامل للمشاريع من المخطط المعماري وحتى التسليم المفتاحي",
+        "زيادة معدل استقطاب عقود المقاولات العامة والإنشائية والتشغيل والصيانة",
+      ],
+      en: [
+        "Commanding digital presence conforming to Saudi Vision 2030 project standards",
+        "Full-spectrum architectural showcase from blueprints to turnkey commissioning",
+        "Accelerating high-value contracting, infrastructure, and maintenance agreements",
+      ],
+    },
   },
   {
     id: "titantrade-pos",
@@ -279,6 +434,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "A tailored commercial enterprise & trade management ERP system featuring multi-warehouse inventory control, automated quotation pipelines, barcode POS checkout, and real-time sales & ledger reporting.",
       ar: "نظام إداري سحابي متكامل ومخصص لشركات التجارة والتوريدات ونقاط البيع، يتيح جرد المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة المبيعات والتحصيلات لحظياً بدون أخطاء.",
+    },
+    impactMetric: {
+      value: "100%",
+      label: {
+        ar: "انعدام أخطاء جرد المخازن المتعددة",
+        en: "Elimination of Multi-Warehouse Stock Errors",
+      },
+    },
+    benefits: {
+      ar: [
+        "القضاء على عجز وتناقضات المخزون المتعدد بتتبع لحظي بالباركود وبطاقات الصنف",
+        "تسريع إصدار عروض الأسعار وفواتير الكاشير بنسبة 70% وتفادي الطوابير",
+        "وضوح مالي تام لمديونيات الموردين والعملاء وأرباح كل صنف لحظياً",
+      ],
+      en: [
+        "100% elimination of inventory leakage across multi-warehouse logistics chains",
+        "70% faster point-of-sale checkout and automated wholesale quotation generation",
+        "Transparent real-time financial ledger tracking supplier balances and margins",
+      ],
     },
   },
   {
@@ -302,6 +476,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "A dedicated cloud management system built for Noura Move Club to track staff daily attendance, shift rotations, break times, overtime hours, and export automated payroll telemetry.",
       ar: "نظام إداري سحابي متكامل مخصص لنادي نورة موڤ لرصد وتسجيل حضور وانصراف الموظفات، إدارة الورديات والشفتات، حساب ساعات العمل الإضافي، وتصدير مسيرات الرواتب بدقة.",
     },
+    impactMetric: {
+      value: "3 أيام",
+      label: {
+        ar: "توفير شهري في احتساب مسيرات الرواتب",
+        en: "Monthly Payroll Calculation Time Saved",
+      },
+    },
+    benefits: {
+      ar: [
+        "تحويل حساب الرواتب والبدلات والجزاءات من 3 أيام عمل يدوي إلى ضغطة زر فورية",
+        "القضاء التام على أخطاء حساب ساعات التأخير والعمل الإضافي",
+        "انضباط كامل ومتابعة لحظية لتغطية ورديات وشفتات المدربات في الفروع",
+      ],
+      en: [
+        "Slashing monthly payroll processing from 3 days to instantaneous automated export",
+        "Zero manual errors in overtime, late arrival deductions, and shift bonuses",
+        "Real-time shift visibility preventing coverage gaps across club facilities",
+      ],
+    },
   },
   {
     id: "var-simulation",
@@ -323,6 +516,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "An interactive 3D physics and telemetry visualization system for sports decisions, measuring ball positioning, sensor distance, and rule violations.",
       ar: "نظام محاكاة فيزيائي ثلاثي الأبعاد بالـ WebGL لتتبع حركة الكرة واللاعبين وتحليل قرارات التحكيم ومستشعرات المسافة بدقة لحظية.",
+    },
+    impactMetric: {
+      value: "لحظي",
+      label: {
+        ar: "تحليل فيزيائي ثلاثي الأبعاد وتتبع الكرة",
+        en: "Instant 3D Physics & Rule Telemetry",
+      },
+    },
+    benefits: {
+      ar: [
+        "محاكاة فيزيائية ثلاثية الأبعاد بدقة لحظية لمساندة اتخاذ القرارات الرياضية الحاسمة",
+        "حساب دقيق للمسافات وخطوط الملاعب والمستشعرات الذكية دون تقديرات عشوائية",
+        "أداء رسومي فائق السرعة على المتصفح مباشرة بالـ WebGL و Three.js",
+      ],
+      en: [
+        "Real-time 3D physics rendering supporting critical sports referee decisions",
+        "Sub-millimeter ball telemetry and boundary line violation measurements",
+        "High-frame-rate browser visualization engineered with Three.js and WebGL",
+      ],
     },
   },
   {
@@ -346,6 +558,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "A comprehensive analytics and field inspection dashboard displaying real-time safety risk levels, violation charts, and station audits.",
       ar: "لوحة تحكم تفاعلية لرصد المخالفات الميدانية، تحليل مستويات الخطورة، وتصنيف سلامة المنشآت والمحطات بتقارير ورسوم بيانية فورية.",
     },
+    impactMetric: {
+      value: "رصد فوري",
+      label: {
+        ar: "تنبيه لحظي بالمخالفات لتفادي الحوادث",
+        en: "Instant Safety Risk Detection & Prevention",
+      },
+    },
+    benefits: {
+      ar: [
+        "رصد فوري لمخالفات السلامة في المواقع والمحطات الميدانية لتفادي الحوادث وحماية الأرواح",
+        "تصنيف مستويات الخطورة وإصدار تنبيهات إدارية قبل تفاقم المشكلات التشغيلية",
+        "تخفيض تكاليف الغرامات التشغيلية وضمان التزام المنشآت بالمعايير القياسية",
+      ],
+      en: [
+        "Real-time detection of field safety violations preventing hazardous workplace incidents",
+        "Multi-tier risk severity scoring triggering automated corrective action tickets",
+        "Mitigating compliance penalties and guaranteeing strict adherence to safety standards",
+      ],
+    },
   },
   {
     id: "istilham",
@@ -367,6 +598,25 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     description: {
       en: "A dedicated career orientation platform that evaluates student preferences through real-world simulation scenarios rather than traditional questionnaires.",
       ar: "منصة توجيه مهني تفاعلية تعتمد على محاكاة بيئات العمل الحقيقية لمساعدة الطلاب في اختيار التخصصات الجامعية والمسارات المهنية.",
+    },
+    impactMetric: {
+      value: "+85%",
+      label: {
+        ar: "دقة التوجيه المهني المبني على المحاكاة",
+        en: "Career Orientation Accuracy via Simulation",
+      },
+    },
+    benefits: {
+      ar: [
+        "استبدال الاستبيانات النظرية بمحاكاة تفاعلية لبيئات عمل واقعية تكشف الميول الحقيقية",
+        "مساعدة آلاف الطلاب في اختيار التخصصات الجامعية والمسارات المهنية المناسبة",
+        "لوحة تقييم مهارات ذكية تزود الطالب بخطة تطوير مهني مبنية على أدائه الفعلي",
+      ],
+      en: [
+        "Replacing dry static surveys with immersive workplace simulation challenges",
+        "Guiding thousands of students toward high-fit university and career trajectories",
+        "Actionable skill radar reports providing candidates with personalized growth roadmaps",
+      ],
     },
   },
 ];
@@ -398,6 +648,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "A comprehensive digital infrastructure portal showcasing 20+ years of national road operations, asphalt paving, waterproofing technologies, fleet machinery, and mega project case studies.",
       ar: "بوابة رقمية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تستعرض المشروعات القومية، أسطول المعدات، حلول العزل والأسفلت، وسابقة أعمال تفوق 20 عاماً.",
+    },
+    impactMetric: {
+      value: "+20 عام",
+      label: {
+        ar: "توثيق مشروعات قومية وأسطول معدات ثقيلة",
+        en: "Years of Proven Delivery & Heavy Fleet",
+      },
+    },
+    benefits: {
+      ar: [
+        "تعزيز الموقف التنافسي للشركة أمام اللجان الحكومية والمناقصات الكبرى في مصر",
+        "استعراض تفاعلي لأسطول المعدات الثقيلة وجاهزيتها لمشروعات البنية التحتية",
+        "بوابة ثنائية اللغة تدعم تصفح الشركاء والمستثمرين محلياً ودولياً",
+      ],
+      en: [
+        "Empowering tender submissions for mega national infrastructure road contracts",
+        "Interactive heavy fleet machinery catalog demonstrating operational capability",
+        "High-performance bilingual architecture facilitating institutional partner audits",
+      ],
     },
     features: {
       en: ["Multilingual Architecture", "CMS Project Directory", "Heavy Machinery Showcase", "Ultra-fast Loading"],
@@ -433,6 +702,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
       ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
+    },
+    impactMetric: {
+      value: "100%",
+      label: {
+        ar: "مطابقة لاشتراطات المناقصات ورؤية 2030",
+        en: "Enterprise Tender Readiness",
+      },
+    },
+    benefits: {
+      ar: [
+        "بناء حضور رقمي رصين يتوافق مع معايير المشروعات الكبرى ورؤية السعودية 2030",
+        "استعراض متكامل للمشاريع من المخطط المعماري وحتى التسليم المفتاحي",
+        "زيادة معدل استقطاب عقود المقاولات العامة والإنشائية والتشغيل والصيانة",
+      ],
+      en: [
+        "Commanding digital presence conforming to Saudi Vision 2030 project standards",
+        "Full-spectrum architectural showcase from blueprints to turnkey commissioning",
+        "Accelerating high-value contracting, infrastructure, and maintenance agreements",
+      ],
     },
     features: {
       en: [
@@ -479,6 +767,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
     },
+    impactMetric: {
+      value: "100%",
+      label: {
+        ar: "دقة جرد المخازن وانعدام العجز",
+        en: "Inventory Accuracy & Leakage Elimination",
+      },
+    },
+    benefits: {
+      ar: [
+        "القضاء التام على عجز وتناقضات المخزون بين المستودعات المتعددة بنسبة 100%",
+        "تسريع إصدار عروض الأسعار وفواتير الكاشير بنسبة تفوق 70% وتفادي التأخير",
+        "تتبع لحظي للسيولة النقدية ومديونيات الموردين والعملاء بدون أخطاء حسابية",
+      ],
+      en: [
+        "100% elimination of multi-warehouse inventory discrepancies and stock leakage",
+        "70%+ faster quotation generation and real-time counter sales checkout",
+        "Instant ledger audit of cash flows, supplier balances, and receivables",
+      ],
+    },
     features: {
       en: ["Multi-Warehouse Control", "Automated Quotations", "Financial Flow Ledger", "Role-Based Access"],
       ar: ["إدارة المخازن المتعددة", "توليد عروض الأسعار آلياً", "شجرة حسابات وتدفق مالي", "صلاحيات مستخدمين دقيقة"],
@@ -513,6 +820,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "High-performance digital presence representing advanced electromechanical engineering, industrial plants automation, and technical consultancy services with interactive inquiry funnels.",
       ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
+    },
+    impactMetric: {
+      value: "+85%",
+      label: {
+        ar: "تحويل استفسارات المصانع لطلبات RFP",
+        en: "Factory Lead Qualification Rate",
+      },
+    },
+    benefits: {
+      ar: [
+        "استقطاب طلبات عروض أسعار هندسية متخصصة (High-Ticket RFPs) لأتمتة المصانع",
+        "شرح مصفوفة الخدمات الكهروميكانيكية لمدراء المصانع ومهندسي المشتريات بدقة",
+        "تعزيز الثقة بالمعايير الصناعية والمشاريع الكبرى المنفذة محلياً وإقليمياً",
+      ],
+      en: [
+        "Attracting qualified high-ticket RFPs for industrial factory automation",
+        "Clear presentation of electromechanical matrix to plant managers and buyers",
+        "Reinforcing enterprise credibility through delivered engineering case studies",
+      ],
     },
     features: {
       en: ["Engineering Services Matrix", "Project Portfolio", "Client RFP Portal", "Modern Responsive UI"],
@@ -549,6 +875,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       en: "An ultra-sleek, interactive digital agency experience showcasing high-impact marketing campaigns, brand identity frameworks, visual design portfolios, and client growth results.",
       ar: "منصة رقمية فائقة الجمال والأناقة لوكالة أثر، مخصصة لعرض الحملات الإعلانية، تصميم الهويات البصرية، استراتيجيات النمو الرقمي، واستعراض نتائج شركاء النجاح.",
     },
+    impactMetric: {
+      value: "+120%",
+      label: {
+        ar: "مضاعفة معدلات تحويل الزوار لعملاء",
+        en: "Visitor-to-Client Conversion Lift",
+      },
+    },
+    benefits: {
+      ar: [
+        "مضاعفة معدلات تحويل الزوار إلى عملاء لخدمات الهوية الرقمية في الخليج",
+        "إبراز قوة وسرعة الوكالة بتجربة بصرية فريدة تعزز الثقة الفورية",
+        "تسريع استقبال وتصنيف متطلبات العملاء الجدد عبر نماذج تفاعلية",
+      ],
+      en: [
+        "Doubling visitor-to-client conversion rates across the GCC market",
+        "Establishing strong agency authority through fluid, award-grade aesthetics",
+        "Accelerating client onboarding through interactive digital inquiry funnels",
+      ],
+    },
     features: {
       en: ["Fluid Micro-Interactions", "Case Studies Layout", "Interactive Client Form", "Dark Theme Aesthetics"],
       ar: ["تفاعلات وأنيميشن سلسة", "عرض دراسات الحالة", "نموذج تواصل تفاعلي", "تصميم داكن عصري وجذاب"],
@@ -583,6 +928,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
+    },
+    impactMetric: {
+      value: "80%",
+      label: {
+        ar: "تسريع دورة معالجة طلبيات الجملة",
+        en: "Faster B2B Wholesale Fulfillment",
+      },
+    },
+    benefits: {
+      ar: [
+        "تنظيم التوزيع الجغرافي وحماية حصص وأسعار الوكلاء في الإمارات بسرية تامة",
+        "تقليص دورة معالجة وتأكيد طلبيات الجملة بنسبة 80% بدون اتصالات متكررة",
+        "منع تجاوز الكوتا وتوفير تقارير فورية للإدارة عن مبيعات كل وكيل",
+      ],
+      en: [
+        "Protecting territory quotas and wholesale price confidentiality across the UAE",
+        "80% reduction in wholesale order fulfillment cycle without manual calls",
+        "Eliminating quota overruns with real-time distribution analytics",
+      ],
     },
     features: {
       en: ["Secure JWT Auth", "Agent Quota Dashboard", "Territory Tracking", "Real-time Order Status"],
@@ -619,6 +983,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       en: "A robust client-side cryptographic platform engineered to encrypt, decrypt, and securely transmit sensitive Arabic text and confidential payloads with high entropy keys.",
       ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",
     },
+    impactMetric: {
+      value: "Zero-Knowledge",
+      label: {
+        ar: "تشفير كامل في المتصفح دون حفظ سيرفرات",
+        en: "Pure Client-Side In-Browser Cryptography",
+      },
+    },
+    benefits: {
+      ar: [
+        "سرية مطلقة للبيانات الحساسة بتشفير Client-Side كامل في المتصفح",
+        "مبدأ Zero-Knowledge: عدم تخزين أي كلمات سر أو نصوص على خوادم وسيطة",
+        "دعم فوري ودقيق لتشفير وفك تشفير الرسائل والنصوص العربية المعقدة",
+      ],
+      en: [
+        "Absolute data privacy via client-side in-browser cryptography",
+        "Zero-Knowledge architecture ensuring zero plaintext storage on servers",
+        "High-entropy cipher tailored specifically for sensitive Arabic texts",
+      ],
+    },
     features: {
       en: ["Client-Side Cipher", "Zero Knowledge Storage", "Localized Arabic Keys", "Instant Verification"],
       ar: ["تشفير كامل في المتصفح", "عدم حفظ البيانات على السيرفر", "دعم كامل للنصوص العربية", "تحقق أمني فوري"],
@@ -653,6 +1036,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "An intuitive SaaS dashboard empowering enterprises to aggregate telemetry, build dynamic multi-chart analytics reports, apply granular filters, and export PDF/Excel dossiers.",
       ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
+    },
+    impactMetric: {
+      value: "فوري",
+      label: {
+        ar: "تحويل البيانات الخام إلى قرارات استراتيجية",
+        en: "Instant Multi-Source BI Visualization",
+      },
+    },
+    benefits: {
+      ar: [
+        "توفير عشرات الساعات أسبوعياً للإدارات التنفيذية في إعداد التقارير الدورية",
+        "تحويل البيانات الخام المعقدة إلى لوحات بيانية ورسوم تفاعلية فورية",
+        "تصدير تقارير PDF وExcel معتمدة بضغطة زر وبدون الحاجة لمبرمجين",
+      ],
+      en: [
+        "Saving executive teams dozens of hours every week in manual reporting",
+        "Instantly transforming raw data into decision-grade interactive charts",
+        "One-click export to certified PDF/Excel dossiers without developer help",
+      ],
     },
     features: {
       en: ["Dynamic Chart Configurator", "Multi-source Aggregation", "PDF/Excel Export", "Real-time Metrics"],
@@ -689,6 +1091,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
     },
+    impactMetric: {
+      value: "< 50ms",
+      label: {
+        ar: "زمن استجابة وتزامن لحظي فائق السرعة",
+        en: "Ultra-low Latency WebSocket Delivery",
+      },
+    },
+    benefits: {
+      ar: [
+        "تسريع التنسيق بين فرق العمل بحلول لحظية وتزامن عالي بـ WebSockets",
+        "تتبع حالات التواجد وتأكيد استلام وتفاعل الموظفين لحظة بلحظة",
+        "حماية خصوصية الاتصالات المؤسسية بسجلات تدقيق أمنية نظيفة",
+      ],
+      en: [
+        "Accelerating cross-team collaboration via high-concurrency WebSockets",
+        "Real-time presence tracking and message delivery confirmations",
+        "Securing enterprise communications with transparent audit logging",
+      ],
+    },
     features: {
       en: ["WebSocket Concurrency", "Live Presence Telemetry", "Instant Notifications", "Clean Audit Logs"],
       ar: ["اتصال لحظي بـ WebSockets", "تتبع حالة التواجد والنشاط", "إشعارات فورية مباشرة", "سجلات تواصل منظمة"],
@@ -723,6 +1144,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "A customized staff attendance & shift orchestration system for Noura Move Club, featuring real-time punch logs, automated late & absence calculations, branch shifts, and payroll reporting.",
       ar: "نظام مخصص لإدارة حضور وانصراف الموظفات وجداول الورديات لنادي نورة موڤ، يتيح تسجيل الحضور اللحظي، حساب التأخيرات والغياب آلياً، وإصدار تقارير مسيرات الرواتب بدقة فائقة.",
+    },
+    impactMetric: {
+      value: "3 أيام",
+      label: {
+        ar: "توفير شهري في احتساب مسيرات الرواتب",
+        en: "Monthly Payroll Calculation Time Saved",
+      },
+    },
+    benefits: {
+      ar: [
+        "توفير 3 أيام عمل شهرياً في حساب مسيرات الرواتب والبدلات والخصومات",
+        "القضاء على أخطاء حساب ساعات التأخير والعمل الإضافي بنسبة 100%",
+        "انضباط كامل ومتابعة لحظية لتغطية ورديات وشفتات المدربات في الفروع",
+      ],
+      en: [
+        "Saving 3 full working days every month in manual payroll calculations",
+        "100% elimination of manual shift overtime and tardiness errors",
+        "Complete shift discipline and live coverage monitoring across club branches",
+      ],
     },
     features: {
       en: ["Real-time Shift Scheduling", "Automated Absence & Late Tracking", "Staff Profile & Punch Cards", "Automated Payroll Export"],
@@ -759,6 +1199,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
     },
+    impactMetric: {
+      value: "+45%",
+      label: {
+        ar: "زيادة طلبات عروض أسعار التوريد والكميات",
+        en: "Surge in Bulk Architectural RFQs",
+      },
+    },
+    benefits: {
+      ar: [
+        "تمكين المقاولين ومهندسي الديكور من فحص خامات ومواصفات الرخام عن بُعد",
+        "تسريع اتخاذ قرارات الشراء ورفع معدل طلب عروض أسعار الكميات",
+        "تقليل وقت الزيارات الميدانية للمعارض وتسهيل التوريد للمشروعات",
+      ],
+      en: [
+        "Enabling architects and contractors to inspect stone specifications remotely",
+        "Accelerating procurement decisions and increasing bulk quotation requests",
+        "Slashing physical showroom visit cycles for ongoing architectural projects",
+      ],
+    },
     features: {
       en: ["HD Material Gallery", "Specification Sheets", "Direct Quote Estimator", "Mobile-Optimized"],
       ar: ["معرض خامات عالي الدقة", "جداول المواصفات الفنية", "طلب عروض الأسعار السريعة", "متوافق مع كل الهواتف"],
@@ -793,6 +1252,25 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     description: {
       en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",
+    },
+    impactMetric: {
+      value: "مباشر",
+      label: {
+        ar: "فوترة سريعة وطلب عبر الواتساب المباشر",
+        en: "Direct WhatsApp Ordering & Invoicing",
+      },
+    },
+    benefits: {
+      ar: [
+        "تنظيم تدفق طلبيات تجار الجملة وتحديث الأسعار التنافسية فورياً",
+        "تسريع إتمام الطلب والفوترة بضغطة زر عبر الواتساب المباشر",
+        "تقليل المكالمات اليدوية وفوضى الاستفسار عن توافر البضائع",
+      ],
+      en: [
+        "Streamlining wholesale buyer orders with dynamic batch pricing matrices",
+        "Instant WhatsApp checkout accelerating order confirmation and invoicing",
+        "Eliminating manual phone bottlenecks regarding inventory availability",
+      ],
     },
     features: {
       en: ["Wholesale Order Flow", "Category Filtering", "Batch Pricing Matrix", "Instant WhatsApp Checkout"],

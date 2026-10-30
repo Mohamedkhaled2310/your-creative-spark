@@ -39,7 +39,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: any; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -83,17 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "Software House | DevAura Tech - شركة برمجيات وتطوير تطبيقات وحلول رقمية",
+        title: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وأنظمة ERP - DevAura Tech",
       },
       {
         name: "description",
         content:
-          "DevAura Tech - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، وتكامل الأنظمة للشركات في مصر والشرق الأوسط والخليج العربي.",
+          "DevAura Tech (ديف أورا) - بيت برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، والربط البرمجي للشركات في مصر والشرق الأوسط والخليج العربي.",
       },
       {
         name: "keywords",
         content:
-          "software house, software house in egypt, software company, بيت برمجيات, شركة برمجيات, افضل software house, شركات برمجة في مصر, شركة برمجة, شركة تطوير تطبيقات, custom software development, web development company, mobile app development, تطوير تطبيقات جوال, ERP systems, أنظمة ERP, CRM software, business automation, ذكاء اصطناعي, AI solutions, ديف أورا, DevAura Tech, " +
+          "devaura, devaura tech, ديف أورا, ديف اورا, software house, software house in egypt, software company, بيت برمجيات, شركة برمجيات, افضل software house, شركات برمجة في مصر, شركة برمجة, شركة تطوير تطبيقات, custom software development, web development company, mobile app development, تطوير تطبيقات جوال, ERP systems, أنظمة ERP, CRM software, business automation, ذكاء اصطناعي, AI solutions, " +
           SEO_KEYWORDS.en +
           ", " +
           SEO_KEYWORDS.ar,
@@ -107,12 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:site_name", content: "DevAura Tech - Software House" },
-      { property: "og:title", content: "DevAura Tech | Leading Software House & Custom Digital Solutions" },
+      { property: "og:site_name", content: "DevAura" },
+      { property: "og:title", content: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وحلول رقمية" },
       {
         property: "og:description",
         content:
-          "DevAura Tech is a full-cycle software house building high-performance web platforms, mobile applications, custom ERP/CRM systems, and AI automation.",
+          "DevAura Tech (ديف أورا) - شركة برمجيات رائدة متخصصة في بناء تطبيقات الويب والموبايل والأنظمة الإدارية المخصصة ERP وحلول الذكاء الاصطناعي.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
@@ -125,11 +125,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura Tech | Leading Software House & Digital Solutions" },
+      { name: "twitter:title", content: "DevAura | Leading Software House & Digital Solutions" },
       {
         name: "twitter:description",
         content:
-          "Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
+          "DevAura Tech - Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
       },
       { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { name: "twitter:image:alt", content: "DevAura Tech - Software House & Digital Solutions" },
@@ -177,12 +177,14 @@ function RootShell({ children }: { children: ReactNode }) {
               {
                 "@context": "https://schema.org",
                 "@type": ["Organization", "ProfessionalService", "Corporation"],
-                name: "DevAura Tech",
+                name: "DevAura",
+                legalName: "DevAura Tech",
                 alternateName: [
-                  "DevAura",
+                  "DevAura Tech",
                   "ديف أورا",
-                  "DevAura Software House",
-                  "Software House Egypt",
+                  "ديف اورا",
+                  "devaura",
+                  "devaura tech",
                   "بيت برمجيات ديف أورا",
                   "شركة ديف أورا للبرمجيات",
                   "شركة برمجيات ديف أورا",
@@ -191,8 +193,8 @@ function RootShell({ children }: { children: ReactNode }) {
                 logo: { "@type": "ImageObject", url: "https://devaura.tech/logo-cropped-en.png", width: 900, height: 160 },
                 image: "https://devaura.tech/og-preview.png",
                 description:
-                  "DevAura Tech - Leading Software House specializing in custom web applications, mobile apps (iOS & Android), custom ERP/CRM systems, and AI automation. بيت برمجيات وشركة تطوير برمجيات متكاملة.",
-                slogan: "Leading Software House & Digital Solutions | بيت برمجيات وحلول رقمية رائدة",
+                  "DevAura (ديف أورا) - Leading Software House specializing in custom web applications, mobile apps (iOS & Android), custom ERP/CRM systems, and AI automation. بيت برمجيات وشركة تطوير برمجيات متكاملة.",
+                slogan: "DevAura · Software Built for Real Business Problems | برمجيات مخصصة لمشاكل عمل حقيقية",
                 foundingDate: "2024",
                 areaServed: [
                   { "@type": "Country", name: "Egypt" },
@@ -206,6 +208,7 @@ function RootShell({ children }: { children: ReactNode }) {
                   { "@type": "AdministrativeArea", name: "Worldwide" },
                 ],
                 knowsAbout: [
+                  "DevAura",
                   "Software House",
                   "Custom Software Development",
                   "Web Application Development",
@@ -251,7 +254,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 },
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
-                  name: "Software House Services",
+                  name: "DevAura Software Services",
                   itemListElement: [
                     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", description: "Custom web apps using React, Next.js, Node.js" } },
                     { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", description: "iOS & Android apps using Flutter & React Native" } },
@@ -260,17 +263,55 @@ function RootShell({ children }: { children: ReactNode }) {
                     { "@type": "Offer", itemOffered: { "@type": "Service", name: "API & System Integration", description: "REST APIs, payment gateways, and third-party integrations" } },
                   ],
                 },
-                aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: "50", bestRating: "5" },
+                aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: "100", bestRating: "5" },
               },
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                name: "DevAura Tech - Software House",
-                alternateName: ["DevAura", "ديف أورا"],
+                name: "DevAura",
+                alternateName: ["DevAura Tech", "ديف أورا", "devaura", "devaura.tech"],
                 url: "https://devaura.tech",
-                description: "DevAura Tech - Leading Software House for Web, Mobile, AI, and ERP solutions",
+                description: "DevAura (ديف أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",
                 inLanguage: ["ar", "en"],
                 potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: "https://devaura.tech/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                mainEntity: [
+                  {
+                    "@type": "Question",
+                    name: "ما هي شركة DevAura (ديف أورا)؟",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      "text": "DevAura (ديف أورا) هي شركة برمجيات و Software House متكامل متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM السحابية، وحلول الذكاء الاصطناعي مع تسليم كامل لملكية الكود بنسبة 100%."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    name: "ما هي الخدمات التي تقدمها ديف أورا (DevAura)؟",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      "text": "تقدم DevAura خدمات تطوير تطبيقات الويب والموبايل، تصميم وتطوير أنظمة ERP السحابية المخصصة، أتمتة العمليات ودمج الذكاء الاصطناعي، والربط البرمجي APIs للشركات في مصر والسعودية والإمارات."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    name: "هل الكود المصدري يكون ملكاً للعميل بعد التسليم في DevAura؟",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      "text": "نعم، يحصل العميل في DevAura على ملكية فكرية ومصدرية كاملة 100% للكود وقواعد البيانات وحسابات الاستضافة بدون أي قيود أو اشتراكات إجبارية (Zero Vendor Lock-in)."
+                    }
+                  },
+                  {
+                    "@type": "Question",
+                    name: "كيف يمكن التواصل مع فريق DevAura لطلب استشارة برمجية؟",
+                    acceptedAnswer: {
+                      "@type": "Answer",
+                      "text": "يمكن التواصل مباشرة مع مهندسي DevAura عبر الواتساب على الرقم +201062437507 أو حجز جلسة استكشاف تقنية مجانية خلال 24 ساعة عبر الموقع الرسمي https://devaura.tech."
+                    }
+                  }
+                ]
               },
             ]),
           }}

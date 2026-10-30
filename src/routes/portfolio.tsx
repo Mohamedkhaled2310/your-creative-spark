@@ -33,6 +33,7 @@ import {
   MessageSquare,
   Eye,
   X,
+  TrendingUp,
 } from "lucide-react";
 
 export const Route = createFileRoute("/portfolio")({
@@ -83,9 +84,11 @@ export const Route = createFileRoute("/portfolio")({
 export function PortfolioPage() {
   const { lang, dir } = useApp();
   const [activeCategory, setActiveCategory] = useState<"all" | "erp" | "portal" | "ai" | "commerce">("all");
+  const [activeMarket, setActiveMarket] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [consultModalOpen, setConsultModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<LiveDeploymentItem | null>(null);
+  const [selectedRoiProject, setSelectedRoiProject] = useState<LiveDeploymentItem | null>(null);
 
   const categories: Array<{ id: "all" | "erp" | "portal" | "ai" | "commerce"; label: { en: string; ar: string } }> = [
     { id: "all", label: { en: "All Projects", ar: "كافة المشاريع" } },
@@ -95,11 +98,24 @@ export function PortfolioPage() {
     { id: "commerce", label: { en: "Commerce & Catalogs", ar: "تجارة ومعارض رقمية" } },
   ];
 
+  const markets = [
+    { id: "all", label: { en: "All Markets", ar: "كافة الأسواق" }, flag: "🌐" },
+    { id: "sa", label: { en: "Saudi Arabia", ar: "السعودية" }, flag: "🇸🇦" },
+    { id: "eg", label: { en: "Egypt", ar: "مصر" }, flag: "🇪🇬" },
+    { id: "ae", label: { en: "UAE", ar: "الإمارات" }, flag: "🇦🇪" },
+  ];
+
   const filteredLiveProjects = useMemo(() => {
     return initialLiveProductionProjects.filter((item) => {
       const matchesCategory = activeCategory === "all" || item.category === activeCategory;
+      const matchesMarket =
+        activeMarket === "all" ||
+        (activeMarket === "sa" && (item.market.ar.includes("السعودية") || item.market.en.includes("Saudi"))) ||
+        (activeMarket === "eg" && (item.market.ar.includes("مصر") || item.market.en.includes("Egypt"))) ||
+        (activeMarket === "ae" && (item.market.ar.includes("الإمارات") || item.market.en.includes("Emirates")));
+
       const query = searchQuery.trim().toLowerCase();
-      if (!query) return matchesCategory;
+      if (!query) return matchesCategory && matchesMarket;
 
       const titleMatch =
         item.title.ar.toLowerCase().includes(query) ||
@@ -110,9 +126,9 @@ export function PortfolioPage() {
       const tagMatch = item.tags.some((t) => t.toLowerCase().includes(query));
       const urlMatch = item.displayUrl.toLowerCase().includes(query);
 
-      return matchesCategory && (titleMatch || descMatch || tagMatch || urlMatch);
+      return matchesCategory && matchesMarket && (titleMatch || descMatch || tagMatch || urlMatch);
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, activeMarket, searchQuery]);
 
   return (
     <div className="min-h-screen">
@@ -173,7 +189,7 @@ export function PortfolioPage() {
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/15 text-primary">
                     <Building2 className="h-3.5 w-3.5" />
                   </span>
-                  <span>{lang === "ar" ? "+50 نظام ومنصة مسلمة" : "50+ Systems Delivered"}</span>
+                  <span>{lang === "ar" ? "+100 نظام ومنصة مسلمة" : "100+ Systems Delivered"}</span>
                 </div>
 
                 <div className="flex items-center gap-2 rounded-2xl border border-border/80 bg-surface/80 px-3.5 py-2 text-xs font-medium text-foreground backdrop-blur shadow-sm">
@@ -229,37 +245,65 @@ export function PortfolioPage() {
         <section className="relative isolate overflow-hidden bg-surface-2/30 py-14 sm:py-20 border-b border-border/60">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Filter Pills and Search Bar */}
-            <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-              {/* Category Filter Pills */}
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {categories.map((cat) => {
-                  const isActive = activeCategory === cat.id;
+            <div className="flex flex-col gap-4">
+              <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+                {/* Category Filter Pills */}
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  {categories.map((cat) => {
+                    const isActive = activeCategory === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setActiveCategory(cat.id)}
+                        className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${isActive
+                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
+                            : "border border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                          }`}
+                      >
+                        {cat.label[lang]}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Search Box */}
+                <div className="relative w-full md:w-72">
+                  <Search className="absolute top-1/2 -translate-y-1/2 start-3.5 h-4 w-4 text-muted-foreground" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={lang === "ar" ? "ابحث باسم المشروع أو التقنية..." : "Search project or tech..."}
+                    className="w-full rounded-full border border-border bg-surface ps-10 pe-4 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  />
+                </div>
+              </div>
+
+              {/* Country / Market Filter Pills */}
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-2 border-t border-border/40">
+                <span className="text-[11px] font-bold text-muted-foreground me-1 flex items-center gap-1">
+                  <Globe className="h-3 w-3 text-accent" />
+                  <span>{lang === "ar" ? "السوق المستهدف:" : "Target Market:"}</span>
+                </span>
+                {markets.map((m) => {
+                  const isActive = activeMarket === m.id;
                   return (
                     <button
-                      key={cat.id}
+                      key={m.id}
                       type="button"
-                      onClick={() => setActiveCategory(cat.id)}
-                      className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${isActive
-                          ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
-                          : "border border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                        }`}
+                      onClick={() => setActiveMarket(m.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-200 ${
+                        isActive
+                          ? "bg-accent/20 border border-accent/40 text-accent shadow-sm"
+                          : "border border-border/70 bg-surface/70 text-muted-foreground hover:text-foreground hover:border-border"
+                      }`}
                     >
-                      {cat.label[lang]}
+                      <span>{m.flag}</span>
+                      <span>{m.label[lang]}</span>
                     </button>
                   );
                 })}
-              </div>
-
-              {/* Search Box */}
-              <div className="relative w-full md:w-72">
-                <Search className="absolute top-1/2 -translate-y-1/2 start-3.5 h-4 w-4 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={lang === "ar" ? "ابحث باسم المشروع أو التقنية..." : "Search project or tech..."}
-                  className="w-full rounded-full border border-border bg-surface ps-10 pe-4 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-                />
               </div>
             </div>
 
@@ -355,11 +399,50 @@ export function PortfolioPage() {
                           {item.description[lang]}
                         </p>
 
+                        {/* NEW: Dedicated Business Benefits & ROI Block */}
+                        {item.benefits && item.benefits[lang]?.length > 0 && (
+                          <div className="mt-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface-2/70 to-emerald-950/10 p-3.5 shadow-sm">
+                            <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 pb-2">
+                              <div className="flex items-center gap-1.5 text-emerald-400">
+                                <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+                                <span className="text-[11px] font-bold uppercase tracking-wider">
+                                  {lang === "ar" ? "الفوائد والأثر التشغيلي" : "Verified Impact & Benefits"}
+                                </span>
+                              </div>
+
+                              {item.impactMetric && (
+                                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
+                                  <span>{item.impactMetric.value}</span>
+                                </span>
+                              )}
+                            </div>
+
+                            {item.impactMetric && (
+                              <div className="mt-2 text-[10px] font-semibold text-emerald-400/90 flex items-center gap-1">
+                                <Zap className="h-2.5 w-2.5 shrink-0" />
+                                <span>{item.impactMetric.label[lang]}</span>
+                              </div>
+                            )}
+
+                            <div className="mt-2.5 space-y-1.5">
+                              {item.benefits[lang].map((b, i) => (
+                                <div key={i} className="flex items-start gap-1.5 text-[11px] text-foreground/90 leading-snug">
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                                  <span>{b}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
                         {/* Key Features */}
                         <div className="mt-4 space-y-1.5 border-t border-border/50 pt-3">
+                          <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
+                            {lang === "ar" ? "المميزات الفنية والتقنية:" : "Technical Capabilities:"}
+                          </div>
                           {item.features[lang].map((f, i) => (
                             <div key={i} className="flex items-center gap-1.5 text-[11px] text-foreground/80">
-                              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                              <span className="h-1.5 w-1.5 rounded-full bg-primary/60 shrink-0" />
                               <span className="truncate">{f}</span>
                             </div>
                           ))}
@@ -380,27 +463,38 @@ export function PortfolioPage() {
                     </div>
 
                     {/* Bottom Actions */}
-                    <div className="p-6 pt-0 border-t border-border/60 mt-2 space-y-2.5">
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary/10 border border-primary/30 px-4 py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 shadow-sm"
-                      >
-                        <span>{lang === "ar" ? "فتح النظام المباشر" : "Open Live System"}</span>
-                        <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-                      </a>
+                    <div className="p-6 pt-0 border-t border-border/60 mt-3 space-y-2">
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedRoiProject(item)}
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25 hover:border-emerald-500/50 transition-all duration-200"
+                        >
+                          <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+                          <span>{lang === "ar" ? "دراسة الفوائد" : "ROI Dossier"}</span>
+                        </button>
+
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-1.5 rounded-xl bg-primary/10 border border-primary/30 px-3 py-2.5 text-xs font-bold text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 shadow-sm"
+                        >
+                          <span>{lang === "ar" ? "فتح النظام" : "Live System"}</span>
+                          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      </div>
 
                       <a
                         href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                          `مرحباً ديف أورا، رأيت مشروعكم الحي (${item.title.ar}) على موقعكم وأرغب في طلب نظام مشابه لشركتي.`
+                          `مرحباً ديف أورا، اطلعت على مشروعكم الحي (${item.title.ar}) والفوائد المذكورة فيه، وأرغب في طلب نظام مشابه لشركتي يحقق نفس النتائج.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold text-muted-foreground hover:text-accent transition-colors py-1"
                       >
                         <MessageSquare className="h-3 w-3" />
-                        <span>{lang === "ar" ? "طلب نظام مشابه لمشروعك" : "Request Similar Solution"}</span>
+                        <span>{lang === "ar" ? "طلب نظام مماثل مع نفس الفوائد" : "Request Similar Solution"}</span>
                       </a>
                     </div>
                   </div>
@@ -663,6 +757,144 @@ export function PortfolioPage() {
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Interactive ROI & Business Benefits Dossier Modal */}
+      {selectedRoiProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-[fade-up_0.2s_ease-out] overflow-y-auto"
+          onClick={() => setSelectedRoiProject(null)}
+        >
+          <div
+            className="relative my-8 max-h-[92vh] max-w-3xl w-full overflow-y-auto rounded-3xl border border-border bg-surface p-5 sm:p-8 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            dir={dir}
+          >
+            <button
+              type="button"
+              aria-label="Close modal"
+              onClick={() => setSelectedRoiProject(null)}
+              className="absolute top-4 end-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface-2 text-foreground hover:bg-surface-3 transition-colors border border-border"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {/* Modal Header */}
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
+                <TrendingUp className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? "دراسة الفوائد والأثر التشغيلي" : "Verified ROI & Impact Dossier"}</span>
+              </span>
+              <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground">
+                {selectedRoiProject.market.flag} {selectedRoiProject.market[lang]}
+              </span>
+            </div>
+
+            <h3 className="mt-3 text-xl sm:text-2xl font-bold text-foreground">
+              {selectedRoiProject.title[lang]}
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm font-semibold text-muted-foreground">
+              {selectedRoiProject.clientType[lang]} · {selectedRoiProject.displayUrl}
+            </p>
+
+            {/* Impact Metric Banner */}
+            {selectedRoiProject.impactMetric && (
+              <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-500/20 via-emerald-500/10 to-transparent p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                    {lang === "ar" ? "مؤشر النتيجة الرئيسي (Key Impact Metric)" : "Primary Business Metric"}
+                  </span>
+                  <div className="mt-1 text-sm sm:text-base font-semibold text-foreground">
+                    {selectedRoiProject.impactMetric.label[lang]}
+                  </div>
+                </div>
+                <div className="text-end shrink-0">
+                  <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400 drop-shadow-sm">
+                    {selectedRoiProject.impactMetric.value}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Benefits List */}
+            {selectedRoiProject.benefits && selectedRoiProject.benefits[lang]?.length > 0 && (
+              <div className="mt-6">
+                <h4 className="text-sm font-bold text-foreground uppercase tracking-wide flex items-center gap-2 border-b border-border/70 pb-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <span>{lang === "ar" ? "الفوائد والقيمة المضافة التي حققها النظام للعميل:" : "Business Benefits & Value Delivered:"}</span>
+                </h4>
+                <div className="mt-3 space-y-2.5">
+                  {selectedRoiProject.benefits[lang].map((benefit, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-3 rounded-xl border border-border/80 bg-surface-2/60 p-3 sm:p-3.5 text-xs sm:text-sm text-foreground/90 leading-relaxed shadow-sm"
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs mt-0.5">
+                        ✓
+                      </span>
+                      <span>{benefit}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Technical Capabilities */}
+            <div className="mt-6">
+              <h4 className="text-sm font-bold text-foreground uppercase tracking-wide flex items-center gap-2 border-b border-border/70 pb-2">
+                <Zap className="h-4 w-4 text-accent" />
+                <span>{lang === "ar" ? "المواصفات الهندسية والتقنية للنظام:" : "System Capabilities & Architecture:"}</span>
+              </h4>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                {selectedRoiProject.features[lang].map((f, i) => (
+                  <div key={i} className="flex items-center gap-2 rounded-lg bg-surface-2/40 px-3 py-2 text-xs text-foreground/80">
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                    <span>{f}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tags */}
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {selectedRoiProject.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="rounded-md border border-border/70 bg-surface-2 px-2.5 py-1 text-[11px] font-mono text-muted-foreground"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Actions inside ROI Modal */}
+            <div className="mt-8 pt-5 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+              <a
+                href={selectedRoiProject.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors"
+              >
+                <span>{lang === "ar" ? "فتح المنصة الحية مباشرة" : "Open Live Platform"}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+
+              <a
+                href={`https://wa.me/201062437507?text=${encodeURIComponent(
+                  `مرحباً ديف أورا، اطلعت على دراسة فوائد مشروع (${selectedRoiProject.title.ar}) والنتائج المحققة، وأرغب في مناقشة نظام مماثل لشركتي.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? "طلب نظام مماثل مع نفس الفوائد" : "Request System With Similar ROI"}</span>
+              </a>
             </div>
           </div>
         </div>

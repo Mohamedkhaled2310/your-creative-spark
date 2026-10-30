@@ -21,21 +21,21 @@ export function getLogoPath(
 export const translations = {
   en: {
     meta: {
-      siteName: "DevAura Tech",
+      siteName: "DevAura",
       companySuffix: "Software House & Digital Solutions",
-      homeTitle: "Software House | DevAura Tech - Custom Web, Mobile & Enterprise Solutions",
+      homeTitle: "DevAura | Leading Software House & Enterprise Solutions - DevAura Tech",
       homeDescription:
         "DevAura Tech is a premier Software House specializing in custom web applications, mobile apps (iOS & Android), custom business ERP/CRM systems, and AI automation.",
-      aboutTitle: "About DevAura Tech - Leading Software House & Digital Innovation",
+      aboutTitle: "About DevAura | Software House & Digital Innovation - DevAura Tech",
       aboutDescription:
-        "Learn about DevAura Tech: A high-performance software house transforming complex business challenges into scalable, reliable digital systems.",
-      servicesTitle: "Services - Web, Mobile, AI & Custom Systems | Devaura",
+        "Learn about DevAura: A high-performance software house transforming complex business challenges into scalable, reliable digital systems.",
+      servicesTitle: "Services | Web, Mobile, AI & Custom Systems - DevAura Tech",
       servicesDescription:
         "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations.",
-      contactTitle: "Contact Devaura - Start Your Project",
+      contactTitle: "Contact DevAura | Start Your Project - DevAura Tech",
       contactDescription:
-        "Get in touch with Devaura. Book a free project consultation or discuss your software requirements with our expert team.",
-      portfolioTitle: "Portfolio & Live Case Studies - DevAura Tech | سابقة أعمالنا ومشاريعنا",
+        "Get in touch with DevAura. Book a free project consultation or discuss your software requirements with our expert team.",
+      portfolioTitle: "DevAura Portfolio | Live Client Case Studies & Production Systems",
       portfolioDescription:
         "Explore DevAura's real-world software portfolio: Custom ERPs, web & mobile applications, AI platforms, and verified live client deployments across Egypt, UAE, and KSA.",
     },
@@ -59,7 +59,7 @@ export const translations = {
       ctaPrimary: "Book a Free Discovery Call",
       ctaSecondary: "See What We Build",
       stats: [
-        { value: "50+", label: "Projects Shipped" },
+        { value: "100+", label: "Projects Shipped" },
         { value: "95%+", label: "Clients Who Come Back" },
         { value: "< 2hrs", label: "Support Response Time" },
       ],
@@ -216,8 +216,35 @@ export const translations = {
     testimonialsSection: {
       eyebrow: "What Our Clients Say",
       title: "Real feedback from real clients",
-      subtitle: "From pharmacies in Qena to legal firms in Riyadh - here's what they said after working with us.",
+      subtitle: "From educational platforms in Kuwait to pharmaceutical & contracting giants in Saudi Arabia - here's what they said after working with us.",
       items: [
+        {
+          quote:
+            "Thank you so much engineer for the website, and God willing this won't be our last collaboration! Thank you for the quick responsiveness and support, and I hope you always remain this cooperative. Thank you all!",
+          author: "Platform Administration",
+          role: "Executive Supervisor",
+          company: "Madrasatuna Kuwait Platform",
+          sector: "Education & Web Portals 🇰🇼",
+          avatar: "",
+        },
+        {
+          quote:
+            "Greetings to the team at DevAura Tech! I would love to deeply thank you for your professionalism and swift turnaround on our corporate emails and domain infrastructure. The work turned out flawless and highly organized. Thank you for the continuous follow-up and fast support around the clock. Wishing you continued success!",
+          author: "Operations & IT Lead",
+          role: "Enterprise Systems",
+          company: "PharmaCore Saudi Arabia",
+          sector: "Healthcare & Pharma 🇸🇦",
+          avatar: "",
+        },
+        {
+          quote:
+            "A truly heartfelt thank you to your team. Although I was initially hesitant and lacked trust in online software agencies, you completely changed my mind! DevAura is truly reputable, highly professional, and remarkably patient with changing client requirements. I honestly never expected to receive the platform with this level of quality, elegance, and incredible speed. Big thanks to the whole team, this is definitely not our last collaboration, and I wish you continued growth and success!",
+          author: "Project & Procurement Directorate",
+          role: "Contracts & Procurement Lead",
+          company: "HZ Construction (Hussein Ghazi Al-Zayer Contracting KSA)",
+          sector: "General Contracting & Infrastructure 🇸🇦",
+          avatar: "",
+        },
         {
           quote:
             "DevAura transformed our business operations with a custom enterprise system that cut manual processing time by over 60%. Their ability to understand business requirements and translate them into intuitive, reliable software is unmatched.",
@@ -434,23 +461,23 @@ export const translations = {
   },
   ar: {
     meta: {
-      siteName: "ديف أورا تيك",
+      siteName: "DevAura (ديف أورا)",
       companySuffix: "Software House رائد وبيت برمجيات متكامل",
-      homeTitle: "Software House | ديف أورا تيك - شركة برمجيات وتطوير أنظمة وتطبيقات",
+      homeTitle: "DevAura (ديف أورا) | شركة برمجيات وتطوير أنظمة وتطبيقات ERP - ديف أورا تيك",
       homeDescription:
-        "ديف أورا تيك - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM السحابية، حلول الذكاء الاصطناعي، والربط البرمجي في مصر والخليج العربي.",
-      aboutTitle: "عن ديف أورا تيك - Software House رائد وابتكار رقمي",
+        "DevAura (ديف أورا تيك) - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM السحابية، حلول الذكاء الاصطناعي، والربط البرمجي في مصر والخليج العربي.",
+      aboutTitle: "عن DevAura (ديف أورا) | Software House رائد وابتكار رقمي",
       aboutDescription:
-        "تعرف على ديف أورا تيك: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
-      servicesTitle: "خدماتنا - تطبيقات، ذكاء اصطناعي وأنظمة أعمال متخصصة | ديف أورا",
+        "تعرف على ديف أورا تيك DevAura: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
+      servicesTitle: "خدمات DevAura | تطبيقات، ذكاء اصطناعي وأنظمة ERP متخصصة",
       servicesDescription:
-        "تطوير برمجيات متكامل وشامل: تطبيقات الويب والموبايل، أنظمة ERP و CRM، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
-      contactTitle: "تواصل مع ديف أورا - ابدأ مشروعك البرمجي",
+        "تطوير برمجيات متكامل وشامل من ديف أورا: تطبيقات الويب والموبايل، أنظمة ERP و CRM، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
+      contactTitle: "تواصل مع DevAura (ديف أورا) | ابدأ مشروعك البرمجي",
       contactDescription:
-        "تواصل مع فريق ديف أورا. احصل على استشارة مجانية لمشروعك وناقش متطلباتك التقنية مع خبرائنا الهندسيين.",
-      portfolioTitle: "سابقة الأعمال والمشاريع الحية - ديف أورا تيك | DevAura Portfolio",
+        "تواصل مع فريق ديف أورا تيك DevAura. احصل على استشارة مجانية لمشروعك وناقش متطلباتك التقنية مع خبرائنا الهندسيين.",
+      portfolioTitle: "سابقة أعمال DevAura (ديف أورا) | مشاريع وأنظمة حية",
       portfolioDescription:
-        "استعرض سابقة أعمال ديف أورا: أنظمة ERP سحابية، حلول الذكاء الاصطناعي، تطبيقات الويب والموبايل، وروابط مباشرة لمشاريع عملاء حية في مصر والسعودية والإمارات.",
+        "استعرض سابقة أعمال ديف أورا DevAura: أنظمة ERP سحابية، حلول الذكاء الاصطناعي، تطبيقات الويب والموبايل، وروابط مباشرة لمشاريع عملاء حية في مصر والسعودية والإمارات.",
     },
     ticker: "برمجيات مخصصة لمشاكل عمل حقيقية · ويب · موبايل · ذكاء اصطناعي · ERP",
     nav: {
@@ -472,7 +499,7 @@ export const translations = {
       ctaPrimary: "احجز جلسة اكتشاف مجانية",
       ctaSecondary: "شوف اللي بنبنيه",
       stats: [
-        { value: "+50", label: "مشروع تم تسليمه" },
+        { value: "+100", label: "مشروع تم تسليمه" },
         { value: "+95%", label: "عملاء عادوا للتعامل مرة ثانية" },
         { value: "< ساعتين", label: "متوسط الرد على الدعم الفني" },
       ],
@@ -627,10 +654,37 @@ export const translations = {
       ],
     },
     testimonialsSection: {
-      eyebrow: "كلام عملائنا",
-      title: "ردود فعل حقيقية من عملاء حقيقيين",
-      subtitle: "من شركات تجارة وتوريدات في مصر لشركات قانونية في الرياض - ده اللي قالوه بعد ما اشتغلوا معانا.",
+      eyebrow: "آراء وشركاء النجاح",
+      title: "ردود فعل حقيقية من عملاء وشركاء نجاح",
+      subtitle: "من منصات تعليمية في الكويت إلى شركات أدوية ومقاولات كبرى في السعودية ومصر - إليك تجاربهم الفعلية.",
       items: [
+        {
+          quote:
+            "شكراً جزيلاً يا هندسة على الموقع، وبإذن الله ما راح يكون آخر تعامل، وشكراً على الرد والاستجابة السريعة، وأتمنى تفضلوا متعاونين دايماً، شكراً لكم جميعاً.",
+          author: "إدارة المنصة",
+          role: "المشرف العام",
+          company: "مدرستنا الكويتية",
+          sector: "التعليم وتطوير الويب 🇰🇼",
+          avatar: "",
+        },
+        {
+          quote:
+            "تحياتي ليكم يا شباب في DevAura Tech، وحابب أشكركم جداً على احترافيتكم وسرعة إنجازكم لموضوع الإيميلات والدومين لشركتنا، الشغل طلع ممتاز ومنظم جداً، وتسلم إيدكم على المتابعة والدعم السريع طول الوقت، بالتوفيق دائماً ومن نجاح لنجاح.",
+          author: "فريق الإدارة والتشغيل",
+          role: "إدارة العمليات والتقنية",
+          company: "شركة فارما كور السعودية",
+          sector: "الرعاية الصحية والأدوية 🇸🇦",
+          avatar: "",
+        },
+        {
+          quote:
+            "بجد ألف شكر لحضراتكم، على الرغم إني بخاف ومعنديش ثقة في فيسبوك وأي شركة عليه، بس بجد غيرتوا رأيي، وبجد شركة محترمة جداً، professional، وصبورة جداً على طلبات ولخبطة العميل، ومكنتش متوقعة إني آخد الحاجة بالـ quality دي ولا بالطريقة دي ولا بالسرعة دي بجد، ألف شكر لكل الـ team وأكيد مش أول ولا آخر تعامل، وأتمنالكم التوفيق ومن نجاح لنجاح.",
+          author: "إدارة المشروعات والتعاقدات",
+          role: "مدير العقود والمشتريات",
+          company: "HZ Construction (شركة حسين غازي الزاير)",
+          sector: "المقاولات العامة والبنية التحتية 🇸🇦",
+          avatar: "",
+        },
         {
           quote:
             "نجحت ديف أورا في تطوير نظام إداري مخصص لشركتنا ساهم في تقليص وقت معالجة المعاملات بنسبة تجاوزت 60%. قدرتهم على فهم متطلبات العمل وتحويلها إلى برمجيات سهلة وموثوقة هي سر تميزهم الحقيقي.",

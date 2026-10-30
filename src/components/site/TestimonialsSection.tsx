@@ -37,6 +37,22 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
           </span>
         </Reveal>
 
+        {/* Global 5-Star Rating Trust Badge */}
+        <Reveal delay={40}>
+          <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 shadow-sm backdrop-blur-sm">
+            <div className="flex items-center gap-1 text-amber-400">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-400 text-amber-400 drop-shadow" />
+              ))}
+            </div>
+            <span className="text-xs font-bold text-foreground">
+              {lang === "ar"
+                ? "تقييم 5.0 من 5 نجوم (استناداً إلى +100 مشروع مسلم)"
+                : "Rated 5.0 / 5.0 Stars (Based on 100+ Delivered Projects)"}
+            </span>
+          </div>
+        </Reveal>
+
         <Reveal delay={60}>
           <h2 className="mt-4 text-3xl font-bold text-balance sm:text-4xl lg:text-[2.5rem] text-foreground">
             {testimonialsData.title}
@@ -63,12 +79,17 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
               <span>{current.sector}</span>
             </span>
 
-            {/* 5-Star Rating */}
-            <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-surface/70 px-3 py-1 text-amber-400 shadow-sm backdrop-blur-sm">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
-              ))}
-              <span className="text-xs font-bold text-foreground ms-1">5.0</span>
+            {/* 5-Star Rating Badge */}
+            <div className="flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 px-3.5 py-1.5 text-amber-400 shadow-md shadow-amber-500/10 backdrop-blur-md">
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-400 text-amber-400 drop-shadow" />
+                ))}
+              </div>
+              <span className="text-xs font-extrabold text-foreground font-mono">5.0 / 5.0</span>
+              <span className="hidden sm:inline text-[10px] text-amber-300 font-semibold bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">
+                {lang === "ar" ? "تقييم 5 نجوم معتمد" : "Verified 5-Star"}
+              </span>
             </div>
           </div>
 
@@ -148,6 +169,32 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
               </button>
             </div>
           </div>
+        </div>
+      </Reveal>
+
+      {/* Quick Client Selection Pills */}
+      <Reveal delay={240}>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto px-4">
+          {items.map((item, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setActiveIdx(idx)}
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+                idx === activeIdx
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-[1.03]"
+                  : "border border-border/80 bg-surface/80 text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              }`}
+            >
+              <Star className={`h-3 w-3 fill-amber-400 text-amber-400 ${idx === activeIdx ? "fill-amber-300 text-amber-300" : ""}`} />
+              <span>{item.company}</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
+                idx === activeIdx ? "bg-white/20 text-white" : "bg-amber-400/10 text-amber-500"
+              }`}>
+                5.0 ★
+              </span>
+            </button>
+          ))}
         </div>
       </Reveal>
     </section>

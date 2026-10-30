@@ -889,6 +889,7 @@ function LiveProjectModal({
       market: { ar: "جمهورية مصر العربية", en: "Egypt", flag: "🇪🇬" },
       url: "https://",
       displayUrl: "",
+      image: "/projects-files/redsea-contracting.webp",
       description: { ar: "", en: "" },
       features: { ar: ["نظام سريع ومتجاوب", "دعم كامل للأجهزة"], en: ["Fast & Responsive", "Mobile Optimized"] },
       tags: ["React", "Corporate Portal", "Live Production"],
@@ -1026,7 +1027,7 @@ function LiveProjectModal({
                   setFormData({
                     ...formData,
                     category: val,
-                    categoryLabel: labels[val] || labels.portal,
+                    categoryLabel: labels[val] || { ar: "بوابات ومواقع شركات", en: "Corporate Web Portal" },
                   });
                 }}
                 className="w-full rounded-xl border border-input bg-surface-2 px-3.5 py-2.5 text-xs text-foreground outline-none focus:border-primary"

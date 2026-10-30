@@ -12,6 +12,9 @@ import { FaqSection } from "@/components/site/FaqSection";
 import { TestimonialsSection } from "@/components/site/TestimonialsSection";
 import { EngineeringGuaranteesSection } from "@/components/site/EngineeringGuaranteesSection";
 import { ConsultationModal } from "@/components/site/ConsultationModal";
+import { ClientTrustMarquee } from "@/components/site/ClientTrustMarquee";
+import { ProjectCostEstimator } from "@/components/site/ProjectCostEstimator";
+import { MobileBottomBar } from "@/components/site/MobileBottomBar";
 import { useApp } from "@/lib/app-context";
 import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -35,17 +38,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "Software House | DevAura Tech - شركة برمجيات وتطوير تطبيقات وحلول رقمية",
+        title: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وأنظمة ERP - DevAura Tech",
       },
       {
         name: "description",
         content:
-          "DevAura Tech - Leading Software House specializing in custom enterprise software, mobile app development (iOS & Android), high-performance web platforms, ERP/CRM systems, and AI automation. أفضل شركة برمجيات و Software House في مصر والشرق الأوسط.",
+          "DevAura Tech (ديف أورا) - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، وتكامل الأنظمة للشركات في مصر والشرق الأوسط والخليج العربي.",
       },
       {
         name: "keywords",
         content:
-          "software house, software house in egypt, software house egypt, software company, best software house, custom software development company, web development, mobile app development, شركة برمجة, شركة برمجيات, بيت برمجيات, افضل شركة برمجيات, شركات برمجة في مصر, تطوير تطبيقات, انظمة ERP, ذكاء اصطناعي, ديف أورا, DevAura Tech, " +
+          "devaura, devaura tech, ديف أورا, ديف اورا, software house, software house in egypt, software house egypt, software company, best software house, custom software development company, web development, mobile app development, شركة برمجة, شركة برمجيات, بيت برمجيات, افضل شركة برمجيات, شركات برمجة في مصر, تطوير تطبيقات, انظمة ERP, ذكاء اصطناعي, " +
           SEO_KEYWORDS.en +
           ", " +
           SEO_KEYWORDS.ar,
@@ -54,21 +57,22 @@ export const Route = createFileRoute("/")({
       { name: "geo.placename", content: "Cairo, Egypt" },
       { name: "geo.position", content: "30.0444;31.2357" },
       { name: "ICBM", content: "30.0444, 31.2357" },
-      { property: "og:title", content: "Software House | DevAura Tech - Leading Digital Solutions" },
+      { property: "og:site_name", content: "DevAura" },
+      { property: "og:title", content: "DevAura (ديف أورا) | بيت البرمجيات وتطوير الأنظمة والتطبيقات" },
       {
         property: "og:description",
         content:
-          "Leading Software House building high-performance web platforms, mobile apps, custom business ERP/CRM systems, and AI automation.",
+          "DevAura Tech (ديف أورا) - بيت برمجيات رائد يبني تطبيقات الويب والموبايل والأنظمة الإدارية ERP وحلول الذكاء الاصطناعي مع ملكية كاملة للكود.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://devaura.tech/" },
       { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Software House | DevAura Tech - Leading Digital Solutions" },
+      { name: "twitter:title", content: "DevAura | Leading Software House & Digital Solutions" },
       {
         name: "twitter:description",
         content:
-          "Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
+          "DevAura Tech - Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
       },
       { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
     ],
@@ -85,7 +89,7 @@ function Home() {
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pb-14 md:pb-0">
       <SiteHeader />
 
       <main className="pt-32 md:pt-28">
@@ -286,6 +290,9 @@ function Home() {
           </div>
         </div>
 
+        {/* Client Trust Marquee */}
+        <ClientTrustMarquee />
+
         {/* Intro Mission Statement */}
         <Section className="py-10 md:py-14">
           <div className="grid items-center gap-10 md:grid-cols-2">
@@ -409,6 +416,11 @@ function Home() {
           <FreeConsultationSection onOpenModal={() => setIsConsultModalOpen(true)} />
         </Section>
 
+        {/* Interactive Scope & Timeline Estimator */}
+        <Section className="py-10 md:py-14 border-t border-border/60 bg-surface/15">
+          <ProjectCostEstimator onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        </Section>
+
         {/* Why Choose Us */}
         <Section className="py-10 md:py-14">
           <SectionHeading
@@ -509,6 +521,9 @@ function Home() {
         isOpen={isConsultModalOpen}
         onClose={() => setIsConsultModalOpen(false)}
       />
+
+      {/* Sticky Quick Action Mobile Bottom Bar */}
+      <MobileBottomBar onOpenConsultModal={() => setIsConsultModalOpen(true)} />
     </div>
   );
 }

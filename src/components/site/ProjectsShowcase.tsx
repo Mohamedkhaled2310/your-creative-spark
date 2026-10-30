@@ -14,6 +14,10 @@ import {
   X,
   ArrowRight,
   ArrowLeft,
+  TrendingUp,
+  CheckCircle2,
+  Zap,
+  MessageSquare,
 } from "lucide-react";
 
 import { initialPortfolioProjects, type VisualProjectItem as ProjectItem } from "@/lib/site-content";
@@ -34,6 +38,7 @@ export function ProjectsShowcase({
   const [activeCategory, setActiveCategory] = useState<"all" | "ai" | "web" | "systems">("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedImage, setSelectedImage] = useState<ProjectItem | null>(null);
+  const [selectedRoiItem, setSelectedRoiItem] = useState<ProjectItem | null>(null);
   const [isAutoPlay, setIsAutoPlay] = useState(true);
   const autoPlayRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -193,6 +198,39 @@ export function ProjectsShowcase({
                   {currentProject.description[lang]}
                 </p>
 
+                {/* 4.1 NEW: Dedicated Business Benefits & Impact Highlight */}
+                {currentProject.benefits && currentProject.benefits[lang]?.length > 0 && (
+                  <div className="mt-3 sm:mt-4 rounded-xl sm:rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface-2/70 to-emerald-950/10 p-3 sm:p-3.5 shadow-sm">
+                    <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 pb-1.5 mb-2">
+                      <div className="flex items-center gap-1.5 text-emerald-400">
+                        <TrendingUp className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+                        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+                          {lang === "ar" ? "الفوائد والأثر المحقق" : "Verified Impact & Value"}
+                        </span>
+                      </div>
+                      {currentProject.impactMetric && (
+                        <span className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-300">
+                          {currentProject.impactMetric.value}
+                        </span>
+                      )}
+                    </div>
+                    {currentProject.impactMetric && (
+                      <div className="text-[9px] sm:text-[10px] font-medium text-emerald-400/90 flex items-center gap-1 mb-2">
+                        <Zap className="h-2.5 w-2.5 shrink-0" />
+                        <span>{currentProject.impactMetric.label[lang]}</span>
+                      </div>
+                    )}
+                    <div className="space-y-1 sm:space-y-1.5">
+                      {currentProject.benefits[lang].slice(0, 2).map((b, i) => (
+                        <div key={i} className="flex items-start gap-1.5 text-[10px] sm:text-xs text-foreground/90 leading-tight">
+                          <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0 mt-0.5" />
+                          <span className="line-clamp-2">{b}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* 5. Tech Stack Badges */}
                 <div className="mt-3 sm:mt-6 flex flex-wrap gap-1 sm:gap-1.5">
                   {currentProject.tags.map((tag) => (
@@ -208,20 +246,25 @@ export function ProjectsShowcase({
 
               {/* 6. Carousel Controls & Action Button */}
               <div className="mt-4 sm:mt-8 border-t border-border/80 pt-3 sm:pt-6 space-y-3 sm:space-y-4">
-                {onConsultClick ? (
+                <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={onConsultClick}
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary/10 border border-primary/30 px-3 sm:px-4 py-2 sm:py-2.5 text-xs font-bold text-accent hover:bg-primary/20 transition-colors"
+                    onClick={() => setSelectedRoiItem(currentProject)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-2 sm:py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25 transition-colors"
                   >
-                    <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                    <span>
-                      {lang === "ar"
-                        ? "عرض دراسة الحالة"
-                        : "View Case Study"}
-                    </span>
+                    <TrendingUp className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "دراسة الفوائد" : "ROI Dossier"}</span>
                   </button>
-                ) : null}
+
+                  <button
+                    type="button"
+                    onClick={onConsultClick || (() => setSelectedRoiItem(currentProject))}
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-primary/10 border border-primary/30 px-3 py-2 sm:py-2.5 text-xs font-bold text-accent hover:bg-primary/20 transition-colors"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "طلب استشارة" : "Consultation"}</span>
+                  </button>
+                </div>
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
@@ -317,6 +360,134 @@ export function ProjectsShowcase({
           </div>
         </div>
       ) : null}
+
+      {/* NEW: ROI & Business Benefits Dossier Modal for Showcase */}
+      {selectedRoiItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-[fade-up_0.2s_ease-out] overflow-y-auto"
+          onClick={() => setSelectedRoiItem(null)}
+        >
+          <div
+            className="relative my-8 max-h-[92vh] max-w-2xl w-full overflow-y-auto rounded-3xl border border-border bg-surface p-5 sm:p-7 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+            dir={dir}
+          >
+            <button
+              type="button"
+              aria-label="Close modal"
+              onClick={() => setSelectedRoiItem(null)}
+              className="absolute top-4 end-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-surface-2 text-foreground hover:bg-surface-3 transition-colors border border-border"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {/* Header */}
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
+                <TrendingUp className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? "دراسة الفوائد والأثر التشغيلي" : "Verified ROI & Impact Dossier"}</span>
+              </span>
+              <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground">
+                {selectedRoiItem.categoryLabel[lang]}
+              </span>
+            </div>
+
+            <h3 className="mt-3 text-xl sm:text-2xl font-bold text-foreground">
+              {selectedRoiItem.title[lang]}
+            </h3>
+            <p className="mt-1 text-xs sm:text-sm font-semibold text-primary">
+              {selectedRoiItem.subtitle[lang]}
+            </p>
+
+            {/* Metric Banner */}
+            {selectedRoiItem.impactMetric && (
+              <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-500/20 via-emerald-500/10 to-transparent p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
+                    {lang === "ar" ? "مؤشر النتيجة الرئيسي (Key Impact Metric)" : "Key Impact Metric"}
+                  </span>
+                  <div className="mt-1 text-sm sm:text-base font-semibold text-foreground">
+                    {selectedRoiItem.impactMetric.label[lang]}
+                  </div>
+                </div>
+                <div className="text-end shrink-0">
+                  <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400">
+                    {selectedRoiItem.impactMetric.value}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Description */}
+            <p className="mt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              {selectedRoiItem.description[lang]}
+            </p>
+
+            {/* Benefits List */}
+            {selectedRoiItem.benefits && selectedRoiItem.benefits[lang]?.length > 0 && (
+              <div className="mt-5">
+                <h4 className="text-sm font-bold text-foreground uppercase tracking-wide flex items-center gap-2 border-b border-border/70 pb-2">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  <span>{lang === "ar" ? "الفوائد والقيمة المضافة التي حققها النظام:" : "Business Benefits & Value Delivered:"}</span>
+                </h4>
+                <div className="mt-3 space-y-2">
+                  {selectedRoiItem.benefits[lang].map((b, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-surface-2/60 p-3 text-xs sm:text-sm text-foreground/90 leading-relaxed"
+                    >
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xs mt-0.5">
+                        ✓
+                      </span>
+                      <span>{b}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Tags */}
+            <div className="mt-5 flex flex-wrap gap-1.5">
+              {selectedRoiItem.tags.map((t) => (
+                <span
+                  key={t}
+                  className="rounded-md border border-border/70 bg-surface-2 px-2.5 py-1 text-[11px] font-mono text-muted-foreground"
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+
+            {/* Modal Actions */}
+            <div className="mt-6 pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
+              <a
+                href={`https://wa.me/201062437507?text=${encodeURIComponent(
+                  `مرحباً ديف أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors"
+              >
+                <MessageSquare className="h-3.5 w-3.5" />
+                <span>{lang === "ar" ? "طلب نظام مماثل مع نفس الفوائد" : "Request System With Similar Benefits"}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedRoiItem(null);
+                  if (onConsultClick) onConsultClick();
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-surface-2 px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-surface-3 transition-colors"
+              >
+                <span>{lang === "ar" ? "حجز استشارة مجانية" : "Book Free Discovery"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
