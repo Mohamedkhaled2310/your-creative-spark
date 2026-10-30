@@ -37,6 +37,9 @@ import {
   Zap,
   Calendar,
   Shield,
+  TrendingUp,
+  PenTool,
+  FileText,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -85,7 +88,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette];
+const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette, TrendingUp, PenTool, FileText];
 
 import { getHeroImage } from "@/lib/dynamic-images";
 

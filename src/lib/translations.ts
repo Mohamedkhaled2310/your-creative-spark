@@ -157,6 +157,33 @@ export const translations = {
             "Conversion-focused interfaces",
           ],
         },
+        {
+          title: "Digital Marketing & Growth",
+          body: "Data-driven performance marketing, high-converting paid ad campaigns (Google, Meta, TikTok), and scalable acquisition funnels built to accelerate sales.",
+          features: [
+            "Paid ads management & targeting",
+            "Conversion rate optimization (CRO)",
+            "B2B & B2C lead generation funnels",
+          ],
+        },
+        {
+          title: "Graphic Design & Brand Identity",
+          body: "Cohesive visual identities, brand guidelines, and high-impact digital graphics crafted to command prestige and leave an unforgettable mark in your industry.",
+          features: [
+            "Logo design & brand style guides",
+            "Social media & digital advertising creatives",
+            "Corporate profiles & marketing collateral",
+          ],
+        },
+        {
+          title: "Content Creation & Copywriting",
+          body: "Persuasive sales copywriting and compelling commercial storytelling that captivates your audience, communicates your value, and converts readers into loyal clients.",
+          features: [
+            "High-converting sales copywriting",
+            "Engaging social media posts & reels scripts",
+            "SEO web content & technical blogging",
+          ],
+        },
       ],
     },
     whyUs: {
@@ -595,6 +622,33 @@ export const translations = {
             "دراسة سلوك المستخدم وبناء النماذج",
             "أنظمة تصميم رقمية موحدة",
             "واجهات تركز على معدلات التحويل",
+          ],
+        },
+        {
+          title: "التسويق الرقمي ونمو المبيعات",
+          body: "إدارة الحملات الإعلانية الممولة (Google, Meta, TikTok) واستراتيجيات نمو مبنية على الأرقام والتحليلات لرفع المبيعات واستقطاب عملاء مؤهلين.",
+          features: [
+            "إدارة وتحسين الحملات الإعلانية الممولة",
+            "تحسين معدلات التحويل ومضاعفة المبيعات (CRO)",
+            "بناء مسارات استقطاب العملاء (Lead Generation)",
+          ],
+        },
+        {
+          title: "التصميم الجرافيكي وبناء الهوية البصرية",
+          body: "تصميم هويات تجارية متكاملة وشعارات احترافية تمنح علامتك هيبة وفخامة بصرية تميزك بقوة عن المنافسين في السوق.",
+          features: [
+            "تصميم الشعارات ودليل الهوية الكامل (Brand Guidelines)",
+            "تصاميم إعلانات السوشيال ميديا ومنصات النشر",
+            "تصميم المطبوعات والبروفايلات المؤسسية الفاخرة",
+          ],
+        },
+        {
+          title: "صناعة المحتوى والكتابة الإعلانية (Content Creation)",
+          body: "صياغة نصوص إعلانية مقنعة وصناعة محتوى تفاعلي جذاب يروي قصة مشروعك بأسلوب تسويقي ذكي يحفز العملاء على اتخاذ القرار.",
+          features: [
+            "كتابة الإعلانات والنصوص البيعية (Copywriting)",
+            "صناعة محتوى السوشيال ميديا وسيناريوهات الفيديو",
+            "كتابة محتوى المواقع والمدونات المتوافقة مع SEO",
           ],
         },
       ],

@@ -18,6 +18,9 @@ import {
   ArrowRight,
   ArrowLeft,
   Sparkles,
+  TrendingUp,
+  PenTool,
+  FileText,
 } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
@@ -55,7 +58,7 @@ export const Route = createFileRoute("/services")({
 
 import { getServicesImage } from "@/lib/dynamic-images";
 
-const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette];
+const serviceIcons = [Code, Layers, Cpu, Zap, Cloud, Palette, TrendingUp, PenTool, FileText];
 
 export function Services() {
   const { t, dir, lang, theme } = useApp();
