@@ -2,8 +2,8 @@ export type Language = "ar" | "en";
 export type Theme = "dark" | "light";
 
 export const SEO_KEYWORDS = {
-  en: "software house, software house in egypt, software house egypt, best software house, top software house cairo, software company, custom software development, web development company, mobile app development, full-stack developers, React development, Next.js, Flutter apps, iOS and Android apps, Python development, Node.js, TypeScript, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering",
-  ar: "software house, شركة software house, سوفت وير هاوس, بيت برمجيات, شركات برمجيات في مصر, أفضل software house, شركة برمجة, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, DevOps, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية",
+  en: "software house, software house in egypt, software house egypt, best software house, top software house cairo, software company, custom software development, web development company, mobile app development, full-stack developers, React development, Next.js, Flutter apps, React Native, iOS and Android apps, Laravel development, Python development, Node.js, TypeScript, PostgreSQL, MySQL, MongoDB, n8n automation, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering",
+  ar: "software house, شركة software house, سوفت وير هاوس, بيت برمجيات, شركات برمجيات في مصر, أفضل software house, شركة برمجة, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, برمجة React Native, تطوير لارافيل Laravel, قواعد بيانات MySQL و PostgreSQL, قواعد بيانات MongoDB, أتمتة سير العمل n8n, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, DevOps, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية",
 };
 
 export function getLogoPath(
@@ -959,19 +959,22 @@ export const techStackList = [
   "React",
   "Next.js",
   "TypeScript",
-  "Node.js",
-  "Python",
-  "FastAPI",
+  "Laravel",
   "Flutter",
   "React Native",
-  "OpenAI & LLMs",
+  "Node.js",
+  "Python",
+  "n8n",
   "PostgreSQL",
+  "MySQL",
   "MongoDB",
   "Docker",
-  "Kubernetes",
   "AWS",
+  "Redis",
+  "FastAPI",
+  "OpenAI & LLMs",
+  "Kubernetes",
   "Google Cloud",
   "GraphQL",
-  "Redis",
   "Tailwind CSS",
 ];

@@ -39,18 +39,18 @@ export function ConsultationModal({
   const projectTypes =
     lang === "ar"
       ? [
-          { id: "web", title: "تطبيق ويب / منصة", desc: "React, Next.js, Cloud Web Platform" },
+          { id: "web", title: "تطبيق ويب / منصة", desc: "React, Next.js, Laravel, Cloud Web Platform" },
           { id: "mobile", title: "تطبيق جوال (iOS & Android)", desc: "Flutter / React Native" },
-          { id: "erp", title: "نظام إداري مخصص / ERP", desc: "أنظمة إدارة الشركات والقضايا والمخازن" },
-          { id: "ai", title: "حلول الذكاء الاصطناعي والأتمتة", desc: "AI Agents, LLM, Computer Vision" },
+          { id: "erp", title: "نظام إداري مخصص / ERP", desc: "أنظمة إدارة الشركات والمخازن (PostgreSQL / MySQL / MongoDB)" },
+          { id: "ai", title: "حلول الذكاء الاصطناعي والأتمتة", desc: "AI Agents, LLM, n8n, Workflow Automation" },
           { id: "api", title: "ربط أنظمة وبوابات APIs", desc: "Payment Gateways, REST/GraphQL" },
           { id: "marketing", title: "تسويق وهوية بصرية وصناعة محتوى", desc: "إعلانات ممولة، هوية تجارية، كتابة إعلانية" },
         ]
       : [
-          { id: "web", title: "Web Platform / SaaS", desc: "React, Next.js, Cloud Web Platform" },
+          { id: "web", title: "Web Platform / SaaS", desc: "React, Next.js, Laravel, Cloud Web Platform" },
           { id: "mobile", title: "Mobile App (iOS & Android)", desc: "Flutter / React Native" },
-          { id: "erp", title: "Custom ERP & Business System", desc: "Enterprise Operations & ERP" },
-          { id: "ai", title: "AI & Automation Solution", desc: "AI Agents, LLM, Computer Vision" },
+          { id: "erp", title: "Custom ERP & Business System", desc: "Enterprise Operations & ERP (PostgreSQL / MySQL / MongoDB)" },
+          { id: "ai", title: "AI & Automation Solution", desc: "AI Agents, LLM, n8n, Workflow Automation" },
           { id: "api", title: "API Integration & Cloud", desc: "Payment Gateways, REST/GraphQL" },
           { id: "marketing", title: "Marketing, Branding & Content", desc: "Paid Ads, Visual Identity & Copywriting" },
         ];

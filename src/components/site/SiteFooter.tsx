@@ -141,14 +141,14 @@ export function SiteFooter() {
 
             {/* Tech Badges */}
             <div className="pt-1">
-              <p className="text-[10px] font-semibold text-muted-foreground mb-1">
+              <p className="text-[10px] font-semibold text-muted-foreground mb-1.5">
                 {t.footer.techHeading}:
               </p>
               <div className="flex flex-wrap gap-1">
-                {techStackList.slice(0, 6).map((tech) => (
+                {techStackList.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded border border-border/80 bg-surface-2/70 px-1.5 py-0.5 text-[9px] font-mono text-muted-foreground"
+                    className="rounded border border-border/80 bg-surface-2/70 px-1.5 py-0.5 text-[9px] font-mono text-muted-foreground transition-colors hover:border-accent/40 hover:text-foreground"
                   >
                     {tech}
                   </span>
