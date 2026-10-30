@@ -102,6 +102,7 @@ export function PortfolioPage() {
     { id: "all", label: { en: "All Markets", ar: "كافة الأسواق" }, flag: "🌐" },
     { id: "sa", label: { en: "Saudi Arabia", ar: "السعودية" }, flag: "🇸🇦" },
     { id: "eg", label: { en: "Egypt", ar: "مصر" }, flag: "🇪🇬" },
+    { id: "kw", label: { en: "Kuwait", ar: "الكويت" }, flag: "🇰🇼" },
     { id: "ae", label: { en: "UAE", ar: "الإمارات" }, flag: "🇦🇪" },
   ];
 
@@ -112,6 +113,7 @@ export function PortfolioPage() {
         activeMarket === "all" ||
         (activeMarket === "sa" && (item.market.ar.includes("السعودية") || item.market.en.includes("Saudi"))) ||
         (activeMarket === "eg" && (item.market.ar.includes("مصر") || item.market.en.includes("Egypt"))) ||
+        (activeMarket === "kw" && (item.market.ar.includes("الكويت") || item.market.en.includes("Kuwait"))) ||
         (activeMarket === "ae" && (item.market.ar.includes("الإمارات") || item.market.en.includes("Emirates")));
 
       const query = searchQuery.trim().toLowerCase();
@@ -412,7 +414,7 @@ export function PortfolioPage() {
 
                               {item.impactMetric && (
                                 <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
-                                  <span>{item.impactMetric.value}</span>
+                                  <span>{item.impactMetric.value[lang]}</span>
                                 </span>
                               )}
                             </div>
@@ -487,7 +489,9 @@ export function PortfolioPage() {
 
                       <a
                         href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                          `مرحباً ديف أورا، اطلعت على مشروعكم الحي (${item.title.ar}) والفوائد المذكورة فيه، وأرغب في طلب نظام مشابه لشركتي يحقق نفس النتائج.`
+                          lang === "ar"
+                            ? `مرحباً ديف أورا، اطلعت على مشروعكم الحي (${item.title.ar}) والفوائد المذكورة فيه، وأرغب في طلب نظام مشابه لشركتي يحقق نفس النتائج.`
+                            : `Hello DevAura, I reviewed your live project (${item.title.en}) and the business benefits delivered, and I would like to request a similar solution for my company.`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -815,7 +819,7 @@ export function PortfolioPage() {
                 </div>
                 <div className="text-end shrink-0">
                   <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400 drop-shadow-sm">
-                    {selectedRoiProject.impactMetric.value}
+                    {selectedRoiProject.impactMetric.value[lang]}
                   </div>
                 </div>
               </div>
@@ -886,7 +890,9 @@ export function PortfolioPage() {
 
               <a
                 href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                  `مرحباً ديف أورا، اطلعت على دراسة فوائد مشروع (${selectedRoiProject.title.ar}) والنتائج المحققة، وأرغب في مناقشة نظام مماثل لشركتي.`
+                  lang === "ar"
+                    ? `مرحباً ديف أورا، اطلعت على دراسة فوائد مشروع (${selectedRoiProject.title.ar}) والنتائج المحققة، وأرغب في مناقشة نظام مماثل لشركتي.`
+                    : `Hello DevAura, I reviewed the ROI dossier for (${selectedRoiProject.title.en}) and would like to discuss building a similar system for my company.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

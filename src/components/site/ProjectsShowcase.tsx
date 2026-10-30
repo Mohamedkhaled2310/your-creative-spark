@@ -210,7 +210,7 @@ export function ProjectsShowcase({
                       </div>
                       {currentProject.impactMetric && (
                         <span className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-300">
-                          {currentProject.impactMetric.value}
+                          {currentProject.impactMetric.value[lang]}
                         </span>
                       )}
                     </div>
@@ -414,7 +414,7 @@ export function ProjectsShowcase({
                 </div>
                 <div className="text-end shrink-0">
                   <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400">
-                    {selectedRoiItem.impactMetric.value}
+                    {selectedRoiItem.impactMetric.value[lang]}
                   </div>
                 </div>
               </div>
@@ -464,7 +464,9 @@ export function ProjectsShowcase({
             <div className="mt-6 pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3">
               <a
                 href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                  `مرحباً ديف أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
+                  lang === "ar"
+                    ? `مرحباً ديف أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
+                    : `Hello DevAura, I reviewed the project (${selectedRoiItem.title.en}) and the benefits delivered, and I would like to consult on a similar solution.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

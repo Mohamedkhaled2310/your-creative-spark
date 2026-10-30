@@ -23,7 +23,10 @@ export interface VisualProjectItem {
     ar: string;
   };
   impactMetric?: {
-    value: string;
+    value: {
+      en: string;
+      ar: string;
+    };
     label: {
       en: string;
       ar: string;
@@ -67,7 +70,10 @@ export interface LiveDeploymentItem {
     ar: string[];
   };
   impactMetric?: {
-    value: string;
+    value: {
+      en: string;
+      ar: string;
+    };
     label: {
       en: string;
       ar: string;
@@ -149,7 +155,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "منصة ويب متطورة مدعومة بالذكاء الاصطناعي لتحليل رسومات الأطفال بدقة وتصنيف المؤشرات العاطفية لتقديم الدعم النفسي المبكر.",
     },
     impactMetric: {
-      value: "تشخيص مبكر",
+      value: {
+        ar: "تشخيص مبكر",
+        en: "Early Detection",
+      },
       label: {
         ar: "دقة استخراج المؤشرات العاطفية للطفل",
         en: "Early Psychological Indicators Extraction",
@@ -190,7 +199,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "منظومة رقمية متكاملة لتوثيق واستعراض مشاريع التخرج في الجامعات السعودية وربط الطلاب المبتكرين مع الشركات والمستثمرين.",
     },
     impactMetric: {
-      value: "25+ جامعة",
+      value: {
+        ar: "25+ جامعة",
+        en: "25+ Universities",
+      },
       label: {
         ar: "ربط وطني لأبحاث وابتكارات التخرج",
         en: "National University Ecosystem Coverage",
@@ -231,7 +243,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "نظام إدارة قانوني متطور يشمل تصنيف القضايا، البحث الذكي العميق داخل نصوص ومستندات Word، إدارة الموكلين ومتابعة الجلسات.",
     },
     impactMetric: {
-      value: "+60%",
+      value: {
+        ar: "+60%",
+        en: "+60%",
+      },
       label: {
         ar: "تسريع البحث في أرشيف القضايا والمستندات",
         en: "Faster Legal Precedent & File Retrieval",
@@ -272,7 +287,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "نظام أمني متقدم لكشف الصور ومقاطع الفيديو المولدة بالذكاء الاصطناعي والتزييف العميق مع تقارير دقيقة ومستويات الخطورة.",
     },
     impactMetric: {
-      value: "99.4%",
+      value: {
+        ar: "99.4%",
+        en: "99.4%",
+      },
       label: {
         ar: "دقة كشف التزييف العميق والتلاعب بالوجه",
         en: "Deepfake Detection Accuracy Rate",
@@ -313,7 +331,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "منصة رقمية فائقة الأناقة والسرعة تم تطويرها لشركة أثر لتقديم الخدمات الرقمية واستعراض المشاريع وحلول النمو التجاري.",
     },
     impactMetric: {
-      value: "+120%",
+      value: {
+        ar: "+120%",
+        en: "+120%",
+      },
       label: {
         ar: "زيادة طلبات استشارات الهوية والنمو",
         en: "Growth in Digital Brand Consultations",
@@ -354,7 +375,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "بوابة مؤسسية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تدعم اللغتين وتستعرض المشاريع الكبرى وسابقة الأعمال.",
     },
     impactMetric: {
-      value: "+20 عام",
+      value: {
+        ar: "+20 عام",
+        en: "+20 Years",
+      },
       label: {
         ar: "توثيق مشروعات قومية وأسطول معدات ثقيلة",
         en: "National Projects Leadership Showcase",
@@ -395,7 +419,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
     },
     impactMetric: {
-      value: "100%",
+      value: {
+        ar: "100%",
+        en: "100%",
+      },
       label: {
         ar: "مطابقة لاشتراطات المناقصات ورؤية 2030",
         en: "Compliance with KSA Enterprise Tenders",
@@ -436,7 +463,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "نظام إداري سحابي متكامل ومخصص لشركات التجارة والتوريدات ونقاط البيع، يتيح جرد المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة المبيعات والتحصيلات لحظياً بدون أخطاء.",
     },
     impactMetric: {
-      value: "100%",
+      value: {
+        ar: "100%",
+        en: "100%",
+      },
       label: {
         ar: "انعدام أخطاء جرد المخازن المتعددة",
         en: "Elimination of Multi-Warehouse Stock Errors",
@@ -477,7 +507,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "نظام إداري سحابي متكامل مخصص لنادي نورة موڤ لرصد وتسجيل حضور وانصراف الموظفات، إدارة الورديات والشفتات، حساب ساعات العمل الإضافي، وتصدير مسيرات الرواتب بدقة.",
     },
     impactMetric: {
-      value: "3 أيام",
+      value: {
+        ar: "3 أيام",
+        en: "3 Days Saved",
+      },
       label: {
         ar: "توفير شهري في احتساب مسيرات الرواتب",
         en: "Monthly Payroll Calculation Time Saved",
@@ -518,7 +551,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "نظام محاكاة فيزيائي ثلاثي الأبعاد بالـ WebGL لتتبع حركة الكرة واللاعبين وتحليل قرارات التحكيم ومستشعرات المسافة بدقة لحظية.",
     },
     impactMetric: {
-      value: "لحظي",
+      value: {
+        ar: "لحظي",
+        en: "Real-time",
+      },
       label: {
         ar: "تحليل فيزيائي ثلاثي الأبعاد وتتبع الكرة",
         en: "Instant 3D Physics & Rule Telemetry",
@@ -559,7 +595,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "لوحة تحكم تفاعلية لرصد المخالفات الميدانية، تحليل مستويات الخطورة، وتصنيف سلامة المنشآت والمحطات بتقارير ورسوم بيانية فورية.",
     },
     impactMetric: {
-      value: "رصد فوري",
+      value: {
+        ar: "رصد فوري",
+        en: "Instant Alerts",
+      },
       label: {
         ar: "تنبيه لحظي بالمخالفات لتفادي الحوادث",
         en: "Instant Safety Risk Detection & Prevention",
@@ -600,7 +639,10 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       ar: "منصة توجيه مهني تفاعلية تعتمد على محاكاة بيئات العمل الحقيقية لمساعدة الطلاب في اختيار التخصصات الجامعية والمسارات المهنية.",
     },
     impactMetric: {
-      value: "+85%",
+      value: {
+        ar: "+85%",
+        en: "+85%",
+      },
       label: {
         ar: "دقة التوجيه المهني المبني على المحاكاة",
         en: "Career Orientation Accuracy via Simulation",
@@ -622,6 +664,73 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
 ];
 
 export const initialLiveProductionProjects: LiveDeploymentItem[] = [
+  {
+    id: "madrasatuna-kuwait",
+    title: {
+      en: "Madrasatuna Kuwait — Comprehensive Digital Educational Platform",
+      ar: "منصة مدرستنا الكويتية - المنظومة التعليمية الرقمية الشاملة",
+    },
+    clientType: {
+      en: "Educational Platform & School Digital Library (Kuwait)",
+      ar: "منصة تعليمية ومكتبة مدرسية شاملة (الكويت)",
+    },
+    category: "portal",
+    categoryLabel: {
+      en: "EdTech & Educational Portals",
+      ar: "منصات تعليمية وبوابات ويب",
+    },
+    market: {
+      en: "State of Kuwait",
+      ar: "دولة الكويت",
+      flag: "🇰🇼",
+    },
+    url: "https://schoolq8.com/",
+    displayUrl: "schoolq8.com",
+    image: "/projects-files/schoolq8.jpg",
+    description: {
+      en: "A premier Kuwaiti digital education platform providing all student and teacher needs: comprehensive revision notes, official exam banks, lesson plans, and interactive curriculum resources.",
+      ar: "منصة تعليمية كويتية رائدة توفر كل ما يحتاجه الطالب والمعلم في الكويت: مذكرات، بنوك أسئلة، مراجعات، نماذج اختبارات سابقة، دفاتر تحضير واستراتيجيات تعليمية متطورة.",
+    },
+    impactMetric: {
+      value: {
+        ar: "+100 ألف",
+        en: "+100K",
+      },
+      label: {
+        ar: "تغطية المناهج الكويتية وبنوك الأسئلة المعتمدة",
+        en: "Kuwait National Curriculum & Exam Archives Coverage",
+      },
+    },
+    benefits: {
+      ar: [
+        "منصة سحابية متكاملة وسريعة تلبي احتياجات آلاف الطلاب والمعلمين في الكويت يومياً",
+        "تصنيف وتبويب رقمي سلس للكتب المدرسية والمذكرات ونماذج الاختبارات وبنوك الأسئلة",
+        "استقرار عالي وسرعة تصفح فائقة للملفات والمذكرات دون انقطاع خلال فترات الامتحانات",
+      ],
+      en: [
+        "Scalable, high-speed educational platform serving thousands of Kuwaiti students and educators",
+        "Streamlined digital directory for school books, revision notes, and official exam archives",
+        "Robust cloud infrastructure withstanding peak examination download traffic seamlessly",
+      ],
+    },
+    features: {
+      en: [
+        "Comprehensive Student Library",
+        "Teacher Preparation Modules",
+        "High-Speed Exam Archive",
+        "High-Concurrency Cloud Architecture",
+      ],
+      ar: [
+        "مكتبة الطالب التعليمية الشاملة",
+        "قسم المعلم ونماذج تحضير الدروس",
+        "أرشيف وبنوك الاختبارات السريعة",
+        "بنية سحابية تتحمل آلاف الزيارات",
+      ],
+    },
+    tags: ["Kuwait", "EdTech", "Education", "Digital Library", "School Portal", "React"],
+    gradient: "from-sky-600/20 via-blue-500/10 to-transparent",
+    accentColor: "text-sky-400",
+  },
   {
     id: "redsea-contracting",
     title: {
@@ -650,7 +759,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "بوابة رقمية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تستعرض المشروعات القومية، أسطول المعدات، حلول العزل والأسفلت، وسابقة أعمال تفوق 20 عاماً.",
     },
     impactMetric: {
-      value: "+20 عام",
+      value: {
+        ar: "+20 عام",
+        en: "+20 Years",
+      },
       label: {
         ar: "توثيق مشروعات قومية وأسطول معدات ثقيلة",
         en: "Years of Proven Delivery & Heavy Fleet",
@@ -704,7 +816,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
     },
     impactMetric: {
-      value: "100%",
+      value: {
+        ar: "100%",
+        en: "100%",
+      },
       label: {
         ar: "مطابقة لاشتراطات المناقصات ورؤية 2030",
         en: "Enterprise Tender Readiness",
@@ -756,9 +871,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "أنظمة أعمال و ERP",
     },
     market: {
-      en: "Commercial Sector",
-      ar: "قطاع التجارة والتوريدات",
-      flag: "💼",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://system.titantrade-eg.com/",
     displayUrl: "system.titantrade-eg.com",
@@ -768,7 +883,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
     },
     impactMetric: {
-      value: "100%",
+      value: {
+        ar: "100%",
+        en: "100%",
+      },
       label: {
         ar: "دقة جرد المخازن وانعدام العجز",
         en: "Inventory Accuracy & Leakage Elimination",
@@ -810,9 +928,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصات هندسية",
     },
     market: {
-      en: "Industrial Sector",
-      ar: "القطاع الصناعي والهندسي",
-      flag: "⚙️",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://esw-co.com/",
     displayUrl: "esw-co.com",
@@ -822,7 +940,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
     },
     impactMetric: {
-      value: "+85%",
+      value: {
+        ar: "+85%",
+        en: "+85%",
+      },
       label: {
         ar: "تحويل استفسارات المصانع لطلبات RFP",
         en: "Factory Lead Qualification Rate",
@@ -864,9 +985,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصات إبداعية وتسويقية",
     },
     market: {
-      en: "Regional GCC & MENA",
-      ar: "الشرق الأوسط والخليج",
-      flag: "✨",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://athar-cfy.pages.dev/",
     displayUrl: "athar-cfy.pages.dev",
@@ -876,7 +997,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصة رقمية فائقة الجمال والأناقة لوكالة أثر، مخصصة لعرض الحملات الإعلانية، تصميم الهويات البصرية، استراتيجيات النمو الرقمي، واستعراض نتائج شركاء النجاح.",
     },
     impactMetric: {
-      value: "+120%",
+      value: {
+        ar: "+120%",
+        en: "+120%",
+      },
       label: {
         ar: "مضاعفة معدلات تحويل الزوار لعملاء",
         en: "Visitor-to-Client Conversion Lift",
@@ -930,7 +1054,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
     },
     impactMetric: {
-      value: "80%",
+      value: {
+        ar: "80%",
+        en: "80%",
+      },
       label: {
         ar: "تسريع دورة معالجة طلبيات الجملة",
         en: "Faster B2B Wholesale Fulfillment",
@@ -972,9 +1099,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "أمان سيبراني وأدوات ذكية",
     },
     market: {
-      en: "Privacy & Cyber Protection",
-      ar: "أمن المعلومات والخصوصية",
-      flag: "🔒",
+      en: "Saudi Arabia (KSA)",
+      ar: "المملكة العربية السعودية",
+      flag: "🇸🇦",
     },
     url: "https://safe-arabic-secrets.vercel.app/",
     displayUrl: "safe-arabic-secrets.vercel.app",
@@ -984,7 +1111,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",
     },
     impactMetric: {
-      value: "Zero-Knowledge",
+      value: {
+        ar: "Zero-Knowledge",
+        en: "Zero-Knowledge",
+      },
       label: {
         ar: "تشفير كامل في المتصفح دون حفظ سيرفرات",
         en: "Pure Client-Side In-Browser Cryptography",
@@ -1026,9 +1156,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "أنظمة SaaS وتحليل بيانات",
     },
     market: {
-      en: "Business Intelligence",
-      ar: "ذكاء الأعمال والإحصاء",
-      flag: "📊",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://report-builder-three.vercel.app/",
     displayUrl: "report-builder-three.vercel.app",
@@ -1038,7 +1168,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
     },
     impactMetric: {
-      value: "فوري",
+      value: {
+        ar: "فوري",
+        en: "Real-time",
+      },
       label: {
         ar: "تحويل البيانات الخام إلى قرارات استراتيجية",
         en: "Instant Multi-Source BI Visualization",
@@ -1080,9 +1213,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "أنظمة تواصل لحظي و WebSockets",
     },
     market: {
-      en: "Enterprise Operations",
-      ar: "العمليات والتواصل السريع",
-      flag: "💬",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
     displayUrl: "smart-communication.vercel.app",
@@ -1092,7 +1225,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
     },
     impactMetric: {
-      value: "< 50ms",
+      value: {
+        ar: "< 50ms",
+        en: "< 50ms",
+      },
       label: {
         ar: "زمن استجابة وتزامن لحظي فائق السرعة",
         en: "Ultra-low Latency WebSocket Delivery",
@@ -1134,9 +1270,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "أنظمة الموارد البشرية والحضور",
     },
     market: {
-      en: "Enterprise & Fitness Sector",
-      ar: "قطاع الأندية والشركات",
-      flag: "🏋️‍♀️",
+      en: "Saudi Arabia (KSA)",
+      ar: "المملكة العربية السعودية",
+      flag: "🇸🇦",
     },
     url: "https://attendance-umber-beta.vercel.app/",
     displayUrl: "attendance-umber-beta.vercel.app",
@@ -1146,7 +1282,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "نظام مخصص لإدارة حضور وانصراف الموظفات وجداول الورديات لنادي نورة موڤ، يتيح تسجيل الحضور اللحظي، حساب التأخيرات والغياب آلياً، وإصدار تقارير مسيرات الرواتب بدقة فائقة.",
     },
     impactMetric: {
-      value: "3 أيام",
+      value: {
+        ar: "3 أيام",
+        en: "3 Days Saved",
+      },
       label: {
         ar: "توفير شهري في احتساب مسيرات الرواتب",
         en: "Monthly Payroll Calculation Time Saved",
@@ -1188,9 +1327,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "معارض رقمية وكتالوجات",
     },
     market: {
-      en: "Construction & Decor",
-      ar: "قطاع المقاولات والديكور",
-      flag: "🏛️",
+      en: "Egypt",
+      ar: "جمهورية مصر العربية",
+      flag: "🇪🇬",
     },
     url: "https://ram-stone.vercel.app/",
     displayUrl: "ram-stone.vercel.app",
@@ -1200,7 +1339,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
     },
     impactMetric: {
-      value: "+45%",
+      value: {
+        ar: "+45%",
+        en: "+45%",
+      },
       label: {
         ar: "زيادة طلبات عروض أسعار التوريد والكميات",
         en: "Surge in Bulk Architectural RFQs",
@@ -1242,9 +1384,9 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "تجارة وتوزيع ومبيعات",
     },
     market: {
-      en: "Retail & Wholesale",
-      ar: "قطاع التوزيع والمبيعات",
-      flag: "📦",
+      en: "Saudi Arabia (KSA)",
+      ar: "المملكة العربية السعودية",
+      flag: "🇸🇦",
     },
     url: "https://elbaraka.kesug.com/?i=1",
     displayUrl: "elbaraka.kesug.com",
@@ -1254,7 +1396,10 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",
     },
     impactMetric: {
-      value: "مباشر",
+      value: {
+        ar: "مباشر",
+        en: "Direct Orders",
+      },
       label: {
         ar: "فوترة سريعة وطلب عبر الواتساب المباشر",
         en: "Direct WhatsApp Ordering & Invoicing",
