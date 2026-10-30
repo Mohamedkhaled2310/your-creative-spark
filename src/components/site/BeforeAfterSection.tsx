@@ -332,13 +332,13 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
             className="border-emerald-500/40 bg-gradient-to-b from-emerald-950/20 via-surface/90 to-surface-2/90 p-6 sm:p-8 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20"
           >
             <div className="flex items-center justify-between border-b border-emerald-500/25 pb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">
-                <CheckCircle2 className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 dark:border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>{currentCat.after.badge[lang]}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-mono font-bold text-emerald-300">
-                <Zap className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 dark:border-emerald-500/40 px-2.5 py-1 text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
+                <Zap className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <span>{currentCat.after.metric[lang]}</span>
               </span>
             </div>
@@ -350,14 +350,14 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
             <ul className="mt-6 space-y-3.5">
               {currentCat.after.points[lang].map((p, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-foreground/90 font-medium leading-relaxed">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
                   <span>{p}</span>
                 </li>
               ))}
             </ul>
 
             <div className="mt-8 pt-5 border-t border-emerald-500/20 flex items-center justify-between">
-              <span className="text-xs font-semibold text-emerald-400">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 {lang === "ar" ? "أداء سحابي فائق وضمان استقرار" : "Guaranteed SLA & Scalable Architecture"}
               </span>
               <button

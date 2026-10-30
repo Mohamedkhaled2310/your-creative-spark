@@ -7,6 +7,7 @@ import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import { sendContactEmail } from "@/lib/emailjs";
+import { TikTokIcon } from "@/components/icons/TikTokIcon";
 import {
   Mail,
   Calendar,
@@ -326,6 +327,15 @@ export function Contact() {
                     >
                       <Facebook className="h-3.5 w-3.5 text-accent" />
                       <span>Facebook</span>
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@devaura8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent"
+                    >
+                      <TikTokIcon className="h-3.5 w-3.5 text-accent" />
+                      <span>TikTok</span>
                     </a>
                   </div>
                 </div>

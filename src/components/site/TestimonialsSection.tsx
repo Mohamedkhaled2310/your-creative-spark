@@ -40,9 +40,9 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
         {/* Global 5-Star Rating Trust Badge */}
         <Reveal delay={40}>
           <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 shadow-sm backdrop-blur-sm">
-            <div className="flex items-center gap-1 text-amber-400">
+            <div className="flex items-center gap-1 text-amber-500 dark:text-amber-400">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-400 text-amber-400 drop-shadow" />
+                <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400 drop-shadow-sm" />
               ))}
             </div>
             <span className="text-xs font-bold text-foreground">
@@ -80,14 +80,14 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
             </span>
 
             {/* 5-Star Rating Badge */}
-            <div className="flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 px-3.5 py-1.5 text-amber-400 shadow-md shadow-amber-500/10 backdrop-blur-md">
+            <div className="flex items-center gap-2 rounded-full border border-amber-500/30 dark:border-amber-500/40 bg-amber-500/10 dark:bg-amber-500/15 px-3.5 py-1.5 shadow-md shadow-amber-500/5 backdrop-blur-md">
               <div className="flex items-center gap-1">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-400 text-amber-400 drop-shadow" />
+                  <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400 drop-shadow-sm" />
                 ))}
               </div>
               <span className="text-xs font-extrabold text-foreground font-mono">5.0 / 5.0</span>
-              <span className="hidden sm:inline text-[10px] text-amber-300 font-semibold bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">
+              <span className="hidden sm:inline text-[10px] text-amber-900 dark:text-amber-200 font-bold bg-amber-500/20 dark:bg-amber-400/20 px-2.5 py-0.5 rounded-full border border-amber-500/30 dark:border-amber-400/30">
                 {lang === "ar" ? "تقييم 5 نجوم معتمد" : "Verified 5-Star"}
               </span>
             </div>

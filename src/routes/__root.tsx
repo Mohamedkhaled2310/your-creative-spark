@@ -231,6 +231,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 sameAs: [
                   "https://www.instagram.com/devaura_tech/",
                   "https://www.facebook.com/profile.php?id=61594002371543",
+                  "https://www.tiktok.com/@devaura8",
                 ],
                 address: {
                   "@type": "PostalAddress",

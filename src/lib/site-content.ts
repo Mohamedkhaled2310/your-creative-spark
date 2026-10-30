@@ -95,6 +95,7 @@ export interface CompanySettings {
   email: string;
   instagramUrl: string;
   facebookUrl: string;
+  tiktokUrl: string;
   locations: {
     ar: string;
     en: string;
@@ -117,6 +118,7 @@ export const initialCompanySettings: CompanySettings = {
   email: "mohamedkhaled74222310@gmail.com",
   instagramUrl: "https://www.instagram.com/devaura_tech/",
   facebookUrl: "https://www.facebook.com/profile.php?id=61594002371543",
+  tiktokUrl: "https://www.tiktok.com/@devaura8",
   locations: {
     ar: "القاهرة، مصر · دعم الخليج والسعودية عن بُعد",
     en: "Cairo, Egypt · Gulf & KSA Remote Support",

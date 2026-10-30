@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
 import { getLogoPath, techStackList } from "@/lib/translations";
 import { Instagram, Facebook, Phone, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { TikTokIcon } from "@/components/icons/TikTokIcon";
 
 export function SiteFooter() {
   const { t, lang, theme } = useApp();
@@ -53,6 +54,15 @@ export function SiteFooter() {
                 className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent shadow-sm"
               >
                 <Facebook className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@devaura8"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="DevAura TikTok"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent shadow-sm"
+              >
+                <TikTokIcon className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

@@ -210,6 +210,7 @@ export interface CompanySettings {
   email: string;
   instagramUrl: string;
   facebookUrl: string;
+  tiktokUrl: string;
   locations: {
     ar: string;
     en: string;
@@ -655,6 +656,18 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
                     type="text"
                     value={companySettings.facebookUrl}
                     onChange={(e) => setCompanySettings({ ...companySettings, facebookUrl: e.target.value })}
+                    className="w-full rounded-xl border border-input bg-surface-2 px-3.5 py-2.5 text-xs text-foreground outline-none focus:border-primary"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-foreground mb-1">
+                    رابط صفحة تيك توك (TikTok)
+                  </label>
+                  <input
+                    type="text"
+                    value={companySettings.tiktokUrl || ""}
+                    onChange={(e) => setCompanySettings({ ...companySettings, tiktokUrl: e.target.value })}
                     className="w-full rounded-xl border border-input bg-surface-2 px-3.5 py-2.5 text-xs text-foreground outline-none focus:border-primary"
                   />
                 </div>
