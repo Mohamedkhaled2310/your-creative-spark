@@ -18,6 +18,8 @@ import { MobileBottomBar } from "@/components/site/MobileBottomBar";
 import { BeforeAfterSection } from "@/components/site/BeforeAfterSection";
 import { CountUp } from "@/components/site/CountUp";
 import { SpotlightCard } from "@/components/site/SpotlightCard";
+import { BorderBeam } from "@/components/site/BorderBeam";
+import { Magnetic } from "@/components/site/Magnetic";
 import { useApp } from "@/lib/app-context";
 import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -139,7 +141,7 @@ function Home() {
                   <h1 className="mt-6 text-3xl font-extrabold text-balance sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.18] tracking-tight">
                     <span className="text-foreground">{t.hero.titleLine1}</span>
                     <br />
-                    <span className="bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text text-transparent drop-shadow-sm">
+                    <span className="bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text text-transparent drop-shadow-sm text-shimmer-subtle">
                       {t.hero.titleLine2}
                     </span>
                   </h1>
@@ -157,22 +159,24 @@ function Home() {
                       dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
                     }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setIsConsultModalOpen(true)}
-                      className={buttonClass(
-                        "primary",
-                        "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-transform duration-200"
-                      )}
-                    >
-                      <Sparkles className="h-4 w-4 me-2 animate-pulse" />
-                      <span>{t.hero.ctaPrimary}</span>
-                      {dir === "rtl" ? (
-                        <ArrowLeft className="h-4 w-4 ms-2" />
-                      ) : (
-                        <ArrowRight className="h-4 w-4 ms-2" />
-                      )}
-                    </button>
+                    <Magnetic>
+                      <button
+                        type="button"
+                        onClick={() => setIsConsultModalOpen(true)}
+                        className={buttonClass(
+                          "primary",
+                          "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-transform duration-200"
+                        )}
+                      >
+                        <Sparkles className="h-4 w-4 me-2 animate-pulse" />
+                        <span>{t.hero.ctaPrimary}</span>
+                        {dir === "rtl" ? (
+                          <ArrowLeft className="h-4 w-4 ms-2" />
+                        ) : (
+                          <ArrowRight className="h-4 w-4 ms-2" />
+                        )}
+                      </button>
+                    </Magnetic>
                     <Link
                       to="/services"
                       className={buttonClass(
@@ -212,6 +216,7 @@ function Home() {
               <div className="lg:col-span-6">
                 <Reveal delay={250}>
                   <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
+                    <BorderBeam duration={14} />
                     <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 via-accent/20 to-sky-500/30 opacity-40 blur-2xl group-hover:opacity-70 transition duration-700 pointer-events-none" />
 
                     {/* Window Controls Bar */}
@@ -246,7 +251,7 @@ function Home() {
                     </div>
 
                     {/* Floating Overlay Badge */}
-                    <div className="absolute -bottom-4 -right-2 sm:bottom-4 sm:right-4 rounded-xl border border-border/80 bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl hidden sm:flex items-center gap-3">
+                    <div className="absolute -bottom-4 -right-2 sm:bottom-4 sm:right-4 rounded-xl border border-border/80 bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl hidden sm:flex items-center gap-3 animate-float">
                       <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                         <Shield className="h-4 w-4" />
                       </div>
@@ -501,6 +506,7 @@ function Home() {
         <Section className="pb-12 md:pb-16">
           <Reveal>
             <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-gradient-to-b from-surface/95 via-surface/90 to-surface-2/95 p-8 sm:p-14 lg:p-16 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.4)] backdrop-blur-2xl group">
+              <BorderBeam duration={16} />
               <div className="absolute -top-24 -end-24 w-64 h-64 bg-primary/10 rounded-full blur-3xl pointer-events-none group-hover:bg-primary/15 transition-all duration-500" />
               <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-30" />
               <div className="relative mx-auto max-w-2xl z-10">
@@ -511,14 +517,16 @@ function Home() {
                   {t.cta.subtitle}
                 </p>
                 <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setIsConsultModalOpen(true)}
-                    className={buttonClass("primary", "px-7 py-3.5 text-sm")}
-                  >
-                    <Sparkles className="h-4 w-4 me-2 text-accent" />
-                    <span>{t.cta.primary}</span>
-                  </button>
+                  <Magnetic>
+                    <button
+                      type="button"
+                      onClick={() => setIsConsultModalOpen(true)}
+                      className={buttonClass("primary", "px-7 py-3.5 text-sm")}
+                    >
+                      <Sparkles className="h-4 w-4 me-2 text-accent" />
+                      <span>{t.cta.primary}</span>
+                    </button>
+                  </Magnetic>
                   <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
                     {t.cta.secondary}
                   </Link>

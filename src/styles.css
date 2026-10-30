@@ -380,6 +380,36 @@ html {
   }
 }
 
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@utility animate-float {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+@utility text-shimmer-subtle {
+  background-size: 200% auto;
+  animation: text-shimmer 9s ease-in-out infinite;
+}
+
 @utility reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -505,7 +535,9 @@ html {
   .grid-pan,
   .marquee-track,
   .scanline,
-  .live-dot {
+  .live-dot,
+  .animate-float,
+  .text-shimmer-subtle {
     animation: none !important;
   }
 }

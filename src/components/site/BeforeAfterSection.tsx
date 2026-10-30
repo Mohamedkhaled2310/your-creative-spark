@@ -375,3 +375,4 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
     </div>
   );
 }
+

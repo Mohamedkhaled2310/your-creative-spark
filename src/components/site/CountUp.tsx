@@ -79,3 +79,4 @@ export function CountUp({ value, duration = 1800, className }: CountUpProps) {
     </span>
   );
 }
+

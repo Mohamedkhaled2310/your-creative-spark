@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import { initialPortfolioProjects, type VisualProjectItem as ProjectItem } from "@/lib/site-content";
+import { BorderBeam } from "./BorderBeam";
 
 export type { ProjectItem };
 export const portfolioProjects: ProjectItem[] = initialPortfolioProjects;
@@ -119,10 +120,11 @@ export function ProjectsShowcase({
       {/* Main Interactive Showcase Carousel Card */}
       <Reveal delay={200}>
         <div
-          className="mt-6 sm:mt-10 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-surface/90 shadow-2xl backdrop-blur-xl transition-all duration-300"
+          className="mt-6 sm:mt-10 overflow-hidden rounded-2xl sm:rounded-3xl border border-border bg-surface/90 shadow-2xl backdrop-blur-xl transition-all duration-300 relative"
           onMouseEnter={() => setIsAutoPlay(false)}
           onMouseLeave={() => setIsAutoPlay(true)}
         >
+          <BorderBeam duration={14} />
           <div className="grid gap-0 lg:grid-cols-12">
             {/* Left/Main Column: 3D Device & Laptop Window Mockup Container */}
             <div className="group relative overflow-hidden bg-gradient-to-br from-surface-2 via-surface-3/50 to-surface-2 p-2.5 sm:p-6 lg:col-span-7 flex flex-col justify-center min-h-0 lg:min-h-[460px]">
