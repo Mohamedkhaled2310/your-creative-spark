@@ -48,3 +48,4 @@ export function Magnetic({ children, intensity = 4, className = "" }: MagneticPr
     </div>
   );
 }
+
