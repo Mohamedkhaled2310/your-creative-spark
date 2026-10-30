@@ -160,8 +160,18 @@ export function SiteFooter() {
         </div>
 
         {/* Footer Bottom Bar */}
-        <div className="mt-8 pt-4 border-t border-border/70 flex flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-muted-foreground relative z-10">
+        <div className="mt-8 pt-4 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-muted-foreground relative z-10">
           <p>© {new Date().getFullYear()} {t.meta.siteName}. {t.footer.rights}</p>
+
+          {/* Live System Operational Status Badge */}
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-[11px] font-semibold text-emerald-400 backdrop-blur shadow-sm">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span>{lang === "ar" ? "كافة أنظمة العملاء تعمل بكفاءة (99.98% SLA)" : "All Client Systems Operational (99.98% SLA)"}</span>
+          </div>
+
           <Link to="/contact" className="hover:text-foreground shrink-0">
             <span className="footer-draw-link">{lang === "ar" ? "استشارة مجانية" : "Free Consultation"}</span>
           </Link>

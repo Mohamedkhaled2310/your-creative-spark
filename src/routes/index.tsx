@@ -15,6 +15,9 @@ import { ConsultationModal } from "@/components/site/ConsultationModal";
 import { ClientTrustMarquee } from "@/components/site/ClientTrustMarquee";
 import { ProjectCostEstimator } from "@/components/site/ProjectCostEstimator";
 import { MobileBottomBar } from "@/components/site/MobileBottomBar";
+import { BeforeAfterSection } from "@/components/site/BeforeAfterSection";
+import { CountUp } from "@/components/site/CountUp";
+import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { useApp } from "@/lib/app-context";
 import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -261,21 +264,22 @@ function Home() {
               </div>
             </div>
 
-            {/* Stats Counter Bar */}
+            {/* Stats Counter Bar with CountUp and Spotlight */}
             <Reveal delay={400}>
               <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-2xl sm:grid-cols-3">
                 {t.hero.stats.map((s, idx) => (
-                  <div
+                  <SpotlightCard
                     key={s.label}
-                    className="bg-surface/90 px-6 py-6 backdrop-blur-xl text-center group hover:bg-surface transition-colors"
+                    spotlightColor="rgba(56, 189, 248, 0.16)"
+                    className="rounded-none border-0 bg-surface/90 px-6 py-6 backdrop-blur-xl text-center group hover:bg-surface transition-colors"
                   >
                     <div className="font-display text-3xl font-extrabold text-accent md:text-4xl group-hover:scale-105 transition-transform duration-200">
-                      {s.value}
+                      <CountUp value={s.value} />
                     </div>
                     <div className="mt-1 eyebrow text-[11px] font-semibold text-muted-foreground">
                       {s.label}
                     </div>
-                  </div>
+                  </SpotlightCard>
                 ))}
               </div>
             </Reveal>
@@ -369,7 +373,10 @@ function Home() {
               const IconComp = serviceIcons[i % serviceIcons.length] ?? Code;
               return (
                 <Reveal key={s.title} delay={(i % 3) * 110}>
-                  <article className="card-pro flex h-full flex-col justify-between p-7">
+                  <SpotlightCard
+                    spotlightColor="rgba(56, 189, 248, 0.12)"
+                    className="card-pro flex h-full flex-col justify-between p-7"
+                  >
                     <div>
                       <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary transition-transform duration-300 group-hover:scale-110">
                         <IconComp className="h-6 w-6" />
@@ -386,7 +393,7 @@ function Home() {
                         </li>
                       ))}
                     </ul>
-                  </article>
+                  </SpotlightCard>
                 </Reveal>
               );
             })}
@@ -421,6 +428,11 @@ function Home() {
           <ProjectCostEstimator onOpenConsultModal={() => setIsConsultModalOpen(true)} />
         </Section>
 
+        {/* Before vs After Digital Transformation Section */}
+        <Section className="py-12 md:py-16 border-t border-border/60 bg-surface/20">
+          <BeforeAfterSection onOpenConsultModal={() => setIsConsultModalOpen(true)} />
+        </Section>
+
         {/* Why Choose Us */}
         <Section className="py-10 md:py-14">
           <SectionHeading
@@ -431,7 +443,10 @@ function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {t.whyUs.cards.map((c, i) => (
               <Reveal key={c.title} delay={i * 140}>
-                <div className="card-pro h-full p-8">
+                <SpotlightCard
+                  spotlightColor="rgba(56, 189, 248, 0.12)"
+                  className="card-pro h-full p-8"
+                >
                   <span className="font-mono text-sm font-bold text-primary">{c.number}</span>
                   <h3 className="mt-3 text-xl font-bold text-foreground">{c.title}</h3>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{c.body}</p>
@@ -443,7 +458,7 @@ function Home() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </SpotlightCard>
               </Reveal>
             ))}
           </div>
