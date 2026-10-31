@@ -51,7 +51,7 @@ export const translations = {
       themeToggle: "Toggle theme",
     },
     hero: {
-      badge: "Software House · Web · Mobile · AI · ERP · Custom Systems",
+      badge: "Leading Software House · Web · Mobile · AI · ERP",
       titleLine1: "Software your team actually uses",
       titleLine2: "- built around how your business works.",
       description:
@@ -518,7 +518,7 @@ export const translations = {
       themeToggle: "تبديل المظهر",
     },
     hero: {
-      badge: "Software House رائد · ويب · جوال · ذكاء اصطناعي · أنظمة ERP",
+      badge: "Software House رائد · ويب · موبايل · ERP · AI",
       titleLine1: "برمجيات يستخدمها فريقك فعلاً",
       titleLine2: "- مبنية على طريقة عملك أنت.",
       description:
@@ -771,7 +771,7 @@ export const translations = {
             "البوابة الرقمية ونظام متابعة المشاريع الميدانية ساعدانا في استعراض سابقة أعمالنا أمام الجهات الحكومية والشركاء بشكل متميز وعملي، الالتزام بالمواعيد والجودة كان ممتازاً.",
           author: "م. ممدوح السيد",
           role: "رئيس مجلس الإدارة",
-          company: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
+          company: "شركة البحر الأحمر للمقاولات ورصف الطرق",
           sector: "المقاولات والبنية التحتية",
           avatar: "/avatars/mamdouh-el-sayed.webp",
         },

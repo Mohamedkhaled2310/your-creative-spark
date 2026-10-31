@@ -174,21 +174,21 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
 
       {/* Quick Client Selection Pills */}
       <Reveal delay={240}>
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto px-4">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto px-2 sm:px-4">
           {items.map((item, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 ${
+              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 max-w-full ${
                 idx === activeIdx
-                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-[1.03]"
+                  ? "bg-primary text-primary-foreground shadow-md shadow-primary/25 scale-[1.02]"
                   : "border border-border/80 bg-surface/80 text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
-              <Star className={`h-3 w-3 fill-amber-400 text-amber-400 ${idx === activeIdx ? "fill-amber-300 text-amber-300" : ""}`} />
-              <span>{item.company}</span>
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
+              <Star className={`h-3 w-3 shrink-0 fill-amber-400 text-amber-400 ${idx === activeIdx ? "fill-amber-300 text-amber-300" : ""}`} />
+              <span className="truncate max-w-[170px] sm:max-w-none">{item.company}</span>
+              <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold shrink-0 ${
                 idx === activeIdx ? "bg-white/20 text-white" : "bg-amber-400/10 text-amber-500"
               }`}>
                 5.0 ★

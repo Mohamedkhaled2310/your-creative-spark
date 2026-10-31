@@ -143,16 +143,17 @@ export function Services() {
                   <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
                     <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 via-accent/20 to-sky-500/30 opacity-40 blur-2xl group-hover:opacity-70 transition duration-700 pointer-events-none" />
 
-                    <div className="relative flex items-center justify-between border-b border-border/70 bg-surface-2/90 px-4 py-2.5 rounded-t-2xl">
-                      <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-rose-500/80" />
-                        <span className="h-3 w-3 rounded-full bg-amber-500/80" />
-                        <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+                    <div className="relative flex items-center justify-between border-b border-border/70 bg-surface-2/90 px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-2xl gap-2">
+                      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-rose-500/80" />
+                        <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-amber-500/80" />
+                        <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500/80" />
                       </div>
-                      <span className="font-mono text-[11px] text-muted-foreground">
-                        devaura.tech / services-workspace
-                      </span>
-                      <div className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
+                      <div className="rounded-md border border-border/60 bg-surface/70 px-2 sm:px-3 py-0.5 text-[9px] sm:text-[10px] font-mono text-muted-foreground flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                        <span>devaura.tech / services-workspace</span>
+                      </div>
+                      <div className="hidden sm:block h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
                     </div>
 
                     <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-b-2xl bg-surface-2">

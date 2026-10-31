@@ -300,14 +300,14 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           {/* 1. BEFORE (Traditional Chaos) */}
           <SpotlightCard
             spotlightColor="rgba(244, 63, 94, 0.12)"
-            className="border-rose-500/30 bg-gradient-to-b from-rose-950/10 via-surface/90 to-surface-2/90 p-6 sm:p-8"
+            className="border-rose-500/30 bg-gradient-to-b from-rose-950/10 via-surface/90 to-surface-2/90 p-5 sm:p-8"
           >
-            <div className="flex items-center justify-between border-b border-rose-500/20 pb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/20 pb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/40 bg-rose-500/15 px-3 py-1 text-xs font-bold text-rose-400 shrink-0">
                 <XCircle className="h-3.5 w-3.5" />
                 <span>{currentCat.before.badge[lang]}</span>
               </span>
-              <span className="text-[11px] font-mono font-semibold text-rose-400/80">
+              <span className="text-[11px] font-mono font-semibold text-rose-400/80 shrink-0 whitespace-nowrap">
                 {lang === "ar" ? "فوضى وأخطاء بشرية" : "High Bottlenecks & Risk"}
               </span>
             </div>
@@ -329,15 +329,15 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           {/* 2. AFTER (DevAura Unified Engineering) */}
           <SpotlightCard
             spotlightColor="rgba(16, 185, 129, 0.16)"
-            className="border-emerald-500/40 bg-gradient-to-b from-emerald-950/20 via-surface/90 to-surface-2/90 p-6 sm:p-8 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20"
+            className="border-emerald-500/40 bg-gradient-to-b from-emerald-950/20 via-surface/90 to-surface-2/90 p-5 sm:p-8 shadow-xl shadow-emerald-500/5 ring-1 ring-emerald-500/20"
           >
-            <div className="flex items-center justify-between border-b border-emerald-500/25 pb-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 dark:border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-emerald-500/25 pb-4">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 dark:border-emerald-500/40 bg-emerald-500/10 dark:bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400 shrink-0">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>{currentCat.after.badge[lang]}</span>
               </span>
 
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 dark:border-emerald-500/40 px-2.5 py-1 text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 dark:border-emerald-500/40 px-2.5 py-1 text-[11px] font-mono font-bold text-emerald-800 dark:text-emerald-300 shrink-0 whitespace-nowrap">
                 <Zap className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <span>{currentCat.after.metric[lang]}</span>
               </span>
