@@ -1,304 +1,228 @@
 import { useApp } from "@/lib/app-context";
 import { Reveal } from "./Reveal";
-import { CheckCircle2, XCircle, AlertCircle, Sparkles, ShieldCheck } from "lucide-react";
+import { SpotlightCard } from "./SpotlightCard";
+import {
+  ShieldCheck,
+  Zap,
+  Lock,
+  Cpu,
+  Clock,
+  Sparkles,
+  CheckCircle2,
+  FileCode2,
+} from "lucide-react";
 
 export function ComparisonMatrix() {
-  const { lang, dir } = useApp();
+  const { lang } = useApp();
 
-  const matrixData = {
-    eyebrow: lang === "ar" ? "المقارنة الحاسمة" : "The Decisive Comparison",
+  const standardsData = {
+    eyebrow: lang === "ar" ? "معايير ديف أورا تيك" : "DevAura Engineering Standards",
     title:
       lang === "ar"
-        ? "لماذا تختار ديف أورا تيك لبناء مشروعك؟"
-        : "Why Choose DevAura Tech For Your Software?",
+        ? "التزاماتنا ومعاييرنا الهندسية لبناء مشروعك"
+        : "Our Engineering Commitments & Standards For Your Project",
     subtitle:
       lang === "ar"
-        ? "مقارنة صريحة وشفافة بين العمل معنا، وبين المستقلين (Freelancers)، والشركات البرمجية التقليدية."
-        : "An honest, transparent comparison between partnering with DevAura, hiring freelancers, or dealing with legacy agencies.",
-    columns: {
-      criteria: lang === "ar" ? "معيار التقييم" : "Evaluation Factor",
-      freelancer: lang === "ar" ? "المستقل (Freelancer)" : "Freelancers",
-      traditional: lang === "ar" ? "الشركات التقليدية" : "Traditional Agencies",
-      devaura: lang === "ar" ? "DevAura Tech" : "DevAura Tech",
-    },
-    rows: [
+        ? "نمنحك الأمان البرمجي الكامل، والسرعة، والملكية التامة منذ اليوم الأول وحتى ما بعد الإطلاق."
+        : "Complete engineering peace of mind, speed, and 100% full ownership from day one to post-launch.",
+    items: [
       {
-        feature: {
+        icon: FileCode2,
+        badge: lang === "ar" ? "ملكية 100%" : "100% Yours",
+        title: {
           ar: "ملكية الكود والملكية الفكرية",
           en: "Code & IP Ownership",
         },
+        highlight: {
+          ar: "ملكية قانونية 100% لك مع كامل مستودع Git",
+          en: "100% Legally yours with full Git repository",
+        },
         desc: {
-          ar: "تسليم مستودع Git والوثائق وقواعد البيانات بدون شروط",
-          en: "Full Git repository, database & documentation handover",
+          ar: "تسليم مستودع Git والوثائق الفنية وقواعد البيانات بالكامل بدون أي احتكار أو شروط.",
+          en: "Complete Git repo handover, technical documentation, and database schemas with zero vendor lock-in.",
         },
-        freelancer: {
-          status: "negative",
-          text: {
-            ar: "كود غير موثق وغالباً غير مكتمل",
-            en: "Undocumented, fragmented code",
-          },
-        },
-        traditional: {
-          status: "negative",
-          text: {
-            ar: "احتكار الكود وفرض اشتراكات شهرية",
-            en: "Vendor lock-in & continuous recurring fees",
-          },
-        },
-        devaura: {
-          status: "positive",
-          text: {
-            ar: "ملكية قانونية 100% لك مع كامل الـ Git",
-            en: "100% Legally Yours with complete Git repo",
-          },
-        },
+        accentBorder: "border-sky-500/30",
+        accentBg: "bg-sky-500/10",
+        accentText: "text-sky-600 dark:text-sky-400",
       },
       {
-        feature: {
+        icon: Zap,
+        badge: lang === "ar" ? "تسليم Agile" : "Agile Sprints",
+        title: {
           ar: "الالتزام بالمواعيد والسرعة",
           en: "Delivery Speed & Timeline",
         },
+        highlight: {
+          ar: "تسليم مرحلي أسبوعي (Agile) وعروض حية",
+          en: "Fast bi-weekly Agile sprints & live demos",
+        },
         desc: {
-          ar: "خطة واضحة وتسليم مرحلي سريع يضمن إطلاق المشروع",
-          en: "Clear roadmap with reliable sprint milestones",
+          ar: "خطة واضحة وتسليم مرحلي سريع يضمن إطلاق مشروعك في الموعد المحدد وبدون أي مفاجآت.",
+          en: "Clear roadmap with reliable milestones ensuring on-time launch with zero surprises.",
         },
-        freelancer: {
-          status: "negative",
-          text: {
-            ar: "احتمالية التأخر والغياب المفاجئ",
-            en: "Frequent delays & sudden vanishing",
-          },
-        },
-        traditional: {
-          status: "warning",
-          text: {
-            ar: "شهور طويلة وبيروقراطية واجتماعات بطيئة",
-            en: "6-12 months of bureaucratic waterfall",
-          },
-        },
-        devaura: {
-          status: "positive",
-          text: {
-            ar: "تسليم مرحلي أسبوعي (Agile) وعروض حية",
-            en: "Fast bi-weekly Agile sprints & live demos",
-          },
-        },
+        accentBorder: "border-emerald-500/30",
+        accentBg: "bg-emerald-500/10",
+        accentText: "text-emerald-700 dark:text-emerald-400",
       },
       {
-        feature: {
+        icon: Lock,
+        badge: lang === "ar" ? "حماية NDA فورية" : "Instant NDA",
+        title: {
           ar: "السرية القانونية وحماية الفكرة (NDA)",
-          en: "Legal NDA & Idea Protection",
+          en: "Legal Confidentiality & NDA",
+        },
+        highlight: {
+          ar: "توقيع NDA فوري وملزم قانونياً قبل أي خطوة",
+          en: "Instant, legally binding mutual NDA protection",
         },
         desc: {
-          ar: "عقد قانوني ملزم يحمي حقوقك قبل مشاركة تفاصيل المشروع",
-          en: "Legally enforceable NDA signed before discovery",
+          ar: "عقد قانوني ملزم يحمي حقوقك وفكرتك التجارية وبياناتك قبل مشاركة تفاصيل المشروع.",
+          en: "Enforceable non-disclosure agreement protecting your IP and trade secrets prior to deep technical discovery.",
         },
-        freelancer: {
-          status: "negative",
-          text: {
-            ar: "بدون أي حماية قانونية أو التزام",
-            en: "Zero enforceable legal guarantee",
-          },
-        },
-        traditional: {
-          status: "warning",
-          text: {
-            ar: "إجراءات قانونية معقدة تأخذ أسابيع",
-            en: "Tedious legal red-tape taking weeks",
-          },
-        },
-        devaura: {
-          status: "positive",
-          text: {
-            ar: "توقيع NDA فوري وملزم خلال دقائق",
-            en: "Instant mutual NDA signed in minutes",
-          },
-        },
+        accentBorder: "border-purple-500/30",
+        accentBg: "bg-purple-500/10",
+        accentText: "text-purple-600 dark:text-purple-400",
       },
       {
-        feature: {
+        icon: Cpu,
+        badge: lang === "ar" ? "معايير سحابية" : "Modern Cloud",
+        title: {
           ar: "الأطر البرمجية والأداء السحابي",
-          en: "Modern Tech Stack & Architecture",
+          en: "Modern Architecture & Performance",
+        },
+        highlight: {
+          ar: "أحدث التقنيات (Next.js, Flutter, n8n, Cloud)",
+          en: "Cutting-edge (Next.js, Flutter, n8n, Cloud, AI)",
         },
         desc: {
-          ar: "تقنيات حديثة سريعة وآمنة وقابلة للتوسع لملايين الزوار",
-          en: "Ultra-fast, secure stacks built to scale seamlessly",
+          ar: "تقنيات حديثة فائقة السرعة والأمان، مبنية وقابلة للتوسع لتتحمل ملايين الزيارات بسلاسة.",
+          en: "Ultra-fast, hardened, and scalable tech stacks engineered to handle peak loads effortlessly.",
         },
-        freelancer: {
-          status: "negative",
-          text: {
-            ar: "قوالب جاهزة متهالكة وترقيع بطيء",
-            en: "Fragile templates & technical debt",
-          },
-        },
-        traditional: {
-          status: "warning",
-          text: {
-            ar: "أطر عمل قديمة وبطيئة يصعب تطويرها",
-            en: "Outdated legacy tech, slow to innovate",
-          },
-        },
-        devaura: {
-          status: "positive",
-          text: {
-            ar: "أحدث التقنيات (Next.js, Flutter, n8n, Cloud)",
-            en: "Cutting-edge (Next.js, Flutter, n8n, AI)",
-          },
-        },
+        accentBorder: "border-amber-500/30",
+        accentBg: "bg-amber-500/10",
+        accentText: "text-amber-700 dark:text-amber-400",
       },
       {
-        feature: {
+        icon: Clock,
+        badge: lang === "ar" ? "ضمان 60 يوماً" : "60-Day Warranty",
+        title: {
           ar: "الدعم الفني وضمان الاستقرار بعد الإطلاق",
-          en: "Post-Launch SLA Guarantee",
+          en: "Post-Launch SLA & Support",
+        },
+        highlight: {
+          ar: "ضمان مجاني 60 يوماً ومراقبة حية فورية",
+          en: "60 Days Free SLA Guarantee & live telemetry",
         },
         desc: {
-          ar: "متابعة حية للتأكد من استقرار السيرفرات وخلو الكود من المشاكل",
-          en: "Active monitoring to ensure 99.9% uptime and zero bugs",
+          ar: "متابعة حية للتأكد من استقرار السيرفرات وخلو الكود من المشاكل لضمان نجاح تشغيل مشروعك.",
+          en: "Active post-launch monitoring to guarantee server stability, security, and zero downtime.",
         },
-        freelancer: {
-          status: "negative",
-          text: {
-            ar: "ينتهي التواصل بمجرد استلام الدفعة",
-            en: "Disappears immediately after payment",
-          },
-        },
-        traditional: {
-          status: "warning",
-          text: {
-            ar: "عقود صيانة سنوية باهظة ومبالغ فيها",
-            en: "Rigid, expensive monthly maintenance fees",
-          },
-        },
-        devaura: {
-          status: "positive",
-          text: {
-            ar: "ضمان مجاني 60 يوماً ومراقبة حية فورية",
-            en: "60 Days Free SLA Guarantee & live support",
-          },
-        },
+        accentBorder: "border-teal-500/30",
+        accentBg: "bg-teal-500/10",
+        accentText: "text-teal-700 dark:text-teal-400",
       },
     ],
   };
 
   return (
     <div className="w-full">
-      {/* Header */}
+      {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto">
         <Reveal>
           <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary backdrop-blur shadow-sm">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>{matrixData.eyebrow}</span>
+            <span>{standardsData.eyebrow}</span>
           </span>
         </Reveal>
 
         <Reveal delay={80}>
           <h2 className="mt-4 text-3xl font-extrabold text-foreground sm:text-4xl lg:text-[2.6rem] leading-tight text-balance">
-            {matrixData.title}
+            {standardsData.title}
           </h2>
         </Reveal>
 
         <Reveal delay={140}>
           <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
-            {matrixData.subtitle}
+            {standardsData.subtitle}
           </p>
         </Reveal>
       </div>
 
-      {/* Desktop / Tablet Comparison Table */}
-      <Reveal delay={200}>
-        <div className="mt-10 sm:mt-14 overflow-hidden rounded-2xl sm:rounded-3xl border border-border/80 bg-surface/70 backdrop-blur-xl shadow-2xl relative">
-          
-          {/* Subtle Ambient Glow */}
-          <div className="absolute top-0 end-1/4 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Grid: 3 Cards on Top, 2 Cards on Bottom */}
+      <div className="mt-12 sm:mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+        {standardsData.items.map((item, idx) => {
+          const Icon = item.icon;
+          // First 3 cards take 2 columns on lg (3 across 6 cols = 3 cards)
+          // Last 2 cards take 3 columns on lg (2 across 6 cols = 2 cards centered)
+          const spanClass = idx < 3 ? "lg:col-span-2" : "lg:col-span-3";
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-start border-collapse min-w-[720px]">
-              <thead>
-                <tr className="border-b border-border/80 bg-surface-2/60">
-                  <th className="p-4 sm:p-5 text-start text-xs sm:text-sm font-bold text-muted-foreground w-[32%]">
-                    {matrixData.columns.criteria}
-                  </th>
-                  <th className="p-4 sm:p-5 text-center text-xs sm:text-sm font-semibold text-muted-foreground w-[22%]">
-                    {matrixData.columns.freelancer}
-                  </th>
-                  <th className="p-4 sm:p-5 text-center text-xs sm:text-sm font-semibold text-muted-foreground w-[22%]">
-                    {matrixData.columns.traditional}
-                  </th>
-                  <th className="p-4 sm:p-5 text-center text-xs sm:text-sm font-extrabold text-primary bg-primary/10 border-x border-primary/25 w-[24%] relative">
-                    <span className="inline-flex items-center gap-1.5 text-primary">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-accent" />
-                      <span>{matrixData.columns.devaura}</span>
+          return (
+            <Reveal key={idx} delay={idx * 80} className={spanClass}>
+              <SpotlightCard
+                spotlightColor="rgba(56, 189, 248, 0.12)"
+                className="card-pro h-full p-6 sm:p-7 flex flex-col justify-between border-border/80 hover:border-primary/40 transition-all duration-300 group relative overflow-hidden shadow-xl"
+              >
+                <div>
+                  {/* Top Badge & Icon */}
+                  <div className="flex items-center justify-between pb-4 border-b border-border/60">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full border ${item.accentBorder} ${item.accentBg} px-3 py-1 text-xs font-bold ${item.accentText}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{item.badge}</span>
                     </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/60 text-xs sm:text-sm">
-                {matrixData.rows.map((row, idx) => (
-                  <tr
-                    key={idx}
-                    className="hover:bg-surface-2/40 transition-colors duration-150"
-                  >
-                    {/* Feature & Description */}
-                    <td className="p-4 sm:p-5 text-start align-middle">
-                      <p className="font-bold text-foreground text-xs sm:text-sm">
-                        {row.feature[lang]}
-                      </p>
-                      <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
-                        {row.desc[lang]}
-                      </p>
-                    </td>
 
-                    {/* Freelancer */}
-                    <td className="p-4 sm:p-5 text-center align-middle bg-surface/40">
-                      <div className="inline-flex flex-col items-center gap-1">
-                        <XCircle className="h-4 w-4 text-rose-500/80 shrink-0" />
-                        <span className="text-[11px] sm:text-xs text-muted-foreground font-medium">
-                          {row.freelancer.text[lang]}
-                        </span>
-                      </div>
-                    </td>
+                    <span className="font-mono text-xs font-bold text-muted-foreground/60">
+                      0{idx + 1}
+                    </span>
+                  </div>
 
-                    {/* Traditional Agency */}
-                    <td className="p-4 sm:p-5 text-center align-middle bg-surface/40">
-                      <div className="inline-flex flex-col items-center gap-1">
-                        <AlertCircle className="h-4 w-4 text-amber-500/80 shrink-0" />
-                        <span className="text-[11px] sm:text-xs text-muted-foreground font-medium">
-                          {row.traditional.text[lang]}
-                        </span>
-                      </div>
-                    </td>
+                  {/* Title */}
+                  <h3 className="mt-5 text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {item.title[lang]}
+                  </h3>
 
-                    {/* DevAura Tech (Winner Column) */}
-                    <td className="p-4 sm:p-5 text-center align-middle bg-primary/5 border-x border-primary/20">
-                      <div className="inline-flex flex-col items-center gap-1">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500 dark:text-emerald-400 shrink-0" />
-                        <span className="text-[11px] sm:text-xs font-bold text-foreground">
-                          {row.devaura.text[lang]}
-                        </span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  {/* Primary Highlight Pill */}
+                  <div className="mt-3.5 inline-flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                    <span>{item.highlight[lang]}</span>
+                  </div>
 
-          {/* Bottom Summary Bar inside table */}
-          <div className="border-t border-border/80 bg-surface-2/80 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-            <span className="text-muted-foreground font-medium text-center sm:text-start">
+                  {/* Description */}
+                  <p className="mt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {item.desc[lang]}
+                  </p>
+                </div>
+
+                {/* Bottom Status Marker */}
+                <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                  <span>{lang === "ar" ? "معيار هندسي معتمد" : "Certified Standard"}</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 font-bold">✓ Active</span>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          );
+        })}
+      </div>
+
+      {/* Bottom Summary Bar */}
+      <Reveal delay={300}>
+        <div className="mt-8 rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 via-surface to-accent/10 p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl backdrop-blur-xl">
+          <div className="flex items-center gap-3 text-start">
+            <span className="text-xl sm:text-2xl shrink-0">💡</span>
+            <p className="text-xs sm:text-sm font-semibold text-foreground leading-relaxed">
               {lang === "ar"
-                ? "💡 نلتزم بمعايير هندسية صارمة تجعل استثمارك البرمجي آمناً 100% وقابلاً للتوسع لسنوات."
-                : "💡 We adhere to strict engineering standards ensuring your software investment is 100% secure and scalable for years."}
-            </span>
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 text-xs font-bold text-accent shrink-0">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>{lang === "ar" ? "كودك 100% ملكك" : "100% Code Ownership"}</span>
-            </div>
+                ? "نلتزم بمعايير هندسية صارمة تجعل استثمارك البرمجي آمناً 100% وقابلاً للتوسع لسنوات."
+                : "We adhere to strict engineering standards ensuring your software investment is 100% secure and scalable for years."}
+            </p>
           </div>
 
+          <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/15 px-4 py-2 text-xs font-bold text-accent shrink-0 shadow-sm">
+            <ShieldCheck className="h-4 w-4" />
+            <span>{lang === "ar" ? "كودك 100% ملكك" : "100% Code Ownership"}</span>
+          </div>
         </div>
       </Reveal>
     </div>
   );
 }
-
