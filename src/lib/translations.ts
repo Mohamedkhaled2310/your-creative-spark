@@ -324,7 +324,7 @@ export const translations = {
       title: "Free Technical Analysis - delivered within 24 hours",
       subtitle:
         "Not sure what it'll cost or how long it'll take? Tell us what you need. We'll analyze it, sign an NDA if required, and send you a clear technical plan - for free.",
-      ndaBadge: "🔒 NDA signed before we discuss any project details",
+      ndaBadge: "Signed mutual NDA before discussing project details",
       steps: [
         {
           num: "01",
@@ -791,7 +791,7 @@ export const translations = {
       title: "تحليل تقني مجاني - في 24 ساعة",
       subtitle:
         "مش عارف هيكلف كام أو يخلص إمتى؟ قولنا اللي محتاجه. هنحلله، هنوقّع NDA لو ضروري، وهنبعتلك خطة تقنية واضحة - مجاناً.",
-      ndaBadge: "🔒 بنوقّع NDA قبل ما نتكلم في أي تفاصيل",
+      ndaBadge: "توقيع اتفاقية NDA رسمية قبل مناقشة التفاصيل",
       steps: [
         {
           num: "01",

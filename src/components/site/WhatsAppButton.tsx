@@ -18,7 +18,7 @@ export function WhatsAppButton() {
   return (
     <aside
       aria-label={lang === "ar" ? "زر التواصل عبر واتساب" : "WhatsApp Chat"}
-      className={`fixed bottom-6 z-50 flex items-center gap-3 transition-all duration-300 ${dir === "rtl" ? "left-6 flex-row-reverse" : "right-6 flex-row"
+      className={`fixed bottom-6 z-50 hidden md:flex items-center gap-3 transition-all duration-300 ${dir === "rtl" ? "left-6 flex-row-reverse" : "right-6 flex-row"
         }`}
     >
       {/* Interactive Tooltip Badge */}

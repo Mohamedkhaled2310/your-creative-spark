@@ -57,14 +57,14 @@ export function ClientTrustMarquee() {
   return (
     <div className="relative overflow-hidden py-6 border-b border-border/50 bg-surface/20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 mb-3 text-center">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground flex items-center justify-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-          <span>
+        <div className="inline-flex items-center justify-center gap-1.5 text-center px-2">
+          <ShieldCheck className="h-3.5 w-3.5 text-accent shrink-0" />
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground text-center">
             {lang === "ar"
               ? "شركاء نجاح وثقوا بنا لبناء أنظمتهم وبواباتهم الرقمية"
-              : "Trusted By Growing Enterprises Across Saudi Arabia, Egypt, Kuwait & UAE"}
+              : "Trusted By Enterprises Across Saudi Arabia, Egypt, Kuwait & UAE"}
           </span>
-        </span>
+        </div>
       </div>
 
       {/* Infinite Horizontal Scrolling Track matching Tech Marquee */}

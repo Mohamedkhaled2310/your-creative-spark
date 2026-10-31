@@ -9,7 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-border/80 bg-surface/70 backdrop-blur-xl relative overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 sm:py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-24 md:py-12">
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-12 relative z-10">
           
           {/* Column 1: Brand & Tagline + NDA Shield (Full width on mobile, 4 cols on lg) */}

@@ -29,8 +29,8 @@ export function FreeConsultationSection({
       <div className="relative rounded-3xl border border-primary/20 bg-surface/80 p-8 sm:p-12 shadow-2xl backdrop-blur-xl">
         <div className="text-center max-w-3xl mx-auto">
           <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-400 backdrop-blur shadow-sm">
-              <ShieldCheck className="h-4 w-4" />
+            <span className="inline-flex items-center justify-center gap-2 rounded-xl sm:rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 backdrop-blur shadow-sm max-w-full text-center">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>{data.ndaBadge}</span>
             </span>
           </Reveal>
@@ -91,14 +91,17 @@ export function FreeConsultationSection({
             <button
               type="button"
               onClick={onOpenModal}
-              className={buttonClass("primary", "px-8 py-3 text-sm shadow-xl shadow-primary/20")}
+              className={buttonClass(
+                "primary",
+                "w-full sm:w-auto px-6 sm:px-8 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-primary/20 whitespace-nowrap"
+              )}
             >
-              <Sparkles className="h-4 w-4 me-2" />
+              <Sparkles className="h-4 w-4 shrink-0" />
               <span>{lang === "ar" ? "احجز استشارتك المجانية الآن" : "Book Free Consultation Now"}</span>
               {dir === "rtl" ? (
-                <ArrowLeft className="h-4 w-4 ms-2" />
+                <ArrowLeft className="h-4 w-4 shrink-0" />
               ) : (
-                <ArrowRight className="h-4 w-4 ms-2" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               )}
             </button>
           </div>

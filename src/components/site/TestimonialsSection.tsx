@@ -39,16 +39,16 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
 
         {/* Global 5-Star Rating Trust Badge */}
         <Reveal delay={40}>
-          <div className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 shadow-sm backdrop-blur-sm">
-            <div className="flex items-center gap-1 text-amber-500 dark:text-amber-400">
+          <div className="mt-3.5 inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl sm:rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 sm:px-4 py-1.5 shadow-sm backdrop-blur-sm max-w-full text-center">
+            <div className="flex items-center gap-1 text-amber-500 dark:text-amber-400 shrink-0">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 sm:h-4 sm:w-4 fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400 drop-shadow-sm" />
               ))}
             </div>
-            <span className="text-xs font-bold text-foreground">
+            <span className="text-xs font-bold text-foreground whitespace-nowrap">
               {lang === "ar"
-                ? "تقييم 5.0 من 5 نجوم (استناداً إلى +100 مشروع مسلم)"
-                : "Rated 5.0 / 5.0 Stars (Based on 100+ Delivered Projects)"}
+                ? "تقييم 5.0 نجوم (+100 مشروع ناجح)"
+                : "Rated 5.0 / 5.0 Stars (100+ Shipped Projects)"}
             </span>
           </div>
         </Reveal>
