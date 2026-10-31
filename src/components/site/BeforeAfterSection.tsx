@@ -307,7 +307,7 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
                 <XCircle className="h-3.5 w-3.5" />
                 <span>{currentCat.before.badge[lang]}</span>
               </span>
-              <span className="text-[11px] font-mono font-semibold text-rose-400/80 shrink-0 whitespace-nowrap">
+              <span className="text-[11px] font-mono font-semibold text-rose-400/80">
                 {lang === "ar" ? "فوضى وأخطاء بشرية" : "High Bottlenecks & Risk"}
               </span>
             </div>
