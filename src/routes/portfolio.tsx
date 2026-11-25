@@ -6,6 +6,7 @@ import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { ConsultationModal } from "@/components/site/ConsultationModal";
+import { PortfolioDemoRequestSection } from "@/components/site/PortfolioDemoRequestSection";
 import { useApp } from "@/lib/app-context";
 import { SEO_KEYWORDS } from "@/lib/translations";
 import {
@@ -220,14 +221,13 @@ export function PortfolioPage() {
             {/* Quick Action Buttons */}
             <Reveal delay={260}>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setConsultModalOpen(true)}
+                <a
+                  href="#demo-request"
                   className={buttonClass("primary", "px-6 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-primary/20")}
                 >
                   <Sparkles className="h-4 w-4 me-2" />
-                  <span>{lang === "ar" ? "احجز استشارة لمشروعك مجاناً" : "Book Free Project Consultation"}</span>
-                </button>
+                  <span>{lang === "ar" ? "اطلب ديمو لمشروعك (خلال 24 ساعة)" : "Request 24h Project Demo"}</span>
+                </a>
 
                 <a
                   href="https://wa.me/201062437507?text=مرحباً%20ديف%20أورا،%20اطلعت%20على%20سابقة%20أعمالكم%20وأرغب%20في%20مناقشة%20مشروع%20برمجي"
@@ -663,49 +663,8 @@ export function PortfolioPage() {
           </div>
         </Section>
 
-        {/* SECTION 4: HIGH-CONVERSION CTA PANEL */}
-        <Section className="pb-16 sm:pb-20">
-          <Reveal>
-            <div className="cta-panel card-pro relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16 text-center">
-              <div className="grid-lines grid-pan pointer-events-none absolute inset-0 opacity-40" />
-              <div className="relative mx-auto max-w-2xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-semibold text-accent">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>{lang === "ar" ? "جاهز لتحويل فكرتك لنظام برمجي حقيقي؟" : "Ready to Build Your Custom Software?"}</span>
-                </span>
-
-                <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl lg:text-4xl text-foreground">
-                  {lang === "ar"
-                    ? "احصل على استشارة تقنية مجانية وخطة عمل لنظامك"
-                    : "Get a Free Technical Consultation & Delivery Roadmap"}
-                </h2>
-
-                <p className="mx-auto mt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
-                  {lang === "ar"
-                    ? "احجز جلسة نقاش 30 دقيقة مع فريقنا الهندسي. سنراجع متطلباتك، نقترح البنية المثالية، ونزودك بعرض فني ومالي واضح بدون أي التزام."
-                    : "Schedule a 30-minute discovery session with our engineering team. We'll analyze your requirements, propose the optimal stack, and provide a clear timeline."}
-                </p>
-
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                  <Link to="/contact" className={buttonClass("primary", "px-8 py-3.5 text-xs sm:text-sm font-bold")}>
-                    <span>{lang === "ar" ? "طلب عرض سعر واستشارة" : "Request Quote & Consultation"}</span>
-                    {dir === "rtl" ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-                  </Link>
-
-                  <a
-                    href="https://wa.me/201062437507?text=مرحباً%20ديف%20أورا،%20أريد%20استشارة%20بخصوص%20تطوير%20نظام%20جديد"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-400 hover:bg-emerald-500/20 transition-all"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    <span>{lang === "ar" ? "محادثة فورية على واتساب" : "Instant WhatsApp Chat"}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Section>
+        {/* SECTION 4: 24-HOUR DEMO REQUEST FORM */}
+        <PortfolioDemoRequestSection />
       </main>
 
       <SiteFooter />
