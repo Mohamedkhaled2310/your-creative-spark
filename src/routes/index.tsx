@@ -64,7 +64,7 @@ export function Home() {
     <div className="min-h-screen pb-14 md:pb-0">
       <SiteHeader />
 
-      <main className="pt-32 md:pt-28">
+      <main className="pt-28 md:pt-24">
         {/* Hero Section */}
         <section className="relative isolate overflow-hidden px-4 pt-8 pb-14 sm:px-6 md:pt-12 md:pb-20">
           {/* Ambient Glows & Grid */}
@@ -96,22 +96,22 @@ export function Home() {
                   </span>
                 </div>
 
-                <h1 className="hero-rise mt-6 font-display text-[2.15rem] font-bold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-[3.6rem] rtl:text-[2rem] rtl:leading-[1.45] rtl:tracking-normal rtl:sm:text-[2.75rem] rtl:lg:text-[3.05rem]">
+                <h1 className="hero-rise mt-2 font-display text-[2rem] font-bold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-[3.1rem] rtl:text-[2rem] rtl:leading-[1.45] rtl:tracking-normal rtl:sm:text-[2.75rem] rtl:lg:text-[3.05rem]">
                   <span className="block text-foreground">{t.hero.titleLine1}</span>
-                  <span className="mt-1 block bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text pb-1 text-transparent rtl:bg-gradient-to-l">
+                  <span className=" block bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text text-transparent rtl:bg-gradient-to-l">
                     {t.hero.titleLine2}
                   </span>
                 </h1>
 
                 <p
-                  className="hero-in mt-6 max-w-xl mx-auto lg:mx-0 text-base leading-[1.85] text-muted-foreground md:text-lg"
+                  className="hero-in mt-2 max-w-xl mx-auto lg:mx-0 text-base leading-[1.2] text-muted-foreground md:text-md"
                   style={{ animationDelay: "120ms" }}
                 >
                   {t.hero.description}
                 </p>
 
                 <div
-                  className="hero-in mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
+                  className="hero-in mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
                   style={{ animationDelay: "200ms" }}
                 >
                   <Magnetic>

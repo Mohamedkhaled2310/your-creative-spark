@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, ogImagePath, type PagePath } from "@/lib/seo";
 import { initialLiveProductionProjects, initialPortfolioProjects } from "@/lib/site-content";
 import { HERO_IMAGES, ABOUT_IMAGES, SERVICES_IMAGES } from "@/lib/dynamic-images";
 import { translations } from "@/lib/translations";
@@ -23,22 +23,42 @@ const avatars = [
   .map((i) => i.avatar)
   .filter(Boolean);
 
+// Per-page share cards (both languages), see pageOgImage() in lib/seo.ts.
+const og = (path: PagePath) => [ogImagePath(path, "ar"), ogImagePath(path, "en")];
+
 const PAGES: { path: string; changefreq: string; priority: string; images: string[] }[] = [
   {
     path: "/",
     changefreq: "weekly",
     priority: "1.0",
-    images: ["/logo.png", "/og-image.png", ...themed(HERO_IMAGES), ...showcase, ...avatars],
+    images: [
+      "/logo.png",
+      "/og-image.png",
+      ...og("/"),
+      ...themed(HERO_IMAGES),
+      ...showcase,
+      ...avatars,
+    ],
   },
-  { path: "/portfolio", changefreq: "weekly", priority: "0.9", images: live },
+  {
+    path: "/portfolio",
+    changefreq: "weekly",
+    priority: "0.9",
+    images: [...og("/portfolio"), ...live],
+  },
   {
     path: "/services",
     changefreq: "monthly",
     priority: "0.9",
-    images: [...themed(SERVICES_IMAGES), ...showcase],
+    images: [...og("/services"), ...themed(SERVICES_IMAGES), ...showcase],
   },
-  { path: "/about", changefreq: "monthly", priority: "0.8", images: themed(ABOUT_IMAGES) },
-  { path: "/contact", changefreq: "monthly", priority: "0.8", images: [] },
+  {
+    path: "/about",
+    changefreq: "monthly",
+    priority: "0.8",
+    images: [...og("/about"), ...themed(ABOUT_IMAGES)],
+  },
+  { path: "/contact", changefreq: "monthly", priority: "0.8", images: og("/contact") },
 ];
 
 const esc = (s: string) =>

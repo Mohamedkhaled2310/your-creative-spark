@@ -9,7 +9,7 @@ export const SITE_URL = "https://devaura.tech";
 export const SITE_NAME = "DevAura Tech";
 
 /** Social share image (white background, 1200x630). Bump `v` whenever the file changes. */
-export const OG_IMAGE = `${SITE_URL}/og-image.png?v=white-2`;
+export const OG_IMAGE = `${SITE_URL}/og-image.png?v=3`;
 export const OG_IMAGE_ALT = "DevAura Tech (ديڤ أورا تك) - Software House: Web, Mobile, AI & ERP";
 
 export const absoluteUrl = (path: string) =>
@@ -19,6 +19,26 @@ export type PagePath = "/" | "/services" | "/portfolio" | "/about" | "/contact";
 export const PAGE_PATHS: PagePath[] = ["/", "/services", "/portfolio", "/about", "/contact"];
 
 const OG_LOCALE: Record<Language, string> = { ar: "ar_AR", en: "en_US" };
+const SITE_NAME_LOCAL: Record<Language, string> = {
+  ar: "ديڤ أورا تك | DevAura Tech",
+  en: "DevAura Tech",
+};
+
+/** Descriptive file names in /public/og help Google Images understand the share cards. */
+export const OG_SLUG: Record<PagePath, string> = {
+  "/": "devaura-tech-software-company",
+  "/services": "devaura-tech-software-services",
+  "/portfolio": "devaura-tech-portfolio",
+  "/about": "about-devaura-tech",
+  "/contact": "contact-devaura-tech",
+};
+
+/** Site-relative path of a page's share card (1200x630 JPEG), e.g. /og/devaura-tech-portfolio-en.jpg */
+export const ogImagePath = (path: PagePath, lang: Language) => `/og/${OG_SLUG[path]}-${lang}.jpg`;
+
+/** Absolute URL of the share card used by Google, WhatsApp, Facebook, LinkedIn, X... */
+export const pageOgImage = (path: PagePath, lang: Language) =>
+  `${SITE_URL}${ogImagePath(path, lang)}`;
 
 /** hreflang alternates for a page (Arabic is the default / x-default). */
 export function alternateLinks(path: string) {
@@ -70,7 +90,7 @@ export function pageHead({
   const url = absoluteUrl(localizePath(path, lang));
   const img = image ? absoluteUrl(image) : OG_IMAGE;
   const alt = imageAlt ?? OG_IMAGE_ALT;
-  const isBrandImage = img === OG_IMAGE;
+  const imgType = /\.jpe?g(\?|$)/.test(img) ? "image/jpeg" : "image/png";
 
   const crumbs: JsonLd[] = [
     {
@@ -99,8 +119,27 @@ export function pageHead({
       inLanguage: lang,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#organization` },
-      primaryImageOfPage: { "@type": "ImageObject", url: img, caption: alt },
+      image: { "@id": `${url}#primaryimage` },
+      primaryImageOfPage: { "@id": `${url}#primaryimage` },
       breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      // Full image metadata so the share card is eligible for Google Images.
+      "@type": "ImageObject",
+      "@id": `${url}#primaryimage`,
+      url: img,
+      contentUrl: img,
+      width: 1200,
+      height: 630,
+      name: ogTitle ?? title,
+      caption: alt,
+      description: ogDescription ?? description,
+      inLanguage: lang,
+      representativeOfPage: true,
+      creditText: SITE_NAME,
+      copyrightNotice: `© ${SITE_NAME}`,
+      creator: { "@id": `${SITE_URL}/#organization` },
+      copyrightHolder: { "@id": `${SITE_URL}/#organization` },
     },
     { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: crumbs },
     ...jsonLd,
@@ -114,18 +153,16 @@ export function pageHead({
       { property: "og:title", content: ogTitle ?? title },
       { property: "og:description", content: ogDescription ?? description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: SITE_NAME_LOCAL[lang] },
       { property: "og:url", content: url },
       { property: "og:locale", content: OG_LOCALE[lang] },
       { property: "og:locale:alternate", content: OG_LOCALE[lang === "ar" ? "en" : "ar"] },
       { property: "og:image", content: img },
       { property: "og:image:secure_url", content: img },
-      ...(isBrandImage
-        ? [
-            { property: "og:image:width", content: "1200" },
-            { property: "og:image:height", content: "630" },
-            { property: "og:image:type", content: "image/png" },
-          ]
-        : []),
+      // All share images are 1200x630 so previews render immediately at full size.
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:type", content: imgType },
       { property: "og:image:alt", content: alt },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: ogTitle ?? title },

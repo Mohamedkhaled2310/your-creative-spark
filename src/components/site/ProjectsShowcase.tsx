@@ -20,7 +20,10 @@ import {
   MessageSquare,
 } from "lucide-react";
 
-import { initialPortfolioProjects, type VisualProjectItem as ProjectItem } from "@/lib/site-content";
+import {
+  initialPortfolioProjects,
+  type VisualProjectItem as ProjectItem,
+} from "@/lib/site-content";
 import { BorderBeam } from "./BorderBeam";
 
 export type { ProjectItem };
@@ -48,7 +51,10 @@ export function ProjectsShowcase({
       ? portfolioProjects
       : portfolioProjects.filter((p) => p.category === activeCategory);
 
-  const categories: Array<{ id: "all" | "ai" | "web" | "systems"; label: { en: string; ar: string } }> = [
+  const categories: Array<{
+    id: "all" | "ai" | "web" | "systems";
+    label: { en: string; ar: string };
+  }> = [
     { id: "all", label: { en: "All Projects", ar: "كافة المشاريع" } },
     { id: "ai", label: { en: "AI & Innovation", ar: "حلول الذكاء الاصطناعي" } },
     { id: "systems", label: { en: "Custom ERP & Systems", ar: "أنظمة الأعمال و ERP" } },
@@ -61,9 +67,7 @@ export function ProjectsShowcase({
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) =>
-      prev === 0 ? filteredProjects.length - 1 : prev - 1
-    );
+    setCurrentIndex((prev) => (prev === 0 ? filteredProjects.length - 1 : prev - 1));
   };
 
   // Reset current index when category changes
@@ -84,7 +88,8 @@ export function ProjectsShowcase({
     };
   }, [isAutoPlay, filteredProjects.length]);
 
-  const currentProject = filteredProjects[currentIndex] || filteredProjects[0] || portfolioProjects[0];
+  const currentProject =
+    filteredProjects[currentIndex] || filteredProjects[0] || portfolioProjects[0];
 
   if (!currentProject) return null;
 
@@ -115,8 +120,6 @@ export function ProjectsShowcase({
         </div>
       ) : null}
 
-
-
       {/* Main Interactive Showcase Carousel Card */}
       <Reveal delay={200}>
         <div
@@ -125,7 +128,7 @@ export function ProjectsShowcase({
           onMouseLeave={() => setIsAutoPlay(true)}
         >
           <BorderBeam duration={14} />
-          <div className="grid gap-0 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-0 lg:grid-cols-12">
             {/* Left/Main Column: 3D Device & Laptop Window Mockup Container */}
             <div className="group relative isolate overflow-hidden p-2.5 sm:p-6 lg:order-2 lg:col-span-7 flex flex-col justify-center min-h-0 lg:min-h-[460px]">
               {/* Panel backdrop: grid + soft blue glow (matches the site backdrop) */}
@@ -160,7 +163,10 @@ export function ProjectsShowcase({
                 </div>
 
                 {/* Screenshot Image Container */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2 cursor-pointer" onClick={() => setSelectedImage(currentProject)}>
+                <div
+                  className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2 cursor-pointer"
+                  onClick={() => setSelectedImage(currentProject)}
+                >
                   <img
                     key={currentProject.id}
                     src={currentProject.image}
@@ -175,7 +181,11 @@ export function ProjectsShowcase({
                   <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
                     <span className="inline-flex items-center gap-2 rounded-full bg-surface/90 px-4 py-2 text-xs font-semibold text-foreground backdrop-blur shadow-xl">
                       <Eye className="h-4 w-4 text-accent" />
-                      <span>{lang === "ar" ? "اضغط للتكبير والمناظرة الكاملة" : "Click to view full preview"}</span>
+                      <span>
+                        {lang === "ar"
+                          ? "اضغط للتكبير والمناظرة الكاملة"
+                          : "Click to view full preview"}
+                      </span>
                     </span>
                   </div>
                 </div>
@@ -183,7 +193,7 @@ export function ProjectsShowcase({
             </div>
 
             {/* Right Column: Clean Visual Hierarchy & Actions */}
-            <div className="flex flex-col justify-between p-4 sm:p-8 lg:order-1 lg:col-span-5 lg:p-8 border-t border-border lg:border-t-0 lg:border-e">
+            <div className="flex min-w-0 flex-col justify-between p-4 sm:p-8 lg:order-1 lg:col-span-5 lg:p-8 border-t border-border lg:border-t-0 lg:border-e">
               <div key={currentProject.id} className="slide-fade">
                 {/* 1. Single Top Category Badge */}
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-accent">
@@ -192,17 +202,17 @@ export function ProjectsShowcase({
                 </span>
 
                 {/* 2. Main Title (H3) */}
-                <h3 className="mt-2 sm:mt-3 text-lg font-bold text-foreground sm:text-3xl leading-snug">
+                <h3 className="mt-2 sm:mt-3 line-clamp-1 text-lg font-bold text-foreground sm:text-3xl leading-snug">
                   {currentProject.title[lang]}
                 </h3>
 
                 {/* 3. Subtitle / Tagline */}
-                <p className="mt-1 sm:mt-2 text-[11px] sm:text-xs font-semibold text-primary">
+                <p className="mt-1 sm:mt-2 line-clamp-1 text-[11px] sm:text-xs font-semibold text-primary">
                   {currentProject.subtitle[lang]}
                 </p>
 
                 {/* 4. Short Description */}
-                <p className="mt-2 sm:mt-4 text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3 sm:line-clamp-none">
+                <p className="mt-2 sm:mt-4 line-clamp-2 min-h-[2lh] text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   {currentProject.description[lang]}
                 </p>
 
@@ -225,14 +235,17 @@ export function ProjectsShowcase({
                     {currentProject.impactMetric && (
                       <div className="text-[9px] sm:text-[10px] font-medium text-emerald-600 dark:text-emerald-400/90 flex items-center gap-1 mb-2">
                         <Zap className="h-2.5 w-2.5 shrink-0" />
-                        <span>{currentProject.impactMetric.label[lang]}</span>
+                        <span className="truncate">{currentProject.impactMetric.label[lang]}</span>
                       </div>
                     )}
                     <div className="space-y-1 sm:space-y-1.5">
                       {currentProject.benefits[lang].slice(0, 2).map((b, i) => (
-                        <div key={i} className="flex items-start gap-1.5 text-[10px] sm:text-xs text-foreground/90 leading-tight">
+                        <div
+                          key={i}
+                          className="flex items-start gap-1.5 text-[10px] sm:text-xs text-foreground/90 leading-tight"
+                        >
                           <CheckCircle2 className="h-3 w-3 text-emerald-400 shrink-0 mt-0.5" />
-                          <span className="line-clamp-2">{b}</span>
+                          <span className="line-clamp-1">{b}</span>
                         </div>
                       ))}
                     </div>
@@ -240,11 +253,11 @@ export function ProjectsShowcase({
                 )}
 
                 {/* 5. Tech Stack Badges */}
-                <div className="mt-3 sm:mt-6 flex flex-wrap gap-1 sm:gap-1.5">
-                  {currentProject.tags.map((tag) => (
+                <div className="mt-3 sm:mt-6 flex flex-nowrap gap-1 sm:gap-1.5 overflow-hidden">
+                  {currentProject.tags.slice(0, 4).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-border/70 bg-surface-2/50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-muted-foreground font-medium"
+                      className="shrink-0 whitespace-nowrap rounded-full border border-border/70 bg-surface-2/50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-muted-foreground font-medium"
                     >
                       {tag}
                     </span>
@@ -323,8 +336,6 @@ export function ProjectsShowcase({
         </div>
       </Reveal>
 
-
-
       {/* Lightbox Modal */}
       {selectedImage ? (
         <div
@@ -354,12 +365,8 @@ export function ProjectsShowcase({
             </div>
             <div className="p-4 border-t border-border bg-surface/90 flex items-center justify-between">
               <div>
-                <h4 className="text-base font-bold text-foreground">
-                  {selectedImage.title[lang]}
-                </h4>
-                <p className="text-xs text-muted-foreground">
-                  {selectedImage.subtitle[lang]}
-                </p>
+                <h4 className="text-base font-bold text-foreground">{selectedImage.title[lang]}</h4>
+                <p className="text-xs text-muted-foreground">{selectedImage.subtitle[lang]}</p>
               </div>
               <div className="flex gap-2">
                 {selectedImage.tags.map((t) => (
@@ -402,7 +409,11 @@ export function ProjectsShowcase({
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
                 <TrendingUp className="h-3.5 w-3.5" />
-                <span>{lang === "ar" ? "دراسة الفوائد والأثر التشغيلي" : "Verified ROI & Impact Dossier"}</span>
+                <span>
+                  {lang === "ar"
+                    ? "دراسة الفوائد والأثر التشغيلي"
+                    : "Verified ROI & Impact Dossier"}
+                </span>
               </span>
               <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-foreground">
                 {selectedRoiItem.categoryLabel[lang]}
@@ -421,7 +432,9 @@ export function ProjectsShowcase({
               <div className="mt-5 rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-500/20 via-emerald-500/10 to-transparent p-4 sm:p-5 flex items-center justify-between gap-4 shadow-lg">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                    {lang === "ar" ? "مؤشر النتيجة الرئيسي (Key Impact Metric)" : "Key Impact Metric"}
+                    {lang === "ar"
+                      ? "مؤشر النتيجة الرئيسي (Key Impact Metric)"
+                      : "Key Impact Metric"}
                   </span>
                   <div className="mt-1 text-sm sm:text-base font-semibold text-foreground">
                     {selectedRoiItem.impactMetric.label[lang]}
@@ -445,7 +458,11 @@ export function ProjectsShowcase({
               <div className="mt-5">
                 <h4 className="text-sm font-bold text-foreground uppercase tracking-wide flex items-center gap-2 border-b border-border/70 pb-2">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  <span>{lang === "ar" ? "الفوائد والقيمة المضافة التي حققها النظام:" : "Business Benefits & Value Delivered:"}</span>
+                  <span>
+                    {lang === "ar"
+                      ? "الفوائد والقيمة المضافة التي حققها النظام:"
+                      : "Business Benefits & Value Delivered:"}
+                  </span>
                 </h4>
                 <div className="mt-3 space-y-2">
                   {selectedRoiItem.benefits[lang].map((b, i) => (
@@ -481,14 +498,18 @@ export function ProjectsShowcase({
                 href={`https://wa.me/201062437507?text=${encodeURIComponent(
                   lang === "ar"
                     ? `مرحباً ديڤ أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
-                    : `Hello DevAura, I reviewed the project (${selectedRoiItem.title.en}) and the benefits delivered, and I would like to consult on a similar solution.`
+                    : `Hello DevAura, I reviewed the project (${selectedRoiItem.title.en}) and the benefits delivered, and I would like to consult on a similar solution.`,
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-colors"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
-                <span>{lang === "ar" ? "طلب نظام مماثل مع نفس الفوائد" : "Request System With Similar Benefits"}</span>
+                <span>
+                  {lang === "ar"
+                    ? "طلب نظام مماثل مع نفس الفوائد"
+                    : "Request System With Similar Benefits"}
+                </span>
               </a>
 
               <button

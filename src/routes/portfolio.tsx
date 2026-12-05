@@ -357,62 +357,28 @@ export function PortfolioPage() {
                         </p>
 
                         {/* Description */}
-                        <p className="mt-3 text-xs text-muted-foreground/90 leading-relaxed">
+                        <p className="mt-3 text-xs text-muted-foreground/90 leading-relaxed line-clamp-2">
                           {item.description[lang]}
                         </p>
 
-                        {/* NEW: Dedicated Business Benefits & ROI Block */}
-                        {item.benefits && item.benefits[lang]?.length > 0 && (
-                          <div className="mt-4 rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/10 via-surface-2/70 to-emerald-950/10 p-3.5 shadow-sm">
-                            <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 pb-2">
-                              <div className="flex items-center gap-1.5 text-emerald-400">
-                                <TrendingUp className="h-3.5 w-3.5 shrink-0" />
-                                <span className="text-[11px] font-bold uppercase tracking-wider">
-                                  {lang === "ar" ? "الفوائد والأثر التشغيلي" : "Verified Impact & Benefits"}
-                                </span>
-                              </div>
-
-                              {item.impactMetric && (
-                                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
-                                  <span>{item.impactMetric.value[lang]}</span>
-                                </span>
-                              )}
+                        {/* Compact Impact Highlight */}
+                        {item.impactMetric && (
+                          <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2">
+                            <div className="flex items-center gap-1.5 min-w-0 text-emerald-400">
+                              <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+                              <span className="text-[11px] font-semibold truncate">
+                                {item.impactMetric.label[lang]}
+                              </span>
                             </div>
-
-                            {item.impactMetric && (
-                              <div className="mt-2 text-[10px] font-semibold text-emerald-400/90 flex items-center gap-1">
-                                <Zap className="h-2.5 w-2.5 shrink-0" />
-                                <span>{item.impactMetric.label[lang]}</span>
-                              </div>
-                            )}
-
-                            <div className="mt-2.5 space-y-1.5">
-                              {item.benefits[lang].map((b, i) => (
-                                <div key={i} className="flex items-start gap-1.5 text-[11px] text-foreground/90 leading-snug">
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                                  <span>{b}</span>
-                                </div>
-                              ))}
-                            </div>
+                            <span className="shrink-0 rounded-md bg-emerald-500/20 border border-emerald-500/35 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
+                              {item.impactMetric.value[lang]}
+                            </span>
                           </div>
                         )}
 
-                        {/* Key Features */}
-                        <div className="mt-4 space-y-1.5 border-t border-border/50 pt-3">
-                          <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider mb-1">
-                            {lang === "ar" ? "المميزات الفنية والتقنية:" : "Technical Capabilities:"}
-                          </div>
-                          {item.features[lang].map((f, i) => (
-                            <div key={i} className="flex items-center gap-1.5 text-[11px] text-foreground/80">
-                              <span className="h-1.5 w-1.5 rounded-full bg-primary/60 shrink-0" />
-                              <span className="truncate">{f}</span>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Tech Badges */}
-                        <div className="mt-4 flex flex-wrap gap-1">
-                          {item.tags.map((t) => (
+                        {/* Tech Badges (compact) */}
+                        <div className="mt-3.5 flex flex-wrap gap-1">
+                          {item.tags.slice(0, 4).map((t) => (
                             <span
                               key={t}
                               className="rounded-md border border-border/70 bg-surface-2 px-2 py-0.5 text-[10px] font-mono text-muted-foreground"
@@ -420,6 +386,11 @@ export function PortfolioPage() {
                               {t}
                             </span>
                           ))}
+                          {item.tags.length > 4 && (
+                            <span className="rounded-md border border-border/70 bg-surface-2 px-2 py-0.5 text-[10px] font-mono text-muted-foreground">
+                              +{item.tags.length - 4}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -433,7 +404,7 @@ export function PortfolioPage() {
                           className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25 hover:border-emerald-500/50 transition-all duration-200"
                         >
                           <TrendingUp className="h-3.5 w-3.5 shrink-0" />
-                          <span>{lang === "ar" ? "دراسة الفوائد" : "ROI Dossier"}</span>
+                          <span>{lang === "ar" ? "عرض المزيد" : "View Details"}</span>
                         </button>
 
                         <a

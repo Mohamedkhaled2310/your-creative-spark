@@ -8,10 +8,9 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppProvider } from "../lib/app-context";
 import { SEO_KEYWORDS } from "../lib/translations";
 import { OG_IMAGE, OG_IMAGE_ALT } from "../lib/seo";
@@ -45,9 +44,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: any; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -110,8 +106,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "robots",
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
-      { property: "og:site_name", content: "DevAura" },
-      { property: "og:title", content: "DevAura (ديڤ أورا) | شركة برمجيات وتطوير تطبيقات وحلول رقمية" },
+      { property: "og:site_name", content: "DevAura Tech" },
+      {
+        property: "og:title",
+        content: "DevAura (ديڤ أورا) | شركة برمجيات وتطوير تطبيقات وحلول رقمية",
+      },
       {
         property: "og:description",
         content:
@@ -198,11 +197,17 @@ function RootShell({ children }: { children: ReactNode }) {
                   "شركة برمجيات ديڤ أورا",
                 ],
                 url: "https://devaura.tech",
-                logo: { "@type": "ImageObject", url: "https://devaura.tech/logo.png", width: 512, height: 512 },
+                logo: {
+                  "@type": "ImageObject",
+                  url: "https://devaura.tech/logo.png",
+                  width: 512,
+                  height: 512,
+                },
                 image: OG_IMAGE,
                 description:
                   "DevAura (ديڤ أورا) - Leading Software House specializing in custom web applications, mobile apps (iOS & Android), custom ERP/CRM systems, and AI automation. بيت برمجيات وشركة تطوير برمجيات متكاملة.",
-                slogan: "DevAura · Software Built for Real Business Problems | برمجيات مخصصة لمشاكل عمل حقيقية",
+                slogan:
+                  "DevAura · Software Built for Real Business Problems | برمجيات مخصصة لمشاكل عمل حقيقية",
                 foundingDate: "2024",
                 areaServed: [
                   { "@type": "Country", name: "Egypt" },
@@ -265,14 +270,54 @@ function RootShell({ children }: { children: ReactNode }) {
                   "@type": "OfferCatalog",
                   name: "DevAura Software Services",
                   itemListElement: [
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Application Development", description: "Custom web apps using React, Next.js, Node.js" } },
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development", description: "iOS & Android apps using Flutter & React Native" } },
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom ERP & Business Systems", description: "Tailored ERP, CRM, and business automation software" } },
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI-Powered Solutions", description: "AI agents, LLM integration, and intelligent automation" } },
-                    { "@type": "Offer", itemOffered: { "@type": "Service", name: "API & System Integration", description: "REST APIs, payment gateways, and third-party integrations" } },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Web Application Development",
+                        description: "Custom web apps using React, Next.js, Node.js",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Mobile App Development",
+                        description: "iOS & Android apps using Flutter & React Native",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "Custom ERP & Business Systems",
+                        description: "Tailored ERP, CRM, and business automation software",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "AI-Powered Solutions",
+                        description: "AI agents, LLM integration, and intelligent automation",
+                      },
+                    },
+                    {
+                      "@type": "Offer",
+                      itemOffered: {
+                        "@type": "Service",
+                        name: "API & System Integration",
+                        description: "REST APIs, payment gateways, and third-party integrations",
+                      },
+                    },
                   ],
                 },
-                aggregateRating: { "@type": "AggregateRating", ratingValue: "5", reviewCount: "100", bestRating: "5" },
+                aggregateRating: {
+                  "@type": "AggregateRating",
+                  ratingValue: "5",
+                  reviewCount: "100",
+                  bestRating: "5",
+                },
               },
               {
                 "@context": "https://schema.org",
@@ -282,7 +327,8 @@ function RootShell({ children }: { children: ReactNode }) {
                 publisher: { "@id": "https://devaura.tech/#organization" },
                 alternateName: ["DevAura Tech", "ديڤ أورا", "ديف أورا", "devaura", "devaura.tech"],
                 url: "https://devaura.tech",
-                description: "DevAura (ديڤ أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",
+                description:
+                  "DevAura (ديڤ أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",
                 inLanguage: ["ar", "en"],
               },
               {
@@ -294,34 +340,34 @@ function RootShell({ children }: { children: ReactNode }) {
                     name: "ما هي شركة DevAura (ديڤ أورا)؟",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      "text": "DevAura (ديڤ أورا) هي شركة برمجيات و Software House متكامل متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM السحابية، وحلول الذكاء الاصطناعي مع تسليم كامل لملكية الكود بنسبة 100%."
-                    }
+                      text: "DevAura (ديڤ أورا) هي شركة برمجيات و Software House متكامل متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM السحابية، وحلول الذكاء الاصطناعي مع تسليم كامل لملكية الكود بنسبة 100%.",
+                    },
                   },
                   {
                     "@type": "Question",
                     name: "ما هي الخدمات التي تقدمها ديڤ أورا (DevAura)؟",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      "text": "تقدم DevAura خدمات تطوير تطبيقات الويب والموبايل، تصميم وتطوير أنظمة ERP السحابية المخصصة، أتمتة العمليات ودمج الذكاء الاصطناعي، والربط البرمجي APIs للشركات في مصر والسعودية والإمارات."
-                    }
+                      text: "تقدم DevAura خدمات تطوير تطبيقات الويب والموبايل، تصميم وتطوير أنظمة ERP السحابية المخصصة، أتمتة العمليات ودمج الذكاء الاصطناعي، والربط البرمجي APIs للشركات في مصر والسعودية والإمارات.",
+                    },
                   },
                   {
                     "@type": "Question",
                     name: "هل الكود المصدري يكون ملكاً للعميل بعد التسليم في DevAura؟",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      "text": "نعم، يحصل العميل في DevAura على ملكية فكرية ومصدرية كاملة 100% للكود وقواعد البيانات وحسابات الاستضافة بدون أي قيود أو اشتراكات إجبارية (Zero Vendor Lock-in)."
-                    }
+                      text: "نعم، يحصل العميل في DevAura على ملكية فكرية ومصدرية كاملة 100% للكود وقواعد البيانات وحسابات الاستضافة بدون أي قيود أو اشتراكات إجبارية (Zero Vendor Lock-in).",
+                    },
                   },
                   {
                     "@type": "Question",
                     name: "كيف يمكن التواصل مع فريق DevAura لطلب استشارة برمجية؟",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      "text": "يمكن التواصل مباشرة مع مهندسي DevAura عبر الواتساب على الرقم +201062437507 أو حجز جلسة استكشاف تقنية مجانية خلال 24 ساعة عبر الموقع الرسمي https://devaura.tech."
-                    }
-                  }
-                ]
+                      text: "يمكن التواصل مباشرة مع مهندسي DevAura عبر الواتساب على الرقم +201062437507 أو حجز جلسة استكشاف تقنية مجانية خلال 24 ساعة عبر الموقع الرسمي https://devaura.tech.",
+                    },
+                  },
+                ],
               },
             ]),
           }}

@@ -138,12 +138,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "acceda",
     title: {
-      en: "ACCEDA - AI Emotion Analysis",
+      en: "ACCEDA AI Platform",
       ar: "نظام ACCEDA",
     },
     subtitle: {
-      en: "AI Computer Vision & Drawing Emotion Classifier",
-      ar: "نظام ويب ذكي يصنّف مشاعر الأطفال عبر تحليل الرسومات",
+      en: "AI emotion analysis of kids' drawings",
+      ar: "تحليل مشاعر الأطفال من رسوماتهم",
     },
     category: "ai",
     categoryLabel: {
@@ -153,8 +153,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/acceda-ai.webp",
     tags: ["Python", "FastAPI", "React", "PyTorch", "Computer Vision"],
     description: {
-      en: "An innovative AI-powered web platform that analyzes children's drawings to classify emotional indicators for early psychological and emotional support.",
-      ar: "منصة ويب متطورة مدعومة بالذكاء الاصطناعي لتحليل رسومات الأطفال بدقة وتصنيف المؤشرات العاطفية لتقديم الدعم النفسي المبكر.",
+      en: "An AI platform that analyzes children's drawings and extracts emotional indicators to support early diagnosis.",
+      ar: "منصة ذكاء اصطناعي تحلل رسومات الأطفال وتستخرج مؤشراتهم العاطفية لدعم التشخيص النفسي المبكر.",
     },
     impactMetric: {
       value: {
@@ -162,19 +162,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "Early Detection",
       },
       label: {
-        ar: "دقة استخراج المؤشرات العاطفية للطفل",
-        en: "Early Psychological Indicators Extraction",
+        en: "Accurate emotional indicators",
+        ar: "دقة استخراج المؤشرات العاطفية",
       },
     },
     benefits: {
       ar: [
-        "تحليل علمي فوري لرسومات الأطفال لمساعدة الأخصائيين النفسيين في التشخيص المبكر",
-        "استخراج خرائط حرارية ودلالات الألوان والخطوط بدقة خوارزميات Computer Vision",
+        "تحليل فوري يساعد الأخصائيين في التشخيص المبكر",
+        "خرائط حرارية لدلالات الألوان والخطوط",
         "توفير تقارير استرشادية تفصيلية تساند أطباء ومرشدي سلوك الأطفال",
       ],
       en: [
-        "Instant scientific analysis of children's art assisting psychologists in early diagnosis",
-        "Extracting heatmaps, color psychology, and stroke indicators via Computer Vision",
+        "Instant analysis supporting early diagnosis",
+        "Heatmaps of color and stroke indicators",
         "Generating structured psychological guidance reports for clinicians and counselors",
       ],
     },
@@ -182,12 +182,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "gradehub",
     title: {
-      en: "Saudi GradeHub Platform",
+      en: "Saudi GradeHub",
       ar: "Saudi GradeHub",
     },
     subtitle: {
-      en: "University Innovation & Projects Hub",
-      ar: "المنصة الوطنية لربط مشاريع التخرج بالشركات والمبتكرين",
+      en: "Graduation projects meet industry",
+      ar: "منصة ربط مشاريع التخرج بالشركات",
     },
     category: "web",
     categoryLabel: {
@@ -197,8 +197,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/gradehub-saudi.webp",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
     description: {
-      en: "A comprehensive digital ecosystem connecting Saudi university students, innovative graduation projects, and enterprise sponsors across 25+ universities.",
-      ar: "منظومة رقمية متكاملة لتوثيق واستعراض مشاريع التخرج في الجامعات السعودية وربط الطلاب المبتكرين مع الشركات والمستثمرين.",
+      en: "A digital hub documenting graduation projects across Saudi universities and connecting students with investors.",
+      ar: "منظومة رقمية لتوثيق مشاريع التخرج في الجامعات السعودية وربط الطلاب المبتكرين بالشركات والمستثمرين.",
     },
     impactMetric: {
       value: {
@@ -206,19 +206,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "25+ Universities",
       },
       label: {
-        ar: "ربط وطني لأبحاث وابتكارات التخرج",
-        en: "National University Ecosystem Coverage",
+        en: "National university coverage",
+        ar: "ربط وطني لابتكارات التخرج",
       },
     },
     benefits: {
       ar: [
-        "حفظ وتوثيق الابتكارات الطلابية في منصة رقمية موحدة لكافة الجامعات السعودية",
-        "تجسير الفجوة بين الأبحاث الأكاديمية والشركات الاستثمارية لتمويل المشروعات",
+        "توثيق ابتكارات الطلاب في منصة موحدة",
+        "ربط الأبحاث الأكاديمية بالشركات الممولة",
         "بوابة سحابية عالية الاستقرار تتحمل آلاف الزيارات المتزامنة خلال مواسم التحكيم",
       ],
       en: [
-        "Cataloging and archiving student innovations across 25+ Saudi universities",
-        "Bridging the academic-enterprise divide to fund and commercialize graduation projects",
+        "One hub for student innovations",
+        "Connecting research with funding companies",
         "High-concurrency cloud architecture maintaining zero downtime during evaluation summits",
       ],
     },
@@ -226,12 +226,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "legal-erp",
     title: {
-      en: "Smart Law Firm ERP & Case Management",
+      en: "Smart Law Firm ERP",
       ar: "مكتب المحاماة الذكي",
     },
     subtitle: {
-      en: "Enterprise Legal ERP & Document Search",
-      ar: "نظام إداري سحابي متكامل للمحاماة والبحث الذكي في العقود",
+      en: "Case management & smart document search",
+      ar: "إدارة القضايا والبحث الذكي في المستندات",
     },
     category: "systems",
     categoryLabel: {
@@ -241,8 +241,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/legal-erp.webp",
     tags: ["React", "Express.js", "MySQL", "Full-Text Search", "Docx OCR"],
     description: {
-      en: "A robust law firm management system featuring category classification, deep full-text search inside legal Word documents, client billing, and court case tracking.",
-      ar: "نظام إدارة قانوني متطور يشمل تصنيف القضايا، البحث الذكي العميق داخل نصوص ومستندات Word، إدارة الموكلين ومتابعة الجلسات.",
+      en: "A cloud ERP for law firms: case classification, smart search inside Word files, client and hearing management.",
+      ar: "نظام سحابي لمكاتب المحاماة: تصنيف القضايا، بحث ذكي داخل مستندات Word، وإدارة الموكلين والجلسات.",
     },
     impactMetric: {
       value: {
@@ -250,19 +250,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "+60%",
       },
       label: {
-        ar: "تسريع البحث في أرشيف القضايا والمستندات",
-        en: "Faster Legal Precedent & File Retrieval",
+        en: "Faster case & document retrieval",
+        ar: "أسرع في البحث داخل أرشيف القضايا",
       },
     },
     benefits: {
       ar: [
-        "بحث ذكي عميق بالذكاء الاصطناعي داخل نصوص آلاف ملفات Word ومستندات القضايا",
-        "منع فوات مواعيد الجلسات القضائية بجدولة ذكية وتنبيهات مسبقة",
+        "بحث ذكي داخل آلاف المستندات في ثوانٍ",
+        "تنبيهات تمنع فوات مواعيد الجلسات",
         "إدارة مالية دقيقة لأتعاب ومصروفات الموكلين مع فواتير فورية",
       ],
       en: [
-        "Deep AI-powered search across thousands of legal Word files in milliseconds",
-        "Eliminating missed court dates with automated milestone and hearing reminders",
+        "Smart search across thousands of files",
+        "Reminders that prevent missed hearings",
         "Granular billing ledger tracking client retainers and court fees with zero leakage",
       ],
     },
@@ -270,12 +270,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "deepeye",
     title: {
-      en: "DeepEye - AI Deepfake Detection",
+      en: "DeepEye Platform",
       ar: "منصة DeepEye",
     },
     subtitle: {
-      en: "Synthetic Media & Video Verification Platform",
-      ar: "منصة أمنية ذكية للتحقق من مصداقية الصور والفيديوهات",
+      en: "Deepfake detection for images & video",
+      ar: "كشف التزييف العميق في الصور والفيديو",
     },
     category: "ai",
     categoryLabel: {
@@ -285,8 +285,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/deepeye-security.webp",
     tags: ["Deep Learning", "TensorFlow", "FastAPI", "React", "Cybersecurity"],
     description: {
-      en: "State-of-the-art security platform detecting AI-generated synthetic media, deepfakes, and facial manipulation with visual risk assessments and heatmaps.",
-      ar: "نظام أمني متقدم لكشف الصور ومقاطع الفيديو المولدة بالذكاء الاصطناعي والتزييف العميق مع تقارير دقيقة ومستويات الخطورة.",
+      en: "A security platform that detects AI-generated images, videos and deepfakes, with clear risk-level reports.",
+      ar: "منصة أمنية تكشف الصور والفيديوهات المولّدة بالذكاء الاصطناعي والتزييف العميق مع تقارير لمستوى الخطورة.",
     },
     impactMetric: {
       value: {
@@ -294,19 +294,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "99.4%",
       },
       label: {
-        ar: "دقة كشف التزييف العميق والتلاعب بالوجه",
-        en: "Deepfake Detection Accuracy Rate",
+        en: "Deepfake detection accuracy",
+        ar: "دقة كشف التزييف العميق",
       },
     },
     benefits: {
       ar: [
-        "كشف فوري وموثوق للصور والفيديوهات المولدة بالذكاء الاصطناعي لحماية المؤسسات من التضليل",
-        "خرائط حرارية توضح بدقة مناطق التلاعب بالوجه وتزييف الهوية",
+        "كشف فوري للمحتوى المزيف لحماية المؤسسات",
+        "خرائط حرارية لمناطق التلاعب بالوجه",
         "تأمين عمليات التحقق الرقمي لمنصات الدفع والخدمات الحكومية والبنوك",
       ],
       en: [
-        "Instant detection of AI-synthesized media safeguarding organizations from fraud",
-        "Forensic heatmaps highlighting exact facial manipulation and artifact anomalies",
+        "Instant fake-media detection",
+        "Heatmaps of facial manipulation",
         "Securing identity verification funnels for fintech, banking, and sensitive portals",
       ],
     },
@@ -314,12 +314,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "athar",
     title: {
-      en: "Athar Digital Solutions Platform",
+      en: "Athar Platform",
       ar: "منصة أثر",
     },
     subtitle: {
-      en: "Brand Growth & Digital Transformation Portal",
-      ar: "منصة تسويق رقمي وحلول تفاعلية للشركات والمؤسسات",
+      en: "Digital marketing & growth platform",
+      ar: "منصة تسويق رقمي وحلول نمو للشركات",
     },
     category: "web",
     categoryLabel: {
@@ -329,8 +329,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/athar-digital.webp",
     tags: ["Next.js", "Tailwind CSS", "Framer Motion", "UI/UX Design"],
     description: {
-      en: "A sleek, conversion-focused corporate platform built for Athar to showcase digital branding, growth strategies, and enterprise client portfolio.",
-      ar: "منصة رقمية فائقة الأناقة والسرعة تم تطويرها لشركة أثر لتقديم الخدمات الرقمية واستعراض المشاريع وحلول النمو التجاري.",
+      en: "A fast, elegant platform for Athar showcasing its digital services, projects and business growth solutions.",
+      ar: "منصة رقمية أنيقة وسريعة لشركة أثر لعرض خدماتها الرقمية ومشاريعها وحلول النمو التجاري لعملائها.",
     },
     impactMetric: {
       value: {
@@ -338,19 +338,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "+120%",
       },
       label: {
-        ar: "زيادة طلبات استشارات الهوية والنمو",
-        en: "Growth in Digital Brand Consultations",
+        en: "More consultation requests",
+        ar: "زيادة طلبات الاستشارات",
       },
     },
     benefits: {
       ar: [
-        "واجهة تفاعلية حديثة زادت من معدل تحويل زوار المنصة إلى عملاء متعاقدين",
-        "بناء حضور رقمي رائد في سوق الخليج يعكس احترافية وسرعة إنجاز الوكالة",
+        "واجهة حديثة رفعت تحويل الزوار لعملاء",
+        "حضور رقمي قوي في سوق الخليج",
         "أتمتة استقبال وتصنيف متطلبات العملاء الجدد عبر مسارات تفاعلية",
       ],
       en: [
-        "Modern fluid UI significantly multiplying visitor-to-client conversion rates",
-        "Establishing commanding digital agency presence across regional GCC markets",
+        "Modern UI that converts visitors to clients",
+        "Strong digital presence across the GCC",
         "Automated intake funnels qualifying client branding needs before the first call",
       ],
     },
@@ -358,12 +358,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "redsea",
     title: {
-      en: "Red Sea Contracting & Road Paving Platform",
-      ar: "شركة البحر الأحمر للطرق ",
+      en: "Red Sea Contracting",
+      ar: "البحر الأحمر للطرق",
     },
     subtitle: {
-      en: "Infrastructure & Heavy Contracting Portal",
-      ar: "بوابة رقمية شاملة لإدارة العمليات ومشاريع الطرق والبنية التحتية",
+      en: "Roads & infrastructure portal",
+      ar: "بوابة مقاولات الطرق والبنية التحتية",
     },
     category: "systems",
     categoryLabel: {
@@ -373,8 +373,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/redsea-contracting.webp",
     tags: ["React", "Tailwind CSS", "CMS Integration", "Multilingual"],
     description: {
-      en: "A high-performance corporate portal representing 20+ years of infrastructure leadership, showcasing asphalt paving, waterproofing, and mega road operations.",
-      ar: "بوابة مؤسسية متكاملة لشركة المقاولات العامة ورصف الطرق والبنية التحتية، تدعم اللغتين وتستعرض المشاريع الكبرى وسابقة الأعمال.",
+      en: "A bilingual corporate portal for a road-paving contractor, showcasing major projects, heavy fleet and track record.",
+      ar: "بوابة مؤسسية ثنائية اللغة لشركة مقاولات ورصف طرق، تستعرض المشاريع الكبرى وأسطول المعدات وسابقة الأعمال.",
     },
     impactMetric: {
       value: {
@@ -382,19 +382,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "+20 Years",
       },
       label: {
-        ar: "توثيق مشروعات قومية وأسطول معدات ثقيلة",
-        en: "National Projects Leadership Showcase",
+        en: "Years of national projects",
+        ar: "خبرة في المشروعات القومية",
       },
     },
     benefits: {
       ar: [
-        "تعزيز الموقف التنافسي للشركة أمام اللجان الحكومية والمناقصات الكبرى في مصر",
-        "استعراض تفاعلي لأسطول المعدات الثقيلة وجاهزيتها لمشروعات البنية التحتية",
+        "تعزيز موقف الشركة في المناقصات الحكومية",
+        "عرض تفاعلي لأسطول المعدات الثقيلة",
         "بوابة ثنائية اللغة تدعم تصفح الشركاء والمستثمرين محلياً ودولياً",
       ],
       en: [
-        "Empowering tender submissions for mega national infrastructure road contracts",
-        "Interactive heavy fleet machinery catalog demonstrating operational capability",
+        "Stronger position in government tenders",
+        "Interactive heavy-fleet showcase",
         "High-performance bilingual architecture facilitating institutional partner audits",
       ],
     },
@@ -402,12 +402,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "hz-construction",
     title: {
-      en: "HZ Construction - General Contracting Portal",
-      ar: "HZ CONSTRUCTION",
+      en: "HZ Construction",
+      ar: "HZ Construction",
     },
     subtitle: {
-      en: "Building with Precision, Designing for the Future",
-      ar: "نبني بإتقان، ونصمم للمستقبل - حلول المقاولات والبنية التحتية",
+      en: "Contracting & infrastructure solutions",
+      ar: "حلول المقاولات والبنية التحتية",
     },
     category: "systems",
     categoryLabel: {
@@ -417,8 +417,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/hz.webp",
     tags: ["React", "Corporate Portal", "KSA Contracting", "Tailwind CSS", "Architecture"],
     description: {
-      en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
-      ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
+      en: "A corporate site for a Saudi contractor covering design, infrastructure and maintenance, from concept to handover.",
+      ar: "موقع مؤسسي لشركة مقاولات سعودية يعرض التصميم والبنية التحتية والتشغيل والصيانة من الفكرة حتى التسليم.",
     },
     impactMetric: {
       value: {
@@ -426,19 +426,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "100%",
       },
       label: {
-        ar: "مطابقة لاشتراطات المناقصات ورؤية 2030",
-        en: "Compliance with KSA Enterprise Tenders",
+        en: "Tender-ready compliance",
+        ar: "مطابقة لاشتراطات المناقصات",
       },
     },
     benefits: {
       ar: [
-        "بناء حضور رقمي رصين يتوافق مع معايير المشروعات الكبرى ورؤية السعودية 2030",
-        "استعراض متكامل للمشاريع من المخطط المعماري وحتى التسليم المفتاحي",
+        "حضور رقمي متوافق مع رؤية 2030",
+        "عرض المشاريع من التصميم حتى التسليم",
         "زيادة معدل استقطاب عقود المقاولات العامة والإنشائية والتشغيل والصيانة",
       ],
       en: [
-        "Commanding digital presence conforming to Saudi Vision 2030 project standards",
-        "Full-spectrum architectural showcase from blueprints to turnkey commissioning",
+        "Presence aligned with Saudi Vision 2030",
+        "Projects shown from design to handover",
         "Accelerating high-value contracting, infrastructure, and maintenance agreements",
       ],
     },
@@ -446,12 +446,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "titantrade-pos",
     title: {
-      en: "Titan Trade - Commercial Supply, Inventory & POS ERP",
+      en: "Titan Trade ERP",
       ar: "تيتان تريد ERP",
     },
     subtitle: {
-      en: "Commercial Trading, Multi-Warehouse Inventory & Real-time POS",
-      ar: "منظومة إدارة المخازن المتعددة، التوريدات، وحركة المبيعات اللحظية",
+      en: "Inventory, supply & sales management",
+      ar: "إدارة المخازن والتوريدات والمبيعات",
     },
     category: "systems",
     categoryLabel: {
@@ -461,8 +461,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/titan.webp",
     tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation", "POS System", "Custom ERP"],
     description: {
-      en: "A tailored commercial enterprise & trade management ERP system featuring multi-warehouse inventory control, automated quotation pipelines, barcode POS checkout, and real-time sales & ledger reporting.",
-      ar: "نظام إداري سحابي متكامل ومخصص لشركات التجارة والتوريدات ونقاط البيع، يتيح جرد المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة المبيعات والتحصيلات لحظياً بدون أخطاء.",
+      en: "A cloud ERP for trading companies: multi-warehouse inventory, quotes and invoices, and real-time sales tracking.",
+      ar: "نظام سحابي لشركات التجارة والتوريد: جرد مخازن متعددة، عروض أسعار وفواتير، ومتابعة المبيعات لحظياً.",
     },
     impactMetric: {
       value: {
@@ -470,19 +470,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "100%",
       },
       label: {
-        ar: "انعدام أخطاء جرد المخازن المتعددة",
-        en: "Elimination of Multi-Warehouse Stock Errors",
+        en: "Zero stock-count errors",
+        ar: "انعدام أخطاء جرد المخازن",
       },
     },
     benefits: {
       ar: [
-        "القضاء على عجز وتناقضات المخزون المتعدد بتتبع لحظي بالباركود وبطاقات الصنف",
-        "تسريع إصدار عروض الأسعار وفواتير الكاشير بنسبة 70% وتفادي الطوابير",
+        "تتبع لحظي للمخزون بالباركود",
+        "فواتير وعروض أسعار أسرع بنسبة 70%",
         "وضوح مالي تام لمديونيات الموردين والعملاء وأرباح كل صنف لحظياً",
       ],
       en: [
-        "100% elimination of inventory leakage across multi-warehouse logistics chains",
-        "70% faster point-of-sale checkout and automated wholesale quotation generation",
+        "Real-time barcode stock tracking",
+        "70% faster quotes and invoicing",
         "Transparent real-time financial ledger tracking supplier balances and margins",
       ],
     },
@@ -490,12 +490,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "attendance",
     title: {
-      en: "Attendance - Noura Move Club Staff Attendance",
-      ar: "نظام Attendance",
+      en: "Attendance System",
+      ar: "نظام الحضور والانصراف",
     },
     subtitle: {
-      en: "Staff Shifts, Biometric Logging & Payroll Attendance",
-      ar: "منظومة تسجيل الحضور والانصراف، الورديات، وتتبع ساعات العمل",
+      en: "Attendance, shifts & working hours",
+      ar: "تسجيل الحضور والورديات وساعات العمل",
     },
     category: "systems",
     categoryLabel: {
@@ -505,8 +505,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/attendance.webp",
     tags: ["React", "TypeScript", "Shift Scheduling", "HR ERP", "PostgreSQL"],
     description: {
-      en: "A dedicated cloud management system built for Noura Move Club to track staff daily attendance, shift rotations, break times, overtime hours, and export automated payroll telemetry.",
-      ar: "نظام إداري سحابي متكامل مخصص لنادي نورة موڤ لرصد وتسجيل حضور وانصراف الموظفات، إدارة الورديات والشفتات، حساب ساعات العمل الإضافي.",
+      en: "A cloud system for Noura Move Club that tracks staff attendance, manages shifts and calculates overtime hours.",
+      ar: "نظام سحابي لنادي نورة موڤ لتسجيل حضور الموظفات وانصرافهن وإدارة الورديات وحساب ساعات العمل الإضافي.",
     },
     impactMetric: {
       value: {
@@ -514,19 +514,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "3 Days Saved",
       },
       label: {
-        ar: "توفير شهري في احتساب مسيرات الرواتب",
-        en: "Monthly Payroll Calculation Time Saved",
+        en: "Saved monthly on payroll",
+        ar: "توفير شهري في حساب الرواتب",
       },
     },
     benefits: {
       ar: [
-        "تحويل حساب الرواتب والبدلات والجزاءات من 3 أيام عمل يدوي إلى ضغطة زر فورية",
-        "القضاء التام على أخطاء حساب ساعات التأخير والعمل الإضافي",
+        "حساب الرواتب بضغطة زر بدل 3 أيام",
+        "صفر أخطاء في التأخير والعمل الإضافي",
         "انضباط كامل ومتابعة لحظية لتغطية ورديات وشفتات المدربات في الفروع",
       ],
       en: [
-        "Slashing monthly payroll processing from 3 days to instantaneous automated export",
-        "Zero manual errors in overtime, late arrival deductions, and shift bonuses",
+        "Payroll in one click instead of 3 days",
+        "Zero errors in lateness and overtime",
         "Real-time shift visibility preventing coverage gaps across club facilities",
       ],
     },
@@ -534,12 +534,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "var-simulation",
     title: {
-      en: "3D Sports Simulation & Sensor Telemetry",
-      ar: "نظام المحاكاة الرياضية ثلاثية الأبعاد والمستشعرات - VAR 3D",
+      en: "VAR 3D Simulation",
+      ar: "محاكاة VAR ثلاثية الأبعاد",
     },
     subtitle: {
-      en: "Real-Time 3D Ball & Player Telemetry System",
-      ar: "نظام محاكاة ثلاثي الأبعاد ورصد قواعد الملاعب والمستشعرات الذكية",
+      en: "Ball, player & sensor tracking",
+      ar: "تتبع الكرة واللاعبين والمستشعرات",
     },
     category: "ai",
     categoryLabel: {
@@ -549,8 +549,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/var-simulation.webp",
     tags: ["Three.js", "WebGL", "Real-Time Telemetry", "Simulation", "AI"],
     description: {
-      en: "An interactive 3D physics and telemetry visualization system for sports decisions, measuring ball positioning, sensor distance, and rule violations.",
-      ar: "نظام محاكاة فيزيائي ثلاثي الأبعاد بالـ WebGL لتتبع حركة الكرة واللاعبين وتحليل قرارات التحكيم ومستشعرات المسافة بدقة لحظية.",
+      en: "A WebGL 3D physics simulation that tracks the ball and players and analyzes referee decisions in real time.",
+      ar: "نظام محاكاة فيزيائي ثلاثي الأبعاد بتقنية WebGL لتتبع الكرة واللاعبين وتحليل قرارات التحكيم لحظياً.",
     },
     impactMetric: {
       value: {
@@ -558,19 +558,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "Real-time",
       },
       label: {
-        ar: "تحليل فيزيائي ثلاثي الأبعاد وتتبع الكرة",
-        en: "Instant 3D Physics & Rule Telemetry",
+        en: "3D physics analysis",
+        ar: "تحليل فيزيائي ثلاثي الأبعاد",
       },
     },
     benefits: {
       ar: [
-        "محاكاة فيزيائية ثلاثية الأبعاد بدقة لحظية لمساندة اتخاذ القرارات الرياضية الحاسمة",
-        "حساب دقيق للمسافات وخطوط الملاعب والمستشعرات الذكية دون تقديرات عشوائية",
+        "محاكاة لحظية تدعم قرارات التحكيم",
+        "قياس دقيق للمسافات وخطوط الملعب",
         "أداء رسومي فائق السرعة على المتصفح مباشرة بالـ WebGL و Three.js",
       ],
       en: [
-        "Real-time 3D physics rendering supporting critical sports referee decisions",
-        "Sub-millimeter ball telemetry and boundary line violation measurements",
+        "Real-time simulation for referee calls",
+        "Precise distance & line measurement",
         "High-frame-rate browser visualization engineered with Three.js and WebGL",
       ],
     },
@@ -578,12 +578,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "field-monitoring",
     title: {
-      en: "Field Safety & Intelligent Inspection Dashboard",
-      ar: " نظام المراقبة الميدانية",
+      en: "Field Safety Monitor",
+      ar: "نظام المراقبة الميدانية",
     },
     subtitle: {
-      en: "Safety Monitoring & Real-time Inspection Analytics",
-      ar: "لوحة تحكم ورصد ذكية لمخالفات السلامة وتصنيفات المحطات",
+      en: "Safety violations monitoring",
+      ar: "رصد مخالفات السلامة في المحطات",
     },
     category: "systems",
     categoryLabel: {
@@ -593,8 +593,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/field-safety.webp",
     tags: ["Chart.js", "React", "Data Analytics", "IoT Telemetry"],
     description: {
-      en: "A comprehensive analytics and field inspection dashboard displaying real-time safety risk levels, violation charts, and station audits.",
-      ar: "لوحة تحكم تفاعلية لرصد المخالفات الميدانية، تحليل مستويات الخطورة، وتصنيف سلامة المنشآت والمحطات بتقارير ورسوم بيانية فورية.",
+      en: "An interactive dashboard that tracks field violations, analyzes risk levels and rates station safety instantly.",
+      ar: "لوحة تحكم تفاعلية لرصد المخالفات الميدانية وتحليل مستويات الخطورة وتصنيف سلامة المحطات بتقارير فورية.",
     },
     impactMetric: {
       value: {
@@ -602,19 +602,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "Instant Alerts",
       },
       label: {
-        ar: "تنبيه لحظي بالمخالفات لتفادي الحوادث",
-        en: "Instant Safety Risk Detection & Prevention",
+        en: "Instant violation alerts",
+        ar: "تنبيه لحظي بالمخالفات",
       },
     },
     benefits: {
       ar: [
-        "رصد فوري لمخالفات السلامة في المواقع والمحطات الميدانية لتفادي الحوادث وحماية الأرواح",
-        "تصنيف مستويات الخطورة وإصدار تنبيهات إدارية قبل تفاقم المشكلات التشغيلية",
+        "رصد فوري للمخالفات لتفادي الحوادث",
+        "تصنيف الخطورة وتنبيه الإدارة مبكراً",
         "تخفيض تكاليف الغرامات التشغيلية وضمان التزام المنشآت بالمعايير القياسية",
       ],
       en: [
-        "Real-time detection of field safety violations preventing hazardous workplace incidents",
-        "Multi-tier risk severity scoring triggering automated corrective action tickets",
+        "Instant alerts that prevent incidents",
+        "Risk scoring with early alerts",
         "Mitigating compliance penalties and guaranteeing strict adherence to safety standards",
       ],
     },
@@ -622,12 +622,12 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
   {
     id: "istilham",
     title: {
-      en: "Istilham Career Guidance Platform",
-      ar: "منصة استلهام ",
+      en: "Istilham Platform",
+      ar: "منصة استلهام",
     },
     subtitle: {
-      en: "Interactive Skill Evaluation & Career Orientation",
-      ar: "منصة متطورة لتوجيه الطلاب والتقييم المهني بالمحاكاة",
+      en: "Simulation-based career guidance",
+      ar: "توجيه مهني للطلاب بالمحاكاة",
     },
     category: "web",
     categoryLabel: {
@@ -637,8 +637,8 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     image: "/projects-files/istilham-guidance.webp",
     tags: ["React", "Tailwind CSS", "Interactive Quizzes", "Node.js"],
     description: {
-      en: "A dedicated career orientation platform that evaluates student preferences through real-world simulation scenarios rather than traditional questionnaires.",
-      ar: "منصة توجيه مهني تفاعلية تعتمد على محاكاة بيئات العمل الحقيقية لمساعدة الطلاب في اختيار التخصصات الجامعية والمسارات المهنية.",
+      en: "A career guidance platform using real workplace simulations to help students choose majors and career paths.",
+      ar: "منصة توجيه مهني تعتمد على محاكاة بيئات عمل حقيقية لمساعدة الطلاب في اختيار تخصصاتهم ومساراتهم المهنية.",
     },
     impactMetric: {
       value: {
@@ -646,19 +646,19 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
         en: "+85%",
       },
       label: {
-        ar: "دقة التوجيه المهني المبني على المحاكاة",
-        en: "Career Orientation Accuracy via Simulation",
+        en: "Career guidance accuracy",
+        ar: "دقة التوجيه المهني",
       },
     },
     benefits: {
       ar: [
-        "استبدال الاستبيانات النظرية بمحاكاة تفاعلية لبيئات عمل واقعية تكشف الميول الحقيقية",
-        "مساعدة آلاف الطلاب في اختيار التخصصات الجامعية والمسارات المهنية المناسبة",
+        "محاكاة واقعية بدل الاستبيانات التقليدية",
+        "توجيه آلاف الطلاب لتخصصات مناسبة",
         "لوحة تقييم مهارات ذكية تزود الطالب بخطة تطوير مهني مبنية على أدائه الفعلي",
       ],
       en: [
-        "Replacing dry static surveys with immersive workplace simulation challenges",
-        "Guiding thousands of students toward high-fit university and career trajectories",
+        "Real simulations instead of surveys",
+        "Guiding thousands to the right majors",
         "Actionable skill radar reports providing candidates with personalized growth roadmaps",
       ],
     },
