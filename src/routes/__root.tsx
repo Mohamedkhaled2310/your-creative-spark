@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -13,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppProvider } from "../lib/app-context";
 import { SEO_KEYWORDS } from "../lib/translations";
+import { OG_IMAGE, OG_IMAGE_ALT } from "../lib/seo";
+import { langFromPath } from "../lib/i18n-path";
 import { WhatsAppButton } from "../components/site/WhatsAppButton";
 
 function NotFoundComponent() {
@@ -83,17 +86,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        title: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وأنظمة ERP - DevAura Tech",
+        title: "DevAura (ديڤ أورا) | شركة برمجيات وتطوير تطبيقات وأنظمة ERP - DevAura Tech",
       },
       {
         name: "description",
         content:
-          "DevAura Tech (ديف أورا) - بيت برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، والربط البرمجي للشركات في مصر والشرق الأوسط والخليج العربي.",
+          "DevAura Tech (ديڤ أورا) - بيت برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، والربط البرمجي للشركات في مصر والشرق الأوسط والخليج العربي.",
       },
       {
         name: "keywords",
         content:
-          "devaura, devaura tech, ديف أورا, ديف اورا, software house, software house in egypt, software company, بيت برمجيات, شركة برمجيات, افضل software house, شركات برمجة في مصر, شركة برمجة, شركة تطوير تطبيقات, custom software development, web development company, mobile app development, تطوير تطبيقات جوال, ERP systems, أنظمة ERP, CRM software, business automation, ذكاء اصطناعي, AI solutions, " +
+          "devaura, devaura tech, ديڤ أورا, ديڤ اورا, ديف أورا, ديف اورا, software house, software house in egypt, software company, بيت برمجيات, شركة برمجيات, افضل software house, شركات برمجة في مصر, شركة برمجة, شركة تطوير تطبيقات, custom software development, web development company, mobile app development, تطوير تطبيقات جوال, ERP systems, أنظمة ERP, CRM software, business automation, ذكاء اصطناعي, AI solutions, " +
           SEO_KEYWORDS.en +
           ", " +
           SEO_KEYWORDS.ar,
@@ -108,20 +111,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
       { property: "og:site_name", content: "DevAura" },
-      { property: "og:title", content: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وحلول رقمية" },
+      { property: "og:title", content: "DevAura (ديڤ أورا) | شركة برمجيات وتطوير تطبيقات وحلول رقمية" },
       {
         property: "og:description",
         content:
-          "DevAura Tech (ديف أورا) - شركة برمجيات رائدة متخصصة في بناء تطبيقات الويب والموبايل والأنظمة الإدارية المخصصة ERP وحلول الذكاء الاصطناعي.",
+          "DevAura Tech (ديڤ أورا) - شركة برمجيات رائدة متخصصة في بناء تطبيقات الويب والموبايل والأنظمة الإدارية المخصصة ERP وحلول الذكاء الاصطناعي.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { property: "og:image:secure_url", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:secure_url", content: OG_IMAGE },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:type", content: "image/png" },
-      { property: "og:image:alt", content: "DevAura Tech - Software House & Digital Solutions" },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { property: "og:locale", content: "ar_AR" },
       { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -131,14 +133,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "DevAura Tech - Specialized software house building modern, scalable, and reliable digital solutions: web & mobile apps, custom business systems, AI solutions.",
       },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { name: "twitter:image:alt", content: "DevAura Tech - Software House & Digital Solutions" },
+      { name: "twitter:image", content: OG_IMAGE },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
+      { name: "theme-color", content: "#0a0f1d" },
     ],
     links: [
-      { rel: "canonical", href: "https://devaura.tech/" },
-      { rel: "image_src", href: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { rel: "icon", href: "/favicon.ico", sizes: "any" },
-      { rel: "shortcut icon", href: "/favicon.ico" },
+      { rel: "icon", href: "/favicon.ico?v=3", sizes: "any" },
+      { rel: "icon", href: "/favicon.svg?v=3", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-32x32.png?v=3", sizes: "32x32", type: "image/png" },
       { rel: "icon", href: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { rel: "icon", href: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
       { rel: "icon", href: "/favicon-144x144.png", sizes: "144x144", type: "image/png" },
@@ -148,10 +150,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preload", href: "/logo-cropped-en.png", as: "image" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Alexandria:wght@600;700;800&family=Inter:wght@500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400..800&family=JetBrains+Mono:wght@500&display=swap",
       },
       {
         rel: "stylesheet",
@@ -166,8 +167,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Language comes from the URL (/en/... = English), so the server renders the
+  // correct lang/dir and there is no client-side flip after load.
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const lang = langFromPath(pathname);
   return (
-    <html lang="ar" dir="rtl" className="dark">
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
         <script
@@ -177,23 +182,26 @@ function RootShell({ children }: { children: ReactNode }) {
               {
                 "@context": "https://schema.org",
                 "@type": ["Organization", "ProfessionalService", "Corporation"],
+                "@id": "https://devaura.tech/#organization",
                 name: "DevAura",
                 legalName: "DevAura Tech",
                 alternateName: [
                   "DevAura Tech",
+                  "ديڤ أورا",
+                  "ديڤ اورا",
                   "ديف أورا",
                   "ديف اورا",
                   "devaura",
                   "devaura tech",
-                  "بيت برمجيات ديف أورا",
-                  "شركة ديف أورا للبرمجيات",
-                  "شركة برمجيات ديف أورا",
+                  "بيت برمجيات ديڤ أورا",
+                  "شركة ديڤ أورا للبرمجيات",
+                  "شركة برمجيات ديڤ أورا",
                 ],
                 url: "https://devaura.tech",
-                logo: { "@type": "ImageObject", url: "https://devaura.tech/logo-cropped-en.png", width: 900, height: 160 },
-                image: "https://devaura.tech/og-preview.png",
+                logo: { "@type": "ImageObject", url: "https://devaura.tech/logo.png", width: 512, height: 512 },
+                image: OG_IMAGE,
                 description:
-                  "DevAura (ديف أورا) - Leading Software House specializing in custom web applications, mobile apps (iOS & Android), custom ERP/CRM systems, and AI automation. بيت برمجيات وشركة تطوير برمجيات متكاملة.",
+                  "DevAura (ديڤ أورا) - Leading Software House specializing in custom web applications, mobile apps (iOS & Android), custom ERP/CRM systems, and AI automation. بيت برمجيات وشركة تطوير برمجيات متكاملة.",
                 slogan: "DevAura · Software Built for Real Business Problems | برمجيات مخصصة لمشاكل عمل حقيقية",
                 foundingDate: "2024",
                 areaServed: [
@@ -230,7 +238,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 ],
                 sameAs: [
                   "https://www.instagram.com/devaura_tech/",
-                  "https://www.facebook.com/profile.php?id=61594002371543",
+                  "https://www.facebook.com/devauratech",
                   "https://www.tiktok.com/@devaura8",
                 ],
                 address: {
@@ -269,12 +277,13 @@ function RootShell({ children }: { children: ReactNode }) {
               {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
+                "@id": "https://devaura.tech/#website",
                 name: "DevAura",
-                alternateName: ["DevAura Tech", "ديف أورا", "devaura", "devaura.tech"],
+                publisher: { "@id": "https://devaura.tech/#organization" },
+                alternateName: ["DevAura Tech", "ديڤ أورا", "ديف أورا", "devaura", "devaura.tech"],
                 url: "https://devaura.tech",
-                description: "DevAura (ديف أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",
+                description: "DevAura (ديڤ أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",
                 inLanguage: ["ar", "en"],
-                potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: "https://devaura.tech/?q={search_term_string}" }, "query-input": "required name=search_term_string" },
               },
               {
                 "@context": "https://schema.org",
@@ -282,15 +291,15 @@ function RootShell({ children }: { children: ReactNode }) {
                 mainEntity: [
                   {
                     "@type": "Question",
-                    name: "ما هي شركة DevAura (ديف أورا)؟",
+                    name: "ما هي شركة DevAura (ديڤ أورا)؟",
                     acceptedAnswer: {
                       "@type": "Answer",
-                      "text": "DevAura (ديف أورا) هي شركة برمجيات و Software House متكامل متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM السحابية، وحلول الذكاء الاصطناعي مع تسليم كامل لملكية الكود بنسبة 100%."
+                      "text": "DevAura (ديڤ أورا) هي شركة برمجيات و Software House متكامل متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM السحابية، وحلول الذكاء الاصطناعي مع تسليم كامل لملكية الكود بنسبة 100%."
                     }
                   },
                   {
                     "@type": "Question",
-                    name: "ما هي الخدمات التي تقدمها ديف أورا (DevAura)؟",
+                    name: "ما هي الخدمات التي تقدمها ديڤ أورا (DevAura)؟",
                     acceptedAnswer: {
                       "@type": "Answer",
                       "text": "تقدم DevAura خدمات تطوير تطبيقات الويب والموبايل، تصميم وتطوير أنظمة ERP السحابية المخصصة، أتمتة العمليات ودمج الذكاء الاصطناعي، والربط البرمجي APIs للشركات في مصر والسعودية والإمارات."
@@ -321,10 +330,7 @@ function RootShell({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `
               try {
-                const storedLang = localStorage.getItem('devaura_lang') || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'ar');
                 const storedTheme = localStorage.getItem('devaura_theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-                document.documentElement.setAttribute('lang', storedLang);
-                document.documentElement.setAttribute('dir', storedLang === 'ar' ? 'rtl' : 'ltr');
                 document.documentElement.setAttribute('data-theme', storedTheme);
                 if (storedTheme === 'dark') {
                   document.documentElement.classList.add('dark');

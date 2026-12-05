@@ -7,7 +7,9 @@ interface CountUpProps {
 }
 
 export function CountUp({ value, duration = 1800, className }: CountUpProps) {
-  const [displayValue, setDisplayValue] = useState("0");
+  // Start with the real value so SSR / crawlers / no-JS see the actual number;
+  // the count-up animation replays from 0 once the element scrolls into view.
+  const [displayValue, setDisplayValue] = useState(value);
   const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
 

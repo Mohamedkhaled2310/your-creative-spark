@@ -6,6 +6,11 @@ export function ClientTrustMarquee() {
 
   const clients = [
     {
+      name: { ar: "يسير للاستشارات المهنية", en: "Yseer Professional Consulting" },
+      flag: "🇸🇦",
+      sector: { ar: "المحاسبة والمراجعة والزكاة", en: "Accounting, Audit & Zakat" },
+    },
+    {
       name: { ar: "HZ Construction (شركة حسين غازي الزاير)", en: "HZ Construction (KSA)" },
       flag: "🇸🇦",
       sector: { ar: "المقاولات العامة والبنية التحتية", en: "General Contracting & Infrastructure" },

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.5 -29 320 320"><defs>
+    <linearGradient id="dg" x1="110" y1="252" x2="318" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1557F2"/>
+      <stop offset="0.5" stop-color="#2B8AF7"/>
+      <stop offset="1" stop-color="#5FD0FF"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="106" x2="0" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A2A80" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0A2A80" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="10" y1="0" x2="132" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4FD8F0"/>
+      <stop offset="1" stop-color="#2A86EE"/>
+    </linearGradient>
+    <linearGradient id="cg" x1="160" y1="0" x2="262" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3FA6F0"/>
+      <stop offset="1" stop-color="#58C8F5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dg)" d="M106 12 H212 C272 12 318 64 318 131 C318 198 272 250 212 250 H108 L156 204 H210 C252 204 285 174 285 134 V106 H313 C296 76 258 56 210 56 H151 Z"/>
+  <path fill="url(#fold)" d="M285 106 H313 C316 114 318 122 318 131 V150 H285 Z"/>
+  <g fill="url(#bg)">
+    <rect x="11" y="84" width="14" height="9" rx="3" fill="#5FE6E2"/>
+    <rect x="38" y="84" width="81" height="9" rx="4.5"/>
+    <rect x="16" y="110" width="60" height="9" rx="4.5"/>
+    <rect x="92" y="110" width="40" height="9" rx="4.5"/>
+    <rect x="11" y="134" width="121" height="9" rx="4.5"/>
+    <circle cx="33" cy="164" r="3.5"/>
+    <rect x="49" y="159" width="80" height="9" rx="4.5"/>
+    <rect x="77" y="184" width="42" height="9" rx="4.5"/>
+  </g>
+  <g fill="none" stroke="url(#cg)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M187 112 L164 132 L187 152"/>
+    <path d="M222 98 L199 166"/>
+    <path d="M236 112 L259 132 L236 152"/>
+  </g>
+</svg>

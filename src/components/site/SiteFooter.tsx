@@ -1,27 +1,28 @@
-import { Link } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-context";
-import { getLogoPath, techStackList } from "@/lib/translations";
+import { LocalizedLink } from "./LocalizedLink";
+import { techStackList } from "@/lib/translations";
+import { BrandLogo } from "./BrandLogo";
 import { Instagram, Facebook, Phone, Mail, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { TikTokIcon } from "@/components/icons/TikTokIcon";
 
 export function SiteFooter() {
-  const { t, lang, theme } = useApp();
+  const { t, lang } = useApp();
 
   return (
     <footer className="border-t border-border/80 bg-surface/70 backdrop-blur-xl relative overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-24 md:py-12">
         <div className="grid grid-cols-2 gap-6 lg:grid-cols-12 relative z-10">
-          
+
           {/* Column 1: Brand & Tagline + NDA Shield (Full width on mobile, 4 cols on lg) */}
           <div className="col-span-2 lg:col-span-4 space-y-3">
-            <Link to="/" className="inline-block group">
-              <img
-                src={getLogoPath(lang, theme)}
-                alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-                className="brand-logo-cropped h-9 md:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-            </Link>
-            
+            <LocalizedLink
+              to="/"
+              aria-label={lang === "ar" ? "ديڤ أورا تك - الصفحة الرئيسية" : "DevAura Tech - Home"}
+              className="inline-block"
+            >
+              <BrandLogo lang={lang} markClassName="h-9 md:h-11" textClassName="text-xl md:text-2xl" />
+            </LocalizedLink>
+
             <p className="text-xs text-muted-foreground leading-relaxed max-w-md">
               {t.footer.tagline}
             </p>
@@ -47,7 +48,7 @@ export function SiteFooter() {
                 <Instagram className="h-3.5 w-3.5" />
               </a>
               <a
-                href="https://www.facebook.com/profile.php?id=61594002371543"
+                href="https://www.facebook.com/devauratech"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="DevAura Facebook"
@@ -75,29 +76,29 @@ export function SiteFooter() {
             </h4>
             <ul className="space-y-1.5 text-xs text-muted-foreground">
               <li>
-                <Link to="/" className="hover:text-foreground">
+                <LocalizedLink to="/" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.home}</span>
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link to="/about" className="hover:text-foreground">
+                <LocalizedLink to="/about" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.about}</span>
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link to="/services" className="hover:text-foreground">
+                <LocalizedLink to="/services" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.services}</span>
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link to="/portfolio" className="hover:text-foreground">
+                <LocalizedLink to="/portfolio" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.portfolio}</span>
-                </Link>
+                </LocalizedLink>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-foreground">
+                <LocalizedLink to="/contact" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.contact}</span>
-                </Link>
+                </LocalizedLink>
               </li>
             </ul>
           </div>
@@ -111,9 +112,9 @@ export function SiteFooter() {
               {(t.footer.servicesList || []).map((srv, idx) => (
                 <li key={idx} className="flex items-center gap-1.5">
                   <span className="h-1 w-1 rounded-full bg-accent/70 shrink-0" />
-                  <Link to="/services" className="hover:text-foreground truncate">
+                  <LocalizedLink to="/services" className="hover:text-foreground truncate">
                     <span className="footer-draw-link">{srv}</span>
-                  </Link>
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>
@@ -124,7 +125,7 @@ export function SiteFooter() {
             <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
               {t.footer.contactHeading}
             </h4>
-            
+
             <ul className="space-y-2 text-xs text-muted-foreground">
               {/* Mail Icon Side-by-Side */}
               <li className="flex items-center gap-2">
@@ -182,9 +183,9 @@ export function SiteFooter() {
             <span>{lang === "ar" ? "كافة أنظمة العملاء تعمل بكفاءة (99.98% SLA)" : "All Client Systems Operational (99.98% SLA)"}</span>
           </div>
 
-          <Link to="/contact" className="hover:text-foreground shrink-0">
+          <LocalizedLink to="/contact" className="hover:text-foreground shrink-0">
             <span className="footer-draw-link">{lang === "ar" ? "استشارة مجانية" : "Free Consultation"}</span>
-          </Link>
+          </LocalizedLink>
         </div>
 
       </div>

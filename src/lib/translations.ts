@@ -3,7 +3,7 @@ export type Theme = "dark" | "light";
 
 export const SEO_KEYWORDS = {
   en: "software house, software house in egypt, software house egypt, best software house, top software house cairo, software company, custom software development, web development company, mobile app development, full-stack developers, React development, Next.js, Flutter apps, React Native, iOS and Android apps, Laravel development, Python development, Node.js, TypeScript, PostgreSQL, MySQL, MongoDB, n8n automation, SaaS development, ERP systems, CRM software, business automation, custom business systems, API integrations, cloud architecture, AWS, DevOps, coding agency, programming services, hire developers, AI solutions, AI agents, LLM integration, tech consultancy, digital transformation, DevAura, DevAura Tech, software engineering",
-  ar: "software house, شركة software house, سوفت وير هاوس, بيت برمجيات, شركات برمجيات في مصر, أفضل software house, شركة برمجة, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, برمجة React Native, تطوير لارافيل Laravel, قواعد بيانات MySQL و PostgreSQL, قواعد بيانات MongoDB, أتمتة سير العمل n8n, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, DevOps, ديف أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية",
+  ar: "software house, شركة software house, سوفت وير هاوس, بيت برمجيات, شركات برمجيات في مصر, أفضل software house, شركة برمجة, شركات برمجة, أفضل شركة برمجة, تطوير برمجيات مخصصة, تطوير ويب, تصميم مواقع, برمجة مواقع, تطوير تطبيقات, تطبيقات جوال, تطبيقات موبايل, برمجة تطبيقات اندرويد وايفون, برمجة فلاتر, برمجة React Native, تطوير لارافيل Laravel, قواعد بيانات MySQL و PostgreSQL, قواعد بيانات MongoDB, أتمتة سير العمل n8n, مهندس برمجيات, مبرمج, مطور ويب, حلول ذكاء اصطناعي, روبوتات محادثة, أنظمة ERP, أنظمة CRM, برامج محاسبة وإدارة شركات, أتمتة الأعمال, أنظمة إدارية سحابية, واجهات برمجية APIs, حلول سحابية, DevOps, ديڤ أورا, DevAura, DevAura Tech, حلول تقنية, استشارات برمجية",
 };
 
 export function getLogoPath(
@@ -53,11 +53,11 @@ export const translations = {
     hero: {
       badge: "Leading Software House · Web · Mobile · AI · ERP",
       titleLine1: "Software your team actually uses",
-      titleLine2: "- built around how your business works.",
+      titleLine2: "built around how your business works.",
       description:
         "We build web apps, mobile apps, ERP systems, and AI tools - all custom to your operations. No templates, no generic solutions. Just software that fits your workflow and grows with you.",
       ctaPrimary: "Book a Free Discovery Call",
-      ctaSecondary: "See What We Build",
+      ctaSecondary: "View Our Work",
       stats: [
         { value: "100+", label: "Projects Shipped" },
         { value: "95%+", label: "Clients Who Come Back" },
@@ -245,6 +245,15 @@ export const translations = {
       title: "Real feedback from real clients",
       subtitle: "From educational platforms in Kuwait to pharmaceutical & contracting giants in Saudi Arabia - here's what they said after working with us.",
       items: [
+        {
+          quote:
+            "On behalf of Yseer Professional Consulting, we extend our sincere thanks and appreciation to the DevAura Tech team. From day one they understood the nature of our work and our professional identity as an accounting and audit firm, and they delivered a website that truly reflects our standing in the market, with a refined design, outstanding speed and attention to the smallest details. We especially valued their commitment to deadlines, transparent communication, and responsiveness to every note. We have already started receiving client inquiries and job applications through the site. A partner we trust and highly recommend.",
+          author: "Human Resources Management",
+          role: "HR Manager",
+          company: "Yseer Professional Consulting",
+          sector: "Accounting, Audit & Zakat Advisory 🇸🇦",
+          avatar: "",
+        },
         {
           quote:
             "Thank you so much engineer for the website, and God willing this won't be our last collaboration! Thank you for the quick responsiveness and support, and I hope you always remain this cooperative. Thank you all!",
@@ -488,23 +497,23 @@ export const translations = {
   },
   ar: {
     meta: {
-      siteName: "DevAura (ديف أورا)",
+      siteName: "DevAura (ديڤ أورا)",
       companySuffix: "Software House رائد وبيت برمجيات متكامل",
-      homeTitle: "DevAura (ديف أورا) | شركة برمجيات وتطوير أنظمة وتطبيقات ERP - ديف أورا تيك",
+      homeTitle: "DevAura (ديڤ أورا) | شركة برمجيات وتطوير أنظمة وتطبيقات ERP - ديڤ أورا تك",
       homeDescription:
-        "DevAura (ديف أورا تيك) - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM السحابية، حلول الذكاء الاصطناعي، والربط البرمجي في مصر والخليج العربي.",
-      aboutTitle: "عن DevAura (ديف أورا) | Software House رائد وابتكار رقمي",
+        "DevAura (ديڤ أورا تك) - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال، أنظمة ERP وCRM السحابية، حلول الذكاء الاصطناعي، والربط البرمجي في مصر والخليج العربي.",
+      aboutTitle: "عن DevAura (ديڤ أورا) | Software House رائد وابتكار رقمي",
       aboutDescription:
-        "تعرف على ديف أورا تيك DevAura: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
+        "تعرف على ديڤ أورا تك DevAura: نحول احتياجات الشركات إلى حلول برمجية عملية وعالية الجودة تزيد من الكفاءة وتدعم نمو الأعمال.",
       servicesTitle: "خدمات DevAura | تطبيقات، ذكاء اصطناعي وأنظمة ERP متخصصة",
       servicesDescription:
-        "تطوير برمجيات متكامل وشامل من ديف أورا: تطبيقات الويب والموبايل، أنظمة ERP و CRM، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
-      contactTitle: "تواصل مع DevAura (ديف أورا) | ابدأ مشروعك البرمجي",
+        "تطوير برمجيات متكامل وشامل من ديڤ أورا: تطبيقات الويب والموبايل، أنظمة ERP و CRM، حلول الذكاء الاصطناعي، وواجهات الربط البرمجي APIs.",
+      contactTitle: "تواصل مع DevAura (ديڤ أورا) | ابدأ مشروعك البرمجي",
       contactDescription:
-        "تواصل مع فريق ديف أورا تيك DevAura. احصل على استشارة مجانية لمشروعك وناقش متطلباتك التقنية مع خبرائنا الهندسيين.",
-      portfolioTitle: "سابقة أعمال DevAura (ديف أورا) | مشاريع وأنظمة حية",
+        "تواصل مع فريق ديڤ أورا تك DevAura. احصل على استشارة مجانية لمشروعك وناقش متطلباتك التقنية مع خبرائنا الهندسيين.",
+      portfolioTitle: "سابقة أعمال DevAura (ديڤ أورا) | مشاريع وأنظمة حية",
       portfolioDescription:
-        "استعرض سابقة أعمال ديف أورا DevAura: أنظمة ERP سحابية، حلول الذكاء الاصطناعي، تطبيقات الويب والموبايل، وروابط مباشرة لمشاريع عملاء حية في مصر والسعودية والإمارات.",
+        "استعرض سابقة أعمال ديڤ أورا DevAura: أنظمة ERP سحابية، حلول الذكاء الاصطناعي، تطبيقات الويب والموبايل، وروابط مباشرة لمشاريع عملاء حية في مصر والسعودية والإمارات.",
     },
     ticker: "برمجيات مخصصة لمشاكل عمل حقيقية · ويب · موبايل · ذكاء اصطناعي · ERP",
     nav: {
@@ -520,11 +529,11 @@ export const translations = {
     hero: {
       badge: "Software House رائد · ويب · موبايل · ERP · AI",
       titleLine1: "برمجيات يستخدمها فريقك فعلاً",
-      titleLine2: "- مبنية على طريقة عملك أنت.",
+      titleLine2: "ومبنية على طريقة عملك أنت.",
       description:
         "نبني تطبيقات ويب وموبايل وأنظمة ERP وأدوات ذكاء اصطناعي - كلها مخصصة لعملياتك. لا قوالب جاهزة ولا حلول عامة. برمجيات تناسب طريقة عملك وتكبر معك.",
       ctaPrimary: "احجز جلسة اكتشاف مجانية",
-      ctaSecondary: "شوف اللي بنبنيه",
+      ctaSecondary: "استعرض سابقة أعمالنا",
       stats: [
         { value: "+100", label: "مشروع تم تسليمه" },
         { value: "+95%", label: "عملاء عادوا للتعامل مرة ثانية" },
@@ -654,7 +663,7 @@ export const translations = {
       ],
     },
     whyUs: {
-      eyebrow: "ليه ديف أورا؟",
+      eyebrow: "ليه ديڤ أورا؟",
       title: "بنتعامل مع مشروعك كأنه مشروعنا",
       subtitle: "مش بس بنكتب كود على مواصفات. بنسأل ليه، ونقول رأينا بصراحة، ومش بنوقف غير لما يشتغل فعلاً.",
       cards: [
@@ -714,6 +723,15 @@ export const translations = {
       items: [
         {
           quote:
+            "باسم يسير للاستشارات المهنية، نتقدم بخالص الشكر والتقدير لفريق ديڤ أورا تك. من أول يوم فهموا طبيعة عملنا وهويتنا المهنية كمكتب محاسبة ومراجعة، وسلّمونا موقعاً يعكس مكانتنا في السوق بكل احترافية، تصميم راقٍ وسرعة ممتازة واهتمام بأدق التفاصيل. والأهم من هذا كله التزامهم بالمواعيد ووضوحهم في التواصل وتجاوبهم مع كل ملاحظة. والحمد لله بدأت تصلنا استفسارات العملاء وطلبات التوظيف عن طريق الموقع. شريك نعتمد عليه وننصح بالتعامل معه بكل ثقة، وبالتوفيق دائماً.",
+          author: "إدارة الموارد البشرية",
+          role: "مدير الموارد البشرية",
+          company: "يسير للاستشارات المهنية",
+          sector: "المحاسبة والمراجعة والاستشارات الزكوية 🇸🇦",
+          avatar: "",
+        },
+        {
+          quote:
             "شكراً جزيلاً يا هندسة على الموقع، وبإذن الله ما راح يكون آخر تعامل، وشكراً على الرد والاستجابة السريعة، وأتمنى تفضلوا متعاونين دايماً، شكراً لكم جميعاً.",
           author: "إدارة المنصة",
           role: "المشرف العام",
@@ -741,7 +759,7 @@ export const translations = {
         },
         {
           quote:
-            "نجحت ديف أورا في تطوير نظام إداري مخصص لشركتنا ساهم في تقليص وقت معالجة المعاملات بنسبة تجاوزت 60%. قدرتهم على فهم متطلبات العمل وتحويلها إلى برمجيات سهلة وموثوقة هي سر تميزهم الحقيقي.",
+            "نجحت ديڤ أورا في تطوير نظام إداري مخصص لشركتنا ساهم في تقليص وقت معالجة المعاملات بنسبة تجاوزت 60%. قدرتهم على فهم متطلبات العمل وتحويلها إلى برمجيات سهلة وموثوقة هي سر تميزهم الحقيقي.",
           author: "أيمن اللوز",
           role: "رائد أعمال ومدير منتجات رقمية",
           company: "TechProduct Solutions",
@@ -750,7 +768,7 @@ export const translations = {
         },
         {
           quote:
-            "نظام إدارة القضايا والبحث الذكي في المستندات الذي طورته ديف أورا أحدث نقلة نوعية في سرعة الوصول لأرشيف العقود والقضايا. دقة البحث بالذكاء الاصطناعي مذهلة ووفرت عشرات الساعات.",
+            "نظام إدارة القضايا والبحث الذكي في المستندات الذي طورته ديڤ أورا أحدث نقلة نوعية في سرعة الوصول لأرشيف العقود والقضايا. دقة البحث بالذكاء الاصطناعي مذهلة ووفرت عشرات الساعات.",
           author: "د. عبد العزيز الفهيد",
           role: "الشريك التنفيذي",
           company: "مجموعة Smart Law القانونية",
@@ -759,7 +777,7 @@ export const translations = {
         },
         {
           quote:
-            "ربط 25 جامعة سعودية وتوثيق مشاريع التخرج كان تحدياً تقنياً كبيراً، لكن فريق ديف أورا سلم المنظومة بأعلى أداء وأمان سحابي دون أي انقطاع خلال فترات الضغط العالي.",
+            "ربط 25 جامعة سعودية وتوثيق مشاريع التخرج كان تحدياً تقنياً كبيراً، لكن فريق ديڤ أورا سلم المنظومة بأعلى أداء وأمان سحابي دون أي انقطاع خلال فترات الضغط العالي.",
           author: "د. خالد الشمري",
           role: "مشرف المنظومة الأكاديمية",
           company: "منصة Saudi GradeHub الوطنية",
@@ -777,7 +795,7 @@ export const translations = {
         },
         {
           quote:
-            "نظام إدارة التوريدات والعمليات ونقاط البيع المخصص الذي طورته لنا ديف أورا أحدث فارقاً هائلاً في سرعة العمل ودقة جرد المخازن المتعددة وإصدار الفواتير اللحظية بكل سهولة وبدون أي أخطاء.",
+            "نظام إدارة التوريدات والعمليات ونقاط البيع المخصص الذي طورته لنا ديڤ أورا أحدث فارقاً هائلاً في سرعة العمل ودقة جرد المخازن المتعددة وإصدار الفواتير اللحظية بكل سهولة وبدون أي أخطاء.",
           author: "أ. محمد محمود",
           role: "المدير التنفيذي",
           company: "شركة تيتان تريد للتوريدات والتجارة العامة",
@@ -853,7 +871,7 @@ export const translations = {
       badge: "مين احنا",
       heroTitle: "فريق صغير ومركّز - بيسلم برمجيات بتشتغل.",
       heroSubtitle:
-        "ديف أورا بيت برمجيات موجود في مصر، بيشتغل مع عملاء في كل أنحاء العالم العربي. مش وكالة ضخمة فيها طبقات من المديرين - بس مهندسين بيهتموا بيما بيبنوه وبياخدوا مسؤولية كل سطر كود.",
+        "ديڤ أورا بيت برمجيات موجود في مصر، بيشتغل مع عملاء في كل أنحاء العالم العربي. مش وكالة ضخمة فيها طبقات من المديرين - بس مهندسين بيهتموا بيما بيبنوه وبياخدوا مسؤولية كل سطر كود.",
       missionTitle: "رسالتنا",
       missionBody:
         "نساعد الشركات تستبدل العمليات المكسورة ببرمجيات مخصصة - مبنية بشكل سليم، متحقق منها، ومسلّمة مع توثيق كامل وملكية تامة للكود.",
@@ -935,7 +953,7 @@ export const translations = {
       contactHeading: "كلمنا",
       guaranteeTitle: "الكود 100% بتاعك",
       guaranteeSub: "بنوقّع NDA قبل ما نتكلم في أي تفاصيل.",
-      rights: "جميع الحقوق محفوظة. ديف أورا تيك.",
+      rights: "جميع الحقوق محفوظة. ديڤ أورا تك.",
       locations: "القاهرة، مصر · الخليج والسعودية عن بُعد",
       phone: "+201062437507",
       links: {

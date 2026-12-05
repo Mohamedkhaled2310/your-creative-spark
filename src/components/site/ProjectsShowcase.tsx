@@ -127,10 +127,15 @@ export function ProjectsShowcase({
           <BorderBeam duration={14} />
           <div className="grid gap-0 lg:grid-cols-12">
             {/* Left/Main Column: 3D Device & Laptop Window Mockup Container */}
-            <div className="group relative overflow-hidden bg-gradient-to-br from-surface-2 via-surface-3/50 to-surface-2 p-2.5 sm:p-6 lg:col-span-7 flex flex-col justify-center min-h-0 lg:min-h-[460px]">
+            <div className="group relative isolate overflow-hidden p-2.5 sm:p-6 lg:order-2 lg:col-span-7 flex flex-col justify-center min-h-0 lg:min-h-[460px]">
+              {/* Panel backdrop: grid + soft blue glow (matches the site backdrop) */}
+              <div className="pointer-events-none absolute inset-0 -z-10 bg-surface-2/50" />
+              <div className="grid-lines pointer-events-none absolute inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_80%)]" />
+              <div className="pointer-events-none absolute -top-24 start-1/4 -z-10 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 end-0 -z-10 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
 
               {/* Device Window Frame */}
-              <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-border/80 bg-background/90 shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]">
+              <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-border/80 bg-background/90 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.55)] ring-1 ring-primary/10 transition-transform duration-500 group-hover:scale-[1.01]">
                 {/* Browser/System Bar Header */}
                 <div className="flex items-center justify-between border-b border-border/70 bg-surface/80 px-2.5 sm:px-4 py-1.5 sm:py-2.5 backdrop-blur">
                   <div className="flex items-center gap-1.5">
@@ -157,13 +162,14 @@ export function ProjectsShowcase({
                 {/* Screenshot Image Container */}
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-2 cursor-pointer" onClick={() => setSelectedImage(currentProject)}>
                   <img
+                    key={currentProject.id}
                     src={currentProject.image}
                     alt={currentProject.title[lang]}
                     loading="lazy"
                     decoding="async"
                     width={800}
                     height={450}
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="slide-fade-img h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   {/* Subtle Zoom Hint Overlay */}
                   <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">
@@ -177,8 +183,8 @@ export function ProjectsShowcase({
             </div>
 
             {/* Right Column: Clean Visual Hierarchy & Actions */}
-            <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-5 lg:p-8 border-t border-border lg:border-t-0 lg:border-s">
-              <div>
+            <div className="flex flex-col justify-between p-4 sm:p-8 lg:order-1 lg:col-span-5 lg:p-8 border-t border-border lg:border-t-0 lg:border-e">
+              <div key={currentProject.id} className="slide-fade">
                 {/* 1. Single Top Category Badge */}
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold text-accent">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -211,13 +217,13 @@ export function ProjectsShowcase({
                         </span>
                       </div>
                       {currentProject.impactMetric && (
-                        <span className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-300">
+                        <span className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
                           {currentProject.impactMetric.value[lang]}
                         </span>
                       )}
                     </div>
                     {currentProject.impactMetric && (
-                      <div className="text-[9px] sm:text-[10px] font-medium text-emerald-400/90 flex items-center gap-1 mb-2">
+                      <div className="text-[9px] sm:text-[10px] font-medium text-emerald-600 dark:text-emerald-400/90 flex items-center gap-1 mb-2">
                         <Zap className="h-2.5 w-2.5 shrink-0" />
                         <span>{currentProject.impactMetric.label[lang]}</span>
                       </div>
@@ -238,7 +244,7 @@ export function ProjectsShowcase({
                   {currentProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg border border-border/80 bg-surface-2/80 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-muted-foreground font-medium"
+                      className="rounded-full border border-border/70 bg-surface-2/50 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-mono text-muted-foreground font-medium"
                     >
                       {tag}
                     </span>
@@ -247,24 +253,31 @@ export function ProjectsShowcase({
               </div>
 
               {/* 6. Carousel Controls & Action Button */}
-              <div className="mt-4 sm:mt-8 border-t border-border/80 pt-3 sm:pt-6 space-y-3 sm:space-y-4">
+              <div className="relative mt-4 sm:mt-8 border-t border-border/80 pt-3 sm:pt-6 space-y-3 sm:space-y-4">
+                {/* Slide progress drawn on the divider line (no extra height) */}
+                <div className="pointer-events-none absolute -top-px start-0 h-0.5 w-full overflow-hidden rounded-full">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-primary to-accent transition-[width] duration-500 ease-out rtl:bg-gradient-to-l"
+                    style={{ width: `${((currentIndex + 1) / filteredProjects.length) * 100}%` }}
+                  />
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => setSelectedRoiItem(currentProject)}
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 px-3 py-2 sm:py-2.5 text-xs font-bold text-emerald-400 hover:bg-emerald-500/25 transition-colors"
+                    onClick={onConsultClick || (() => setSelectedRoiItem(currentProject))}
+                    className="flex items-center justify-center gap-1.5 rounded-xl bg-primary border border-primary/40 px-3 py-2 sm:py-2.5 text-xs font-semibold text-primary-foreground shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors"
                   >
-                    <TrendingUp className="h-3.5 w-3.5" />
-                    <span>{lang === "ar" ? "دراسة الفوائد" : "ROI Dossier"}</span>
+                    <Sparkles className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "طلب استشارة" : "Consultation"}</span>
                   </button>
 
                   <button
                     type="button"
-                    onClick={onConsultClick || (() => setSelectedRoiItem(currentProject))}
-                    className="flex items-center justify-center gap-1.5 rounded-xl bg-primary/10 border border-primary/30 px-3 py-2 sm:py-2.5 text-xs font-bold text-accent hover:bg-primary/20 transition-colors"
+                    onClick={() => setSelectedRoiItem(currentProject)}
+                    className="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3 py-2 sm:py-2.5 text-xs font-semibold text-emerald-500 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors"
                   >
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>{lang === "ar" ? "طلب استشارة" : "Consultation"}</span>
+                    <TrendingUp className="h-3.5 w-3.5" />
+                    <span>{lang === "ar" ? "دراسة الفوائد" : "ROI Dossier"}</span>
                   </button>
                 </div>
 
@@ -467,7 +480,7 @@ export function ProjectsShowcase({
               <a
                 href={`https://wa.me/201062437507?text=${encodeURIComponent(
                   lang === "ar"
-                    ? `مرحباً ديف أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
+                    ? `مرحباً ديڤ أورا، اطلعت على مشروع (${selectedRoiItem.title.ar}) والفوائد المذكورة فيه، وأرغب في استشارة لبناء نظام مماثل.`
                     : `Hello DevAura, I reviewed the project (${selectedRoiItem.title.en}) and the benefits delivered, and I would like to consult on a similar solution.`
                 )}`}
                 target="_blank"

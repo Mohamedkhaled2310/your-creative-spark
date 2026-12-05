@@ -1,4 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { routeHead } from "@/lib/seo-pages";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Section, SectionHeading } from "@/components/site/Section";
@@ -7,7 +9,7 @@ import { buttonClass } from "@/components/site/Button";
 import { ProjectsShowcase } from "@/components/site/ProjectsShowcase";
 import { RegionalComplianceBanner } from "@/components/site/RegionalComplianceBanner";
 import { useApp } from "@/lib/app-context";
-import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { SEO_KEYWORDS } from "@/lib/translations";
 import {
   Code,
   Layers,
@@ -25,35 +27,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "Software House Services - Web, Mobile, AI & Custom ERP | DevAura Tech" },
-      {
-        name: "description",
-        content:
-          "Explore DevAura Tech services: Web & Mobile Application Development, Custom ERP/CRM Business Systems, AI Solutions & LLM Agents, API Integrations, and Cloud Architecture.",
-      },
-      {
-        name: "keywords",
-        content:
-          "software house services, software company services, custom software, web development services, mobile app development, iOS app, Android app, Flutter development, React Native, custom ERP, CRM system, AI automation, AI agents, API integration, backend engineering, cloud architecture, خدمات برمجة, تصميم تطبيقات, تطوير مواقع, أنظمة إدارية, ذكاء اصطناعي, " +
-          SEO_KEYWORDS.en +
-          ", " +
-          SEO_KEYWORDS.ar,
-      },
-      { property: "og:title", content: "Software House Services - DevAura Tech" },
-      {
-        property: "og:description",
-        content:
-          "End-to-end software development: Web & Mobile Apps, Custom ERP & CRM, AI-powered solutions, APIs and System Integrations.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/services" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-    ],
-  }),
+  head: () => routeHead("/services", "ar"),
   component: Services,
 });
 
@@ -79,7 +53,7 @@ export function Services() {
               className="aurora top-[20%] right-[10%] h-[400px] w-[400px] bg-accent/20 blur-3xl"
               style={{ animationDelay: "-3s" }}
             />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+            <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           <div className="relative mx-auto max-w-7xl">
@@ -246,14 +220,14 @@ export function Services() {
                 {t.servicesPage.ctaSubtitle}
               </p>
               <div className="mt-8">
-                <Link to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
+                <LocalizedLink to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
                   <span>{t.servicesPage.ctaButton}</span>
                   {dir === "rtl" ? (
                     <ArrowLeft className="h-4 w-4" />
                   ) : (
                     <ArrowRight className="h-4 w-4" />
                   )}
-                </Link>
+                </LocalizedLink>
               </div>
             </div>
           </Reveal>

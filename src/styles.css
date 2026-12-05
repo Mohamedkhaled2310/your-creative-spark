@@ -77,8 +77,8 @@
   --input: oklch(0.99 0 0 / 15%);
   --ring: oklch(0.78 0.165 215);
 
-  --font-display: "Cairo", "Alexandria", "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Cairo", "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --gradient-hero:
@@ -136,9 +136,8 @@ html.light {
 }
 
 [dir="rtl"] {
-  font-family: "Cairo", "Alexandria", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  font-weight: 700;
-  line-height: 1.8;
+  font-family: var(--font-body);
+  line-height: 1.85;
 }
 
 [dir="rtl"] h1,
@@ -146,17 +145,9 @@ html.light {
 [dir="rtl"] h3,
 [dir="rtl"] h4,
 [dir="rtl"] .font-display {
-  font-family: "Cairo", "Alexandria", system-ui, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-display);
   letter-spacing: 0;
-  line-height: 1.4;
-}
-
-[dir="rtl"] p,
-[dir="rtl"] span,
-[dir="rtl"] a,
-[dir="rtl"] button {
-  font-weight: 700;
+  line-height: 1.5;
 }
 
 html,
@@ -174,9 +165,12 @@ body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    font-weight: 700;
-    line-height: 1.78;
+    font-weight: 400;
+    line-height: 1.75;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv11", "ss01";
     overflow-x: hidden;
     max-width: 100%;
     transition:
@@ -189,13 +183,12 @@ body {
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
 
   p {
-    font-weight: 700;
     line-height: 1.8;
   }
 }
@@ -221,7 +214,9 @@ html {
 }
 
 @utility surface-card {
-  background-color: var(--surface);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-card);
@@ -456,7 +451,9 @@ html {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: var(--surface);
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-card);
@@ -516,8 +513,9 @@ html {
 }
 
 [dir="rtl"] .eyebrow {
-  letter-spacing: 0.1em;
-  font-family: "Cairo", var(--font-mono);
+  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-weight: 600;
 }
 
 @utility mask-fade-x {
@@ -577,4 +575,162 @@ html {
 
 [dir="rtl"] .footer-draw-link:hover::after {
   transform-origin: right;
+}
+/* Hero entrance: pure CSS so above-the-fold content is visible in the SSR HTML
+   (no JS-gated opacity:0), keeping LCP fast and content crawlable. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-rise {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Site-wide backdrop (light & dark): carry the hero look — grid lines +
+   soft blue aurora — behind every page and section. One fixed layer behind
+   all content, so sections stay transparent and nothing repeats per page.
+   ------------------------------------------------------------------ */
+html {
+  --backdrop-grid: oklch(0.2 0.03 260 / 5.5%);
+  --backdrop-glow-1: oklch(0.6 0.2 250 / 0.3);
+  --backdrop-glow-2: oklch(0.62 0.15 220 / 0.24);
+  --backdrop-glow-3: oklch(0.6 0.2 250 / 0.16);
+}
+
+html.dark {
+  --backdrop-grid: oklch(0.99 0 0 / 4%);
+  --backdrop-glow-1: oklch(0.6 0.23 250 / 0.22);
+  --backdrop-glow-2: oklch(0.78 0.165 215 / 0.13);
+  --backdrop-glow-3: oklch(0.6 0.23 250 / 0.12);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Grid lines — same 72px grid as the hero */
+body::before {
+  background-image:
+    linear-gradient(var(--backdrop-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--backdrop-grid) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 120% 100% at 50% 40%, black 55%, transparent 100%);
+}
+
+/* Blue aurora glows — primary on one side, accent on the other */
+body::after {
+  background:
+    radial-gradient(40rem 32rem at 10% 6%, var(--backdrop-glow-1), transparent 70%),
+    radial-gradient(36rem 30rem at 94% 34%, var(--backdrop-glow-2), transparent 70%),
+    radial-gradient(44rem 28rem at 45% 108%, var(--backdrop-glow-3), transparent 70%);
+}
+
+
+/* Page-hero bottom fades would cut a flat band through the global backdrop */
+.hero-fade {
+  display: none;
+}
+
+
+/* ------------------------------------------------------------------
+   Glass cards: every card with a solid surface background becomes
+   slightly translucent + blurred, so it picks up a hint of the site
+   backdrop (grid + blue glow). Covers the card utilities above and the
+   Tailwind-composed cards (rounded-2xl/3xl + border + bg-surface*).
+   Unlayered on purpose so it wins over Tailwind's layered utilities.
+   ------------------------------------------------------------------ */
+html {
+  --glass-bg: color-mix(in oklab, var(--surface) 72%, transparent);
+  --glass-bg-2: color-mix(in oklab, var(--surface-2) 62%, transparent);
+  --glass-blur: 14px;
+}
+
+html.dark {
+  --glass-bg: color-mix(in oklab, var(--surface) 66%, transparent);
+  --glass-bg-2: color-mix(in oklab, var(--surface-2) 58%, transparent);
+}
+
+:is([class*="rounded-2xl"], [class*="rounded-3xl"])[class~="border"]:is(
+    [class~="bg-surface"],
+    [class~="bg-surface/95"],
+    [class~="bg-surface/90"],
+    [class~="bg-surface/85"],
+    [class~="bg-surface/80"],
+    [class~="bg-card"]
+  ) {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+:is([class*="rounded-2xl"], [class*="rounded-3xl"])[class~="border"]:is(
+    [class~="bg-surface-2"],
+    [class~="bg-surface-2/90"],
+    [class~="bg-surface-2/80"]
+  ) {
+  background-color: var(--glass-bg-2);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+/* Carousel slide change: quick crossfade for the incoming project */
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slide-fade {
+  animation: slide-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Opacity only, so it never overrides the hover zoom transform */
+@keyframes slide-fade-img {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.slide-fade-img {
+  animation: slide-fade-img 0.5s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide-fade,
+  .slide-fade-img {
+    animation: none;
+  }
 }

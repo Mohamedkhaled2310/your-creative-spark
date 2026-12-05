@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo-pages";
 import { useState, useRef, useEffect } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
-import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { SEO_KEYWORDS } from "@/lib/translations";
+import { BrandLogo } from "@/components/site/BrandLogo";
 import { sendContactEmail } from "@/lib/emailjs";
 import { TikTokIcon } from "@/components/icons/TikTokIcon";
 import {
@@ -27,34 +29,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact DevAura Tech - Start Your Software Project | تواصل معنا" },
-      {
-        name: "description",
-        content:
-          "Get in touch with DevAura Tech software house. Book a free project consultation or discuss your custom software requirements with our expert team.",
-      },
-      {
-        name: "keywords",
-        content:
-          "contact software house, hire developers, book software consultation, software project quote, custom software developers, تواصل مع شركة برمو, طلب استشارة برمجية, طلب عرض سعر برمجيات, " +
-          SEO_KEYWORDS.en +
-          ", " +
-          SEO_KEYWORDS.ar,
-      },
-      { property: "og:title", content: "Contact DevAura Tech - Software House" },
-      {
-        property: "og:description",
-        content: "Book a free 30-minute discovery session with our software development experts.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/contact" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-    ],
-  }),
+  head: () => routeHead("/contact", "ar"),
   component: Contact,
 });
 
@@ -91,8 +66,8 @@ function CustomSelect({
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className={`w-full flex items-center justify-between rounded-xl border px-4 py-3 text-xs text-foreground outline-none transition-all duration-200 ${isOpen
-            ? "border-primary ring-2 ring-primary/20 bg-surface/90 shadow-lg"
-            : "border-input bg-surface-2/60 hover:border-primary/40 hover:bg-surface-2"
+          ? "border-primary ring-2 ring-primary/20 bg-surface/90 shadow-lg"
+          : "border-input bg-surface-2/60 hover:border-primary/40 hover:bg-surface-2"
           }`}
       >
         <span className="flex items-center gap-2 truncate">
@@ -121,8 +96,8 @@ function CustomSelect({
                     setIsOpen(false);
                   }}
                   className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-xs text-start transition-all duration-150 ${isSelected
-                      ? "bg-primary/15 font-bold text-primary"
-                      : "text-foreground hover:bg-surface-2/80 hover:text-accent"
+                    ? "bg-primary/15 font-bold text-primary"
+                    : "text-foreground hover:bg-surface-2/80 hover:text-accent"
                     }`}
                 >
                   <span className="truncate me-2">{opt}</span>
@@ -200,7 +175,7 @@ export function Contact() {
             className="aurora top-[20%] left-[10%] h-[400px] w-[400px] bg-accent/20 blur-3xl"
             style={{ animationDelay: "-5s" }}
           />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+          <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         </div>
 
         <div className="relative mx-auto grid max-w-6xl gap-10 pt-4 sm:pt-8 lg:grid-cols-12">
@@ -250,11 +225,7 @@ export function Contact() {
             <Reveal delay={200}>
               <div className="card-pro mt-5 p-7">
                 <div className="flex items-center justify-between border-b border-border/70 pb-4">
-                  <img
-                    src={getLogoPath(lang, theme)}
-                    alt={lang === "ar" ? "ديف أورا تيك" : "DevAura Tech"}
-                    className="brand-logo-cropped h-7 w-auto"
-                  />
+                  <BrandLogo lang={lang} markClassName="h-7" textClassName="text-base" />
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent">
                     <Mail className="h-4 w-4" />
                   </div>
@@ -320,7 +291,7 @@ export function Contact() {
                       <span>Instagram</span>
                     </a>
                     <a
-                      href="https://www.facebook.com/profile.php?id=61594002371543"
+                      href="https://www.facebook.com/devauratech"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2 rounded-xl border border-border bg-surface/70 px-3 py-1.5 text-xs font-semibold text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2 hover:text-accent"
@@ -419,8 +390,8 @@ export function Contact() {
                             if (!emailTouched) setEmailTouched(true);
                           }}
                           className={`${fieldClass} ${emailTouched && formData.email && !isEmailFieldValid
-                              ? "border-destructive focus:border-destructive ring-1 ring-destructive/30"
-                              : ""
+                            ? "border-destructive focus:border-destructive ring-1 ring-destructive/30"
+                            : ""
                             }`}
                           placeholder={t.contactPage.formEmailPlaceholder}
                         />

@@ -9,34 +9,34 @@ export type Theme = "light" | "dark";
 
 export const HERO_IMAGES = {
   en: {
-    light: "/photo/hero_full_light.png",
-    dark: "/photo/hero_full_dark.png",
+    light: "/photo/hero_full_light.webp",
+    dark: "/photo/hero_full_dark.webp",
   },
   ar: {
-    light: "/photo/hero_full_light.png",
-    dark: "/photo/hero_full_dark.png",
+    light: "/photo/hero_full_light.webp",
+    dark: "/photo/hero_full_dark.webp",
   },
 };
 
 export const ABOUT_IMAGES = {
   en: {
-    light: "/photo/about_full_light.png",
-    dark: "/photo/about_full_dark.png",
+    light: "/photo/about_full_light.webp",
+    dark: "/photo/about_full_dark.webp",
   },
   ar: {
-    light: "/photo/about_full_light.png",
-    dark: "/photo/about_full_dark.png",
+    light: "/photo/about_full_light.webp",
+    dark: "/photo/about_full_dark.webp",
   },
 };
 
 export const SERVICES_IMAGES = {
   en: {
-    light: "/photo/services_full_light.png",
-    dark: "/photo/services_full_dark.png",
+    light: "/photo/services_full_light.webp",
+    dark: "/photo/services_full_dark.webp",
   },
   ar: {
-    light: "/photo/services_full_light.png",
-    dark: "/photo/services_full_dark.png",
+    light: "/photo/services_full_light.webp",
+    dark: "/photo/services_full_dark.webp",
   },
 };
 

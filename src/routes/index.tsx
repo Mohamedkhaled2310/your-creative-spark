@@ -1,4 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { routeHead } from "@/lib/seo-pages";
 import { useState } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -23,7 +25,7 @@ import { SpotlightCard } from "@/components/site/SpotlightCard";
 import { BorderBeam } from "@/components/site/BorderBeam";
 import { Magnetic } from "@/components/site/Magnetic";
 import { useApp } from "@/lib/app-context";
-import { techStackList, getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { techStackList, SEO_KEYWORDS } from "@/lib/translations";
 import {
   Code,
   Smartphone,
@@ -45,48 +47,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title: "DevAura (ديف أورا) | شركة برمجيات وتطوير تطبيقات وأنظمة ERP - DevAura Tech",
-      },
-      {
-        name: "description",
-        content:
-          "DevAura Tech (ديف أورا) - شركة برمجيات و Software House رائد متخصص في تطوير تطبيقات الويب والجوال (iOS & Android)، أنظمة ERP وCRM المتكاملة، حلول الذكاء الاصطناعي، وتكامل الأنظمة للشركات في مصر والشرق الأوسط والخليج العربي.",
-      },
-      {
-        name: "keywords",
-        content:
-          "devaura, devaura tech, ديف أورا, ديف اورا, software house, software house in egypt, software house egypt, software company, best software house, custom software development company, web development, mobile app development, شركة برمجة, شركة برمجيات, بيت برمجيات, افضل شركة برمجيات, شركات برمجة في مصر, تطوير تطبيقات, انظمة ERP, ذكاء اصطناعي, " +
-          SEO_KEYWORDS.en +
-          ", " +
-          SEO_KEYWORDS.ar,
-      },
-      { name: "geo.region", content: "EG-C" },
-      { name: "geo.placename", content: "Cairo, Egypt" },
-      { name: "geo.position", content: "30.0444;31.2357" },
-      { name: "ICBM", content: "30.0444, 31.2357" },
-      { property: "og:site_name", content: "DevAura" },
-      { property: "og:title", content: "DevAura (ديف أورا) | بيت البرمجيات وتطوير الأنظمة والتطبيقات" },
-      {
-        property: "og:description",
-        content:
-          "DevAura Tech (ديف أورا) - بيت برمجيات رائد يبني تطبيقات الويب والموبايل والأنظمة الإدارية ERP وحلول الذكاء الاصطناعي مع ملكية كاملة للكود.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura | Leading Software House & Digital Solutions" },
-      {
-        name: "twitter:description",
-        content:
-          "DevAura Tech - Modern, scalable, and reliable digital solutions: Web & mobile applications, custom business systems, and AI solutions.",
-      },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-    ],
-  }),
+  head: () => routeHead("/", "ar"),
   component: Home,
 });
 
@@ -95,7 +56,7 @@ const processStepIcons = [ShieldCheck, Layers, Zap, Cloud];
 
 import { getHeroImage } from "@/lib/dynamic-images";
 
-function Home() {
+export function Home() {
   const { t, dir, lang, theme } = useApp();
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
 
@@ -115,125 +76,105 @@ function Home() {
               style={{ animationDelay: "-5s" }}
             />
             <div className="scanline absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-primary/10 via-accent/5 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+            <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           <div className="relative mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
-                className={`lg:col-span-6 text-center ${
-                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
-                }`}
+                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                  }`}
               >
-                <Reveal>
-                  <div
-                    className={`flex justify-center ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface/90 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10 max-w-full text-center whitespace-nowrap">
-                      <span className="relative flex h-2 w-2 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
-                      </span>
-                      <Sparkles className="h-3.5 w-3.5 text-accent shrink-0" />
-                      <span>{t.hero.badge}</span>
+                <div className="hero-in flex justify-center lg:justify-start">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-surface/80 px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium text-muted-foreground backdrop-blur-xl max-w-full whitespace-nowrap">
+                    <span className="relative flex h-2 w-2 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-success" />
                     </span>
-                  </div>
-                </Reveal>
+                    <span className="text-foreground">{t.hero.badge}</span>
+                  </span>
+                </div>
 
-                <Reveal delay={100}>
-                  <h1 className="mt-6 text-3xl font-extrabold text-balance sm:text-4xl md:text-5xl lg:text-[3.25rem] leading-[1.18] tracking-tight">
-                    <span className="text-foreground">{t.hero.titleLine1}</span>
-                    <br />
-                    <span className="bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text text-transparent drop-shadow-sm text-shimmer-subtle">
-                      {t.hero.titleLine2}
-                    </span>
-                  </h1>
-                </Reveal>
+                <h1 className="hero-rise mt-6 font-display text-[2.15rem] font-bold leading-[1.12] tracking-tight text-balance sm:text-5xl lg:text-[3.6rem] rtl:text-[2rem] rtl:leading-[1.45] rtl:tracking-normal rtl:sm:text-[2.75rem] rtl:lg:text-[3.05rem]">
+                  <span className="block text-foreground">{t.hero.titleLine1}</span>
+                  <span className="mt-1 block bg-gradient-to-r from-primary via-accent to-sky-400 bg-clip-text pb-1 text-transparent rtl:bg-gradient-to-l">
+                    {t.hero.titleLine2}
+                  </span>
+                </h1>
 
-                <Reveal delay={200}>
-                  <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-muted-foreground leading-relaxed md:text-lg">
-                    {t.hero.description}
-                  </p>
-                </Reveal>
+                <p
+                  className="hero-in mt-6 max-w-xl mx-auto lg:mx-0 text-base leading-[1.85] text-muted-foreground md:text-lg"
+                  style={{ animationDelay: "120ms" }}
+                >
+                  {t.hero.description}
+                </p>
 
-                <Reveal delay={300}>
-                  <div
-                    className={`mt-8 flex flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
-                  >
-                    <Magnetic>
-                      <button
-                        type="button"
-                        onClick={() => setIsConsultModalOpen(true)}
-                        className={buttonClass(
-                          "primary",
-                          "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold shadow-2xl shadow-primary/30 hover:scale-[1.02] transition-transform duration-200"
-                        )}
-                      >
-                        <Sparkles className="h-4 w-4 me-2 animate-pulse" />
-                        <span>{t.hero.ctaPrimary}</span>
-                        {dir === "rtl" ? (
-                          <ArrowLeft className="h-4 w-4 ms-2" />
-                        ) : (
-                          <ArrowRight className="h-4 w-4 ms-2" />
-                        )}
-                      </button>
-                    </Magnetic>
-                    <Link
-                      to="/services"
+                <div
+                  className="hero-in mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center lg:justify-start"
+                  style={{ animationDelay: "200ms" }}
+                >
+                  <Magnetic>
+                    <button
+                      type="button"
+                      onClick={() => setIsConsultModalOpen(true)}
                       className={buttonClass(
-                        "outline",
-                        "px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold hover:border-primary/50"
+                        "primary",
+                        "w-full sm:w-auto px-7 py-3.5 text-sm font-semibold shadow-xl shadow-primary/25 transition-transform duration-200 hover:scale-[1.02]",
                       )}
                     >
-                      {t.hero.ctaSecondary}
-                    </Link>
-                    <a
-                      href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                        lang === "ar"
-                          ? "مرحباً ديف أورا تيك 👋\nأود الحصول على بروفايل الشركة (Company Profile PDF) للاطلاع على سابقة الأعمال والخدمات."
-                          : "Hello DevAura Tech 👋\nI would like to receive the official Company Profile PDF to review your portfolio and services."
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-border/80 bg-surface/80 px-5 sm:px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold text-muted-foreground hover:text-foreground hover:border-accent/50 transition-all shadow-sm"
-                    >
-                      <FileText className="h-4 w-4 text-accent" />
-                      <span>{lang === "ar" ? "بروفايل الشركة PDF" : "Company Profile PDF"}</span>
-                    </a>
-                  </div>
-                </Reveal>
-
-                {/* Trust guarantee micro-pills */}
-                <Reveal delay={350}>
-                  <div
-                    className={`mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[11px] font-medium text-muted-foreground ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
+                      <span>{t.hero.ctaPrimary}</span>
+                      {dir === "rtl" ? (
+                        <ArrowLeft className="h-4 w-4 ms-2" />
+                      ) : (
+                        <ArrowRight className="h-4 w-4 ms-2" />
+                      )}
+                    </button>
+                  </Magnetic>
+                  <LocalizedLink
+                    to="/portfolio"
+                    className={buttonClass(
+                      "outline",
+                      "w-full sm:w-auto px-7 py-3.5 text-sm font-semibold hover:border-primary/50",
+                    )}
                   >
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="text-success">✓</span>
-                      <span>{lang === "ar" ? "استشارة فنية مجانية" : "Free Discovery Call"}</span>
+                    {t.hero.ctaSecondary}
+                  </LocalizedLink>
+                </div>
+
+                <div
+                  className="hero-in mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-xs text-muted-foreground lg:justify-start"
+                  style={{ animationDelay: "280ms" }}
+                >
+                  {[
+                    lang === "ar" ? "استشارة فنية مجانية" : "Free discovery call",
+                    lang === "ar" ? "اتفاقية NDA لحماية فكرتك" : "Signed NDA",
+                    lang === "ar" ? "ملكية 100% للكود" : "100% code ownership",
+                  ].map((item) => (
+                    <span key={item} className="inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-success shrink-0" />
+                      <span>{item}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="text-success">✓</span>
-                      <span>{lang === "ar" ? "اتفاقية NDA لحماية فكرتك" : "Signed NDA Guarantee"}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="text-success">✓</span>
-                      <span>{lang === "ar" ? "ملكية 100% للكود" : "100% Code Ownership"}</span>
-                    </span>
-                  </div>
-                </Reveal>
+                  ))}
+                  <a
+                    href={`https://wa.me/201062437507?text=${encodeURIComponent(
+                      lang === "ar"
+                        ? "مرحباً ديڤ أورا تك 👋\nأود الحصول على بروفايل الشركة (Company Profile PDF) للاطلاع على سابقة الأعمال والخدمات."
+                        : "Hello DevAura Tech 👋\nI would like to receive the official Company Profile PDF to review your portfolio and services.",
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-accent underline-offset-4 hover:underline"
+                  >
+                    <FileText className="h-3.5 w-3.5 shrink-0" />
+                    <span>{lang === "ar" ? "بروفايل الشركة PDF" : "Company profile (PDF)"}</span>
+                  </a>
+                </div>
               </div>
 
               {/* Dynamic Image Column with IDE/Browser Chrome */}
-              <div className="lg:col-span-6">
-                <Reveal delay={250}>
+              <div className="lg:col-span-6 lg:self-start lg:mt-2">
+                <div className="hero-in" style={{ animationDelay: "160ms" }}>
                   <div className="relative group rounded-3xl border border-border/80 bg-surface/90 p-2 shadow-2xl backdrop-blur-2xl transition-all duration-500 hover:border-primary/40">
                     <BorderBeam duration={14} />
                     <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-primary/30 via-accent/20 to-sky-500/30 opacity-40 blur-2xl group-hover:opacity-70 transition duration-700 pointer-events-none" />
@@ -261,7 +202,7 @@ function Home() {
                         src={getHeroImage(lang, theme)}
                         alt={
                           lang === "ar"
-                            ? "فريق عمل ديف أورا تيك لتطوير البرمجيات والكود"
+                            ? "فريق عمل ديڤ أورا تك لتطوير البرمجيات والكود"
                             : "DevAura Tech Software Engineering Team & Live Code"
                         }
                         loading="eager"
@@ -284,12 +225,12 @@ function Home() {
                       </div>
                     </div>
                   </div>
-                </Reveal>
+                </div>
               </div>
             </div>
 
             {/* Stats Counter Bar with CountUp and Spotlight */}
-            <Reveal delay={400}>
+            <div className="hero-in" style={{ animationDelay: "320ms" }}>
               <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border/60 shadow-2xl sm:grid-cols-3">
                 {t.hero.stats.map((s, idx) => (
                   <SpotlightCard
@@ -306,23 +247,23 @@ function Home() {
                   </SpotlightCard>
                 ))}
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
         {/* Tech Marquee */}
-        <div className="border-y border-border bg-surface/30 py-5">
+        < div className="border-y border-border bg-surface/30 py-5" >
           <div className="mx-auto max-w-6xl px-6">
             <p className="eyebrow mb-5 text-center text-xs font-semibold">{t.techMarquee.label}</p>
             <Marquee items={techStackList} />
           </div>
-        </div>
+        </div >
 
         {/* Client Trust Marquee */}
-        <ClientTrustMarquee />
+        < ClientTrustMarquee />
 
         {/* Intro Mission Statement */}
-        <Section className="py-10 md:py-14">
+        < Section className="py-10 md:py-14" >
           <div className="grid items-center gap-10 md:grid-cols-2">
             <Reveal>
               <div className={`relative text-center ${dir === "rtl" ? "md:text-right" : "md:text-left"}`}>
@@ -357,10 +298,10 @@ function Home() {
               </div>
             </Reveal>
           </div>
-        </Section>
+        </Section >
 
         {/* Who We Serve / Audiences */}
-        <Section className="py-10 md:py-14">
+        < Section className="py-10 md:py-14" >
           <SectionHeading
             eyebrow={t.audiences.eyebrow}
             title={t.audiences.title}
@@ -383,10 +324,10 @@ function Home() {
               </Reveal>
             ))}
           </div>
-        </Section>
+        </Section >
 
         {/* Services & Capabilities */}
-        <Section className="py-10 md:py-14">
+        < Section className="py-10 md:py-14" >
           <SectionHeading
             eyebrow={t.servicesSection.eyebrow}
             title={t.servicesSection.title}
@@ -424,7 +365,7 @@ function Home() {
           </div>
 
           <div className="mt-12 text-center">
-            <Link to="/services" className={buttonClass("outline", "px-7 py-3")}>
+            <LocalizedLink to="/services" className={buttonClass("outline", "px-7 py-3")}>
               <span>
                 {lang === "ar" ? "عرض كافة الخدمات والتفاصيل" : "View All Services & Details"}
               </span>
@@ -433,40 +374,40 @@ function Home() {
               ) : (
                 <ArrowRight className="h-4 w-4" />
               )}
-            </Link>
+            </LocalizedLink>
           </div>
-        </Section>
+        </Section >
 
         {/* Real Projects & Services Showcase */}
-        <Section className="py-10 md:py-14 border-t border-border/70 bg-surface/20">
+        < Section className="py-10 md:py-14 border-t border-border/70 bg-surface/20" >
           <ProjectsShowcase onConsultClick={() => setIsConsultModalOpen(true)} />
           <div className="mt-12">
             <RegionalComplianceBanner />
           </div>
-        </Section>
+        </Section >
 
         {/* Free 24-Hour Consultation & NDA Guarantee Section */}
-        <Section className="py-10 md:py-14">
+        < Section className="py-10 md:py-14" >
           <FreeConsultationSection onOpenModal={() => setIsConsultModalOpen(true)} />
-        </Section>
+        </Section >
 
         {/* Interactive Scope & Timeline Estimator */}
-        <Section className="py-10 md:py-14 border-t border-border/60 bg-surface/15">
+        < Section className="py-10 md:py-14 border-t border-border/60 bg-surface/15" >
           <ProjectCostEstimator onOpenConsultModal={() => setIsConsultModalOpen(true)} />
-        </Section>
+        </Section >
 
         {/* Before vs After Digital Transformation Section */}
-        <Section className="py-12 md:py-16 border-t border-border/60 bg-surface/20">
+        < Section className="py-12 md:py-16 border-t border-border/60 bg-surface/20" >
           <BeforeAfterSection onOpenConsultModal={() => setIsConsultModalOpen(true)} />
-        </Section>
+        </Section >
 
         {/* The Decisive Comparison Matrix: DevAura vs Freelancers vs Traditional Agencies */}
-        <Section className="py-12 md:py-16 border-t border-border/60 bg-surface/25">
+        < Section className="py-12 md:py-16 border-t border-border/60 bg-surface/25" >
           <ComparisonMatrix />
-        </Section>
+        </Section >
 
         {/* Why Choose Us */}
-        <Section className="py-10 md:py-14">
+        < Section className="py-10 md:py-14" >
           <SectionHeading
             eyebrow={t.whyUs.eyebrow}
             title={t.whyUs.title}
@@ -494,12 +435,12 @@ function Home() {
               </Reveal>
             ))}
           </div>
-        </Section>
+        </Section >
 
         {/* Engineering Standards & Commitments */}
-        <Section className="py-10 md:py-14 border-t border-border/60 bg-surface/30">
+        < Section className="py-10 md:py-14 border-t border-border/60 bg-surface/30" >
           <EngineeringGuaranteesSection />
-        </Section>
+        </Section >
         <Section className="py-10 md:py-14">
           <SectionHeading
             eyebrow={t.process.eyebrow}
@@ -564,15 +505,15 @@ function Home() {
                       <span>{t.cta.primary}</span>
                     </button>
                   </Magnetic>
-                  <Link to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
+                  <LocalizedLink to="/contact" className={buttonClass("outline", "px-7 py-3.5 text-sm")}>
                     {t.cta.secondary}
-                  </Link>
+                  </LocalizedLink>
                 </div>
               </div>
             </div>
           </Reveal>
         </Section>
-      </main>
+      </main >
 
       <SiteFooter />
 
@@ -584,6 +525,6 @@ function Home() {
 
       {/* Sticky Quick Action Mobile Bottom Bar */}
       <MobileBottomBar onOpenConsultModal={() => setIsConsultModalOpen(true)} />
-    </div>
+    </div >
   );
 }

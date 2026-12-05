@@ -291,7 +291,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           </div>
 
           <div className="mt-6 text-center">
-            <h1 className="text-2xl font-bold text-foreground">لوحة تحكم محتوى ديف أورا</h1>
+            <h1 className="text-2xl font-bold text-foreground">لوحة تحكم محتوى ديڤ أورا</h1>
             <p className="mt-2 text-xs text-muted-foreground">
               DevAura Tech - CMS & Content Management
             </p>
@@ -308,8 +308,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="••••••"
                 className={`w-full rounded-xl border px-4 py-3 text-center text-lg tracking-widest outline-none transition ${pinError
-                    ? "border-destructive bg-destructive/10 text-destructive"
-                    : "border-input bg-surface-2/70 text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  ? "border-destructive bg-destructive/10 text-destructive"
+                  : "border-input bg-surface-2/70 text-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
                   }`}
                 autoFocus
               />
@@ -349,7 +349,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold text-foreground">لوحة تحكم ديف أورا (CMS)</h1>
+              <h1 className="text-base font-bold text-foreground">لوحة تحكم ديڤ أورا (CMS)</h1>
               <p className="text-[11px] text-muted-foreground">
                 إدارة المشاريع الحية، سابقة الأعمال، وبيانات التواصل
               </p>
@@ -432,8 +432,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <button
             onClick={() => setActiveTab("live-projects")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "live-projects"
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+              : "bg-surface-2 text-muted-foreground hover:text-foreground"
               }`}
           >
             المشاريع والروابط الحية ({liveProjects.length})
@@ -442,8 +442,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <button
             onClick={() => setActiveTab("visual-projects")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "visual-projects"
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+              : "bg-surface-2 text-muted-foreground hover:text-foreground"
               }`}
           >
             سابقة الأعمال المصورة ({visualProjects.length})
@@ -452,8 +452,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <button
             onClick={() => setActiveTab("company")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "company"
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+              : "bg-surface-2 text-muted-foreground hover:text-foreground"
               }`}
           >
             بيانات الشركة والتواصل
@@ -462,8 +462,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <button
             onClick={() => setActiveTab("stats")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "stats"
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+              : "bg-surface-2 text-muted-foreground hover:text-foreground"
               }`}
           >
             الإحصائيات والشريط المتحرك
@@ -472,8 +472,8 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
           <button
             onClick={() => setActiveTab("github")}
             className={`rounded-xl px-4 py-2 text-xs font-bold transition-all ${activeTab === "github"
-                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                : "bg-surface-2 text-muted-foreground hover:text-foreground"
+              ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+              : "bg-surface-2 text-muted-foreground hover:text-foreground"
               }`}
           >
             🔑 إعدادات ربط GitHub
@@ -662,7 +662,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = ${JSON.string
 
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1">
-                    رابط صفحة تيك توك (TikTok)
+                    رابط صفحة تك توك (TikTok)
                   </label>
                   <input
                     type="text"

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { routeHead } from "@/lib/seo-pages";
 import { useState, useMemo } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
@@ -38,47 +39,7 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/portfolio")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Portfolio & Live Client Case Studies - DevAura Tech | سابقة أعمالنا ومشاريعنا الحية",
-      },
-      {
-        name: "description",
-        content:
-          "Explore DevAura Tech's live software portfolio: Custom ERPs, web & mobile applications, AI solutions, security tools, and verified live client platforms across Egypt, UAE, and KSA.",
-      },
-      {
-        name: "keywords",
-        content:
-          "software portfolio, custom ERP systems, live client projects, software case studies, web development showcase, AI solutions portfolio, سابقة أعمال برمجة, مشاريع برمجية حية, أنظمة ERP مخصصة, تطبيقات ويب وموبايل, ديف أورا تيك, " +
-          SEO_KEYWORDS.ar +
-          ", " +
-          SEO_KEYWORDS.en,
-      },
-      { property: "og:title", content: "DevAura Tech - Live Portfolio & Software Case Studies" },
-      {
-        property: "og:description",
-        content:
-          "Discover our production-ready ERPs, corporate web portals, AI platforms, and direct live client deployments.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/portfolio" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "DevAura Tech - Software House & Digital Solutions" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "DevAura Tech - Live Portfolio & Software Case Studies" },
-      {
-        name: "twitter:description",
-        content:
-          "Discover our production-ready ERPs, corporate web portals, AI platforms, and direct live client deployments.",
-      },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-    ],
-  }),
+  head: () => routeHead("/portfolio", "ar"),
   component: PortfolioPage,
 });
 
@@ -148,7 +109,7 @@ export function PortfolioPage() {
               className="aurora top-[25%] right-[10%] h-[450px] w-[450px] bg-accent/20 blur-3xl"
               style={{ animationDelay: "-3s" }}
             />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+            <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           <div className="relative mx-auto max-w-6xl text-center">
@@ -230,7 +191,7 @@ export function PortfolioPage() {
                 </a>
 
                 <a
-                  href="https://wa.me/201062437507?text=مرحباً%20ديف%20أورا،%20اطلعت%20على%20سابقة%20أعمالكم%20وأرغب%20في%20مناقشة%20مشروع%20برمجي"
+                  href="https://wa.me/201062437507?text=مرحباً%20ديڤ%20أورا،%20اطلعت%20على%20سابقة%20أعمالكم%20وأرغب%20في%20مناقشة%20مشروع%20برمجي"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-3 text-xs sm:text-sm font-bold text-emerald-400 transition-all duration-200 hover:bg-emerald-500/20 hover:scale-[1.02]"
@@ -259,8 +220,8 @@ export function PortfolioPage() {
                         type="button"
                         onClick={() => setActiveCategory(cat.id)}
                         className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${isActive
-                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
-                            : "border border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                          ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
+                          : "border border-border bg-surface text-muted-foreground hover:border-primary/40 hover:text-foreground"
                           }`}
                       >
                         {cat.label[lang]}
@@ -295,11 +256,10 @@ export function PortfolioPage() {
                       key={m.id}
                       type="button"
                       onClick={() => setActiveMarket(m.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-200 ${
-                        isActive
-                          ? "bg-accent/20 border border-accent/40 text-accent shadow-sm"
-                          : "border border-border/70 bg-surface/70 text-muted-foreground hover:text-foreground hover:border-border"
-                      }`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-200 ${isActive
+                        ? "bg-accent/20 border border-accent/40 text-accent shadow-sm"
+                        : "border border-border/70 bg-surface/70 text-muted-foreground hover:text-foreground hover:border-border"
+                        }`}
                     >
                       <span>{m.flag}</span>
                       <span>{m.label[lang]}</span>
@@ -490,7 +450,7 @@ export function PortfolioPage() {
                       <a
                         href={`https://wa.me/201062437507?text=${encodeURIComponent(
                           lang === "ar"
-                            ? `مرحباً ديف أورا، اطلعت على مشروعكم الحي (${item.title.ar}) والفوائد المذكورة فيه، وأرغب في طلب نظام مشابه لشركتي يحقق نفس النتائج.`
+                            ? `مرحباً ديڤ أورا، اطلعت على مشروعكم الحي (${item.title.ar}) والفوائد المذكورة فيه، وأرغب في طلب نظام مشابه لشركتي يحقق نفس النتائج.`
                             : `Hello DevAura, I reviewed your live project (${item.title.en}) and the business benefits delivered, and I would like to request a similar solution for my company.`
                         )}`}
                         target="_blank"
@@ -850,7 +810,7 @@ export function PortfolioPage() {
               <a
                 href={`https://wa.me/201062437507?text=${encodeURIComponent(
                   lang === "ar"
-                    ? `مرحباً ديف أورا، اطلعت على دراسة فوائد مشروع (${selectedRoiProject.title.ar}) والنتائج المحققة، وأرغب في مناقشة نظام مماثل لشركتي.`
+                    ? `مرحباً ديڤ أورا، اطلعت على دراسة فوائد مشروع (${selectedRoiProject.title.ar}) والنتائج المحققة، وأرغب في مناقشة نظام مماثل لشركتي.`
                     : `Hello DevAura, I reviewed the ROI dossier for (${selectedRoiProject.title.en}) and would like to discuss building a similar system for my company.`
                 )}`}
                 target="_blank"

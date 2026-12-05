@@ -39,21 +39,21 @@ export function ConsultationModal({
   const projectTypes =
     lang === "ar"
       ? [
-          { id: "web", title: "تطبيق ويب / منصة", desc: "React, Next.js, Laravel, Cloud Web Platform" },
-          { id: "mobile", title: "تطبيق جوال (iOS & Android)", desc: "Flutter / React Native" },
-          { id: "erp", title: "نظام إداري مخصص / ERP", desc: "أنظمة إدارة الشركات والمخازن (PostgreSQL / MySQL / MongoDB)" },
-          { id: "ai", title: "حلول الذكاء الاصطناعي والأتمتة", desc: "AI Agents, LLM, n8n, Workflow Automation" },
-          { id: "api", title: "ربط أنظمة وبوابات APIs", desc: "Payment Gateways, REST/GraphQL" },
-          { id: "marketing", title: "تسويق وهوية بصرية وصناعة محتوى", desc: "إعلانات ممولة، هوية تجارية، كتابة إعلانية" },
-        ]
+        { id: "web", title: "تطبيق ويب / منصة", desc: "React, Next.js, Laravel, Cloud Web Platform" },
+        { id: "mobile", title: "تطبيق جوال (iOS & Android)", desc: "Flutter / React Native" },
+        { id: "erp", title: "نظام إداري مخصص / ERP", desc: "أنظمة إدارة الشركات والمخازن (PostgreSQL / MySQL / MongoDB)" },
+        { id: "ai", title: "حلول الذكاء الاصطناعي والأتمتة", desc: "AI Agents, LLM, n8n, Workflow Automation" },
+        { id: "api", title: "ربط أنظمة وبوابات APIs", desc: "Payment Gateways, REST/GraphQL" },
+        { id: "marketing", title: "تسويق وهوية بصرية وصناعة محتوى", desc: "إعلانات ممولة، هوية تجارية، كتابة إعلانية" },
+      ]
       : [
-          { id: "web", title: "Web Platform / SaaS", desc: "React, Next.js, Laravel, Cloud Web Platform" },
-          { id: "mobile", title: "Mobile App (iOS & Android)", desc: "Flutter / React Native" },
-          { id: "erp", title: "Custom ERP & Business System", desc: "Enterprise Operations & ERP (PostgreSQL / MySQL / MongoDB)" },
-          { id: "ai", title: "AI & Automation Solution", desc: "AI Agents, LLM, n8n, Workflow Automation" },
-          { id: "api", title: "API Integration & Cloud", desc: "Payment Gateways, REST/GraphQL" },
-          { id: "marketing", title: "Marketing, Branding & Content", desc: "Paid Ads, Visual Identity & Copywriting" },
-        ];
+        { id: "web", title: "Web Platform / SaaS", desc: "React, Next.js, Laravel, Cloud Web Platform" },
+        { id: "mobile", title: "Mobile App (iOS & Android)", desc: "Flutter / React Native" },
+        { id: "erp", title: "Custom ERP & Business System", desc: "Enterprise Operations & ERP (PostgreSQL / MySQL / MongoDB)" },
+        { id: "ai", title: "AI & Automation Solution", desc: "AI Agents, LLM, n8n, Workflow Automation" },
+        { id: "api", title: "API Integration & Cloud", desc: "Payment Gateways, REST/GraphQL" },
+        { id: "marketing", title: "Marketing, Branding & Content", desc: "Paid Ads, Visual Identity & Copywriting" },
+      ];
 
   const budgetRanges =
     lang === "ar"
@@ -64,17 +64,13 @@ export function ConsultationModal({
     const selectedTypeObj = projectTypes.find((p) => p.id === projectType);
     const typeLabel = selectedTypeObj ? selectedTypeObj.title : projectType || "غير محدد";
 
-    const textAr = `مرحباً ديف أورا تيك 👋\nأود طلب استشارة وتكلفة لمشروع برمجيات:\n\n• نوع المشروع: ${typeLabel}\n• الميزانية التقديرية: ${
-      budget || "لم تحدد بعد"
-    }\n• الاسم: ${name || "غير مذكور"}\n• الهاتف/الواتساب: ${phone || "غير مذكور"}\n• البريد: ${
-      email || "غير مذكور"
-    }\n• تفاصيل أولية: ${details || "لا توجد تفاصيل إضافية"}\n\nأرجو التواصل لتحديد موعد الاستشارة وتوقيع اتفاقية NDA.`;
+    const textAr = `مرحباً ديڤ أورا تك 👋\nأود طلب استشارة وتكلفة لمشروع برمجيات:\n\n• نوع المشروع: ${typeLabel}\n• الميزانية التقديرية: ${budget || "لم تحدد بعد"
+      }\n• الاسم: ${name || "غير مذكور"}\n• الهاتف/الواتساب: ${phone || "غير مذكور"}\n• البريد: ${email || "غير مذكور"
+      }\n• تفاصيل أولية: ${details || "لا توجد تفاصيل إضافية"}\n\nأرجو التواصل لتحديد موعد الاستشارة وتوقيع اتفاقية NDA.`;
 
-    const textEn = `Hello DevAura Tech 👋\nI would like to request a project consultation & estimate:\n\n• Project Type: ${typeLabel}\n• Budget Range: ${
-      budget || "Not specified"
-    }\n• Name: ${name || "Not specified"}\n• Phone/WhatsApp: ${phone || "Not specified"}\n• Email: ${
-      email || "Not specified"
-    }\n• Initial Details: ${details || "N/A"}\n\nPlease reach out to schedule our discovery call under an NDA.`;
+    const textEn = `Hello DevAura Tech 👋\nI would like to request a project consultation & estimate:\n\n• Project Type: ${typeLabel}\n• Budget Range: ${budget || "Not specified"
+      }\n• Name: ${name || "Not specified"}\n• Phone/WhatsApp: ${phone || "Not specified"}\n• Email: ${email || "Not specified"
+      }\n• Initial Details: ${details || "N/A"}\n\nPlease reach out to schedule our discovery call under an NDA.`;
 
     const message = lang === "ar" ? textAr : textEn;
     const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
@@ -142,14 +138,12 @@ export function ConsultationModal({
         {/* Progress Bar */}
         <div className="mt-6 flex items-center gap-2">
           <div
-            className={`h-1.5 flex-1 rounded-full transition-colors ${
-              step >= 1 ? "bg-primary" : "bg-border"
-            }`}
+            className={`h-1.5 flex-1 rounded-full transition-colors ${step >= 1 ? "bg-primary" : "bg-border"
+              }`}
           />
           <div
-            className={`h-1.5 flex-1 rounded-full transition-colors ${
-              step >= 2 ? "bg-primary" : "bg-border"
-            }`}
+            className={`h-1.5 flex-1 rounded-full transition-colors ${step >= 2 ? "bg-primary" : "bg-border"
+              }`}
           />
         </div>
 
@@ -201,11 +195,10 @@ export function ConsultationModal({
                     key={pt.id}
                     type="button"
                     onClick={() => setProjectType(pt.id)}
-                    className={`flex flex-col text-start p-3.5 rounded-2xl border transition-all duration-200 ${
-                      projectType === pt.id
-                        ? "border-primary bg-primary/10 ring-1 ring-primary/40 shadow-md"
-                        : "border-border/80 bg-surface-2/60 hover:border-primary/40 hover:bg-surface-2"
-                    }`}
+                    className={`flex flex-col text-start p-3.5 rounded-2xl border transition-all duration-200 ${projectType === pt.id
+                      ? "border-primary bg-primary/10 ring-1 ring-primary/40 shadow-md"
+                      : "border-border/80 bg-surface-2/60 hover:border-primary/40 hover:bg-surface-2"
+                      }`}
                   >
                     <span className="text-xs font-bold text-foreground">{pt.title}</span>
                     <span className="mt-1 text-[10px] text-muted-foreground">{pt.desc}</span>
@@ -224,11 +217,10 @@ export function ConsultationModal({
                     key={b}
                     type="button"
                     onClick={() => setBudget(b)}
-                    className={`rounded-xl border p-2.5 text-center text-xs font-semibold transition-all duration-200 ${
-                      budget === b
-                        ? "border-accent bg-accent/15 text-accent font-bold"
-                        : "border-border/80 bg-surface-2/60 text-muted-foreground hover:bg-surface-2 hover:text-foreground"
-                    }`}
+                    className={`rounded-xl border p-2.5 text-center text-xs font-semibold transition-all duration-200 ${budget === b
+                      ? "border-accent bg-accent/15 text-accent font-bold"
+                      : "border-border/80 bg-surface-2/60 text-muted-foreground hover:bg-surface-2 hover:text-foreground"
+                      }`}
                   >
                     {b}
                   </button>

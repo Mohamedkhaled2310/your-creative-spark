@@ -114,10 +114,10 @@ export interface CompanySettings {
 export const initialCompanySettings: CompanySettings = {
   phone: "+201062437507",
   whatsappNumber: "201062437507",
-  whatsappMessage: "مرحباً ديف أورا، أرغب في استشارة برمجية بخصوص مشروعي",
+  whatsappMessage: "مرحباً ديڤ أورا، أرغب في استشارة برمجية بخصوص مشروعي",
   email: "mohamedkhaled74222310@gmail.com",
   instagramUrl: "https://www.instagram.com/devaura_tech/",
-  facebookUrl: "https://www.facebook.com/profile.php?id=61594002371543",
+  facebookUrl: "https://www.facebook.com/devauratech",
   tiktokUrl: "https://www.tiktok.com/@devaura8",
   locations: {
     ar: "القاهرة، مصر · دعم الخليج والسعودية عن بُعد",
@@ -139,7 +139,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "acceda",
     title: {
       en: "ACCEDA - AI Emotion Analysis",
-      ar: "نظام ACCEDA - تحليل مشاعر الأطفال بالذكاء الاصطناعي",
+      ar: "نظام ACCEDA",
     },
     subtitle: {
       en: "AI Computer Vision & Drawing Emotion Classifier",
@@ -183,7 +183,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "gradehub",
     title: {
       en: "Saudi GradeHub Platform",
-      ar: "منصة مشاريع التخرج السعودية - Saudi GradeHub",
+      ar: "Saudi GradeHub",
     },
     subtitle: {
       en: "University Innovation & Projects Hub",
@@ -227,7 +227,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "legal-erp",
     title: {
       en: "Smart Law Firm ERP & Case Management",
-      ar: "مكتب المحاماة الذكي - نظام إدارة القضايا والمستندات",
+      ar: "مكتب المحاماة الذكي",
     },
     subtitle: {
       en: "Enterprise Legal ERP & Document Search",
@@ -271,7 +271,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "deepeye",
     title: {
       en: "DeepEye - AI Deepfake Detection",
-      ar: "منصة DeepEye - كشف التزييف العميق والمحتوى الاصطناعي",
+      ar: "منصة DeepEye",
     },
     subtitle: {
       en: "Synthetic Media & Video Verification Platform",
@@ -315,7 +315,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "athar",
     title: {
       en: "Athar Digital Solutions Platform",
-      ar: "منصة أثر - حلول رقمية متكاملة للعلامات التجارية",
+      ar: "منصة أثر",
     },
     subtitle: {
       en: "Brand Growth & Digital Transformation Portal",
@@ -359,7 +359,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "redsea",
     title: {
       en: "Red Sea Contracting & Road Paving Platform",
-      ar: "شركة البحر الأحمر للمقاولات العامة ورصف الطرق",
+      ar: "شركة البحر الأحمر للطرق ",
     },
     subtitle: {
       en: "Infrastructure & Heavy Contracting Portal",
@@ -403,7 +403,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "hz-construction",
     title: {
       en: "HZ Construction - General Contracting Portal",
-      ar: "شركة حسين غازى الزاير للمقاولات العامة - HZ CONSTRUCTION",
+      ar: "HZ CONSTRUCTION",
     },
     subtitle: {
       en: "Building with Precision, Designing for the Future",
@@ -414,7 +414,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "Infrastructure & Portals",
       ar: "مقاولات وبوابات مؤسسية",
     },
-    image: "/projects-files/hz.png",
+    image: "/projects-files/hz.webp",
     tags: ["React", "Corporate Portal", "KSA Contracting", "Tailwind CSS", "Architecture"],
     description: {
       en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
@@ -447,7 +447,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "titantrade-pos",
     title: {
       en: "Titan Trade - Commercial Supply, Inventory & POS ERP",
-      ar: "تيتان تريد - نظام إدارة العمليات والتوريدات ونقاط البيع و ERP",
+      ar: "تيتان تريد ERP",
     },
     subtitle: {
       en: "Commercial Trading, Multi-Warehouse Inventory & Real-time POS",
@@ -458,7 +458,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "Commercial & Trading ERP",
       ar: "أنظمة تجارة وتوريدات و ERP",
     },
-    image: "/projects-files/titan.png",
+    image: "/projects-files/titan.webp",
     tags: ["React", "Node.js", "PostgreSQL", "Inventory Automation", "POS System", "Custom ERP"],
     description: {
       en: "A tailored commercial enterprise & trade management ERP system featuring multi-warehouse inventory control, automated quotation pipelines, barcode POS checkout, and real-time sales & ledger reporting.",
@@ -491,7 +491,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "attendance",
     title: {
       en: "Attendance - Noura Move Club Staff Attendance",
-      ar: "نظام Attendance - إدارة حضور وانصراف موظفات نادي نورة موڤ",
+      ar: "نظام Attendance",
     },
     subtitle: {
       en: "Staff Shifts, Biometric Logging & Payroll Attendance",
@@ -502,11 +502,11 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
       en: "HR & Attendance ERP",
       ar: "أنظمة الموارد البشرية والحضور",
     },
-    image: "/projects-files/attendance.png",
+    image: "/projects-files/attendance.webp",
     tags: ["React", "TypeScript", "Shift Scheduling", "HR ERP", "PostgreSQL"],
     description: {
       en: "A dedicated cloud management system built for Noura Move Club to track staff daily attendance, shift rotations, break times, overtime hours, and export automated payroll telemetry.",
-      ar: "نظام إداري سحابي متكامل مخصص لنادي نورة موڤ لرصد وتسجيل حضور وانصراف الموظفات، إدارة الورديات والشفتات، حساب ساعات العمل الإضافي، وتصدير مسيرات الرواتب بدقة.",
+      ar: "نظام إداري سحابي متكامل مخصص لنادي نورة موڤ لرصد وتسجيل حضور وانصراف الموظفات، إدارة الورديات والشفتات، حساب ساعات العمل الإضافي.",
     },
     impactMetric: {
       value: {
@@ -579,7 +579,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "field-monitoring",
     title: {
       en: "Field Safety & Intelligent Inspection Dashboard",
-      ar: "المراقبة الميدانية - نظام الرصد والتحليل الذكي للسلامة",
+      ar: " نظام المراقبة الميدانية",
     },
     subtitle: {
       en: "Safety Monitoring & Real-time Inspection Analytics",
@@ -623,7 +623,7 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
     id: "istilham",
     title: {
       en: "Istilham Career Guidance Platform",
-      ar: "منصة استلهام - الإرشاد المهني والمحاكاة التفاعلية",
+      ar: "منصة استلهام ",
     },
     subtitle: {
       en: "Interactive Skill Evaluation & Career Orientation",
@@ -667,6 +667,75 @@ export const initialPortfolioProjects: VisualProjectItem[] = [
 
 export const initialLiveProductionProjects: LiveDeploymentItem[] = [
   {
+    id: "yseer-cpa",
+    title: {
+      en: "Yseer Professional Consulting — Accounting, Audit & Zakat Advisory",
+      ar: "يسير للاستشارات المهنية - محاسبة ومراجعة واستشارات زكوية وضريبية",
+    },
+    clientType: {
+      en: "Chartered Accounting & Audit Firm (Buraydah, Al-Qassim)",
+      ar: "مكتب محاسب قانوني ومراجعة حسابات (بريدة - القصيم)",
+    },
+    category: "portal",
+    categoryLabel: {
+      en: "Corporate Web Portal",
+      ar: "بوابات مؤسسية",
+    },
+    market: {
+      en: "Saudi Arabia (KSA)",
+      ar: "المملكة العربية السعودية",
+      flag: "🇸🇦",
+    },
+    url: "https://www.yseercpa.sa/",
+    displayUrl: "yseercpa.sa",
+    image: "/projects-files/yseer-cpa.webp",
+    description: {
+      en: "A premium bilingual corporate platform for a Saudi accounting, audit, Zakat and tax advisory firm. It presents nine professional services, SOCPA & ZATCA credentials, a client partners wall, a careers portal and a fast quote-request flow, all built to turn visitors into qualified business leads.",
+      ar: "منصة مؤسسية احترافية ثنائية اللغة لمكتب سعودي متخصص في المحاسبة والمراجعة والاستشارات الزكوية والضريبية. تعرض الخدمات المهنية التسع، واعتمادات الهيئة السعودية للمراجعين والمحاسبين وهيئة الزكاة والضريبة والجمارك، وجدار شركاء النجاح، وبوابة التوظيف، ونموذج طلب عرض سعر سريع، وكل ذلك مصمم لتحويل الزوار إلى عملاء فعليين.",
+    },
+    impactMetric: {
+      value: {
+        ar: "+100",
+        en: "100+",
+      },
+      label: {
+        ar: "عميل وشريك نجاح يعرضهم الموقع بثقة واحترافية",
+        en: "Clients & Partners Showcased With Credibility",
+      },
+    },
+    benefits: {
+      ar: [
+        "هوية رقمية فاخرة تعكس ثقة واحترافية مكاتب المحاسبة القانونية المعتمدة في المملكة",
+        "تجربة ثنائية اللغة (عربي / إنجليزي) مع وضع ليلي وتصميم متجاوب على كل الأجهزة",
+        "تهيئة متقدمة لمحركات البحث لتصدّر نتائج البحث المحلية في بريدة والقصيم",
+        "قنوات تواصل مباشرة عبر الواتساب ونموذج طلب عرض سعر يُرد عليه خلال يوم عمل",
+      ],
+      en: [
+        "A premium digital identity reflecting the trust of a certified Saudi CPA firm",
+        "Bilingual Arabic / English experience with dark mode and full mobile responsiveness",
+        "Advanced local SEO targeting accounting and audit searches in Buraydah & Al-Qassim",
+        "Direct WhatsApp channels and a quote-request flow answered within one business day",
+      ],
+    },
+    features: {
+      en: [
+        "Bilingual AR / EN Experience",
+        "Services & Credentials Showcase",
+        "Partners Wall & Careers Portal",
+        "Quote Request & WhatsApp Leads",
+      ],
+      ar: [
+        "تجربة ثنائية اللغة عربي / إنجليزي",
+        "عرض الخدمات والاعتمادات المهنية",
+        "جدار شركاء النجاح وبوابة التوظيف",
+        "طلب عرض سعر وتواصل عبر الواتساب",
+      ],
+    },
+    tags: ["Saudi Arabia", "Accounting", "Audit", "Zakat & Tax", "Corporate Website", "Next.js", "SEO"],
+    gradient: "from-teal-500/20 via-emerald-500/10 to-transparent",
+    accentColor: "text-teal-400",
+  },
+  {
     id: "madrasatuna-kuwait",
     title: {
       en: "Madrasatuna Kuwait — Comprehensive Digital Educational Platform",
@@ -688,7 +757,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://schoolq8.com/",
     displayUrl: "schoolq8.com",
-    image: "/projects-files/schoolq8.jpg",
+    image: "/projects-files/schoolq8.webp",
     description: {
       en: "A premier Kuwaiti digital education platform providing all student and teacher needs: comprehensive revision notes, official exam banks, lesson plans, and interactive curriculum resources.",
       ar: "منصة تعليمية كويتية رائدة توفر كل ما يحتاجه الطالب والمعلم في الكويت: مذكرات، بنوك أسئلة، مراجعات، نماذج اختبارات سابقة، دفاتر تحضير واستراتيجيات تعليمية متطورة.",
@@ -812,7 +881,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://www.hz-ksa.com/",
     displayUrl: "hz-ksa.com",
-    image: "/projects-files/hz.png",
+    image: "/projects-files/hz.webp",
     description: {
       en: "Integrated engineering solutions across general contracting, full architectural & structural designs, infrastructure works, and operation & maintenance; from initial concept to turnkey handover.",
       ar: "حلول هندسية متكاملة في المقاولات العامة، التصاميم الكاملة، أعمال البنية التحتية، اعمال التشغيل والصيانة؛ من الفكرة الأولى وحتى التسليم النهائي.",
@@ -879,7 +948,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://system.titantrade-eg.com/",
     displayUrl: "system.titantrade-eg.com",
-    image: "/projects-files/titan.png",
+    image: "/projects-files/titan.webp",
     description: {
       en: "Full-scale custom ERP system orchestrating supplier logistics, multi-warehouse inventory, commercial invoicing, quotation pipelines, and granular operational permissions.",
       ar: "نظام إداري سحابي متكامل وشامل لإدارة سلاسل التوريد، حركة المخازن المتعددة، إصدار عروض الأسعار والفواتير، ومتابعة التحصيلات وحسابات الموردين والعملاء لحظياً.",
@@ -936,7 +1005,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://esw-co.com/",
     displayUrl: "esw-co.com",
-    image: "/projects-files/esw.png",
+    image: "/projects-files/esw.webp",
     description: {
       en: "High-performance digital presence representing advanced electromechanical engineering, industrial plants automation, and technical consultancy services with interactive inquiry funnels.",
       ar: "منصة رقمية حديثة تستعرض مجالات الهندسة الكهروميكانيكية، أتمتة المصانع وخطوط الإنتاج، والمشاريع الصناعية الكبرى مع واجهة سريعة ومرتبة لتوليد الاستشارات.",
@@ -1050,7 +1119,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://al-nowkhaza-uae-agents.vercel.app/auth",
     displayUrl: "al-nowkhaza-uae-agents.vercel.app",
-    image: "/projects-files/alnowkhza.png",
+    image: "/projects-files/alnowkhza.webp",
     description: {
       en: "A secured B2B distribution ecosystem built for UAE agent authentication, wholesale quota tracking, territory management, and direct order fulfillment pipelines.",
       ar: "منظومة سحابية مغلقة ومحمية لإدارة شبكة وكلاء وموزعي النوخذة بدولة الإمارات، تتيح تسجيل الدخول الآمن، متابعة الحصص التجارية، وإدارة الطلبيات لحظياً.",
@@ -1107,7 +1176,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://safe-arabic-secrets.vercel.app/",
     displayUrl: "safe-arabic-secrets.vercel.app",
-    image: "/projects-files/safe-arabic-secrete.png",
+    image: "/projects-files/safe-arabic-secrete.webp",
     description: {
       en: "A robust client-side cryptographic platform engineered to encrypt, decrypt, and securely transmit sensitive Arabic text and confidential payloads with high entropy keys.",
       ar: "منصة أمنية متطورة لتشفير وفك تشفير الرسائل والبيانات الحساسة باللغة العربية مع خوارزميات أمان مشددة لحماية الخصوصية ومشاركة المعلومات بسرية تامة.",
@@ -1164,7 +1233,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://report-builder-three.vercel.app/",
     displayUrl: "report-builder-three.vercel.app",
-    image: "/projects-files/report.png",
+    image: "/projects-files/report.webp",
     description: {
       en: "An intuitive SaaS dashboard empowering enterprises to aggregate telemetry, build dynamic multi-chart analytics reports, apply granular filters, and export PDF/Excel dossiers.",
       ar: "منصة تفاعلية متقدمة تتيح للمؤسسات تصميم واستخراج تقارير الأعمال الذكية، الرسوم البيانية الإحصائية، وتحويل البيانات المعقدة إلى داشبوردات تنفيذية بضغطة زر.",
@@ -1221,7 +1290,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://smart-communication-git-c2709f-mohamedkhaleds-projects-1b0eba16.vercel.app/",
     displayUrl: "smart-communication.vercel.app",
-    image: "/projects-files/tawaswol.png",
+    image: "/projects-files/tawaswol.webp",
     description: {
       en: "A high-concurrency communications suite built on WebSockets, featuring bidirectional message delivery, presence telemetry, channel management, and instant notifications.",
       ar: "نظام ذكي للمراسلات الفورية وإدارة المحادثات المؤسسية، مدعوم بتقنيات الـ WebSockets والتحليل اللحظي لحالات الاتصال والتفاعل بين فرق العمل والعملاء.",
@@ -1278,7 +1347,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://attendance-umber-beta.vercel.app/",
     displayUrl: "attendance-umber-beta.vercel.app",
-    image: "/projects-files/attendance.png",
+    image: "/projects-files/attendance.webp",
     description: {
       en: "A customized staff attendance & shift orchestration system for Noura Move Club, featuring real-time punch logs, automated late & absence calculations, branch shifts, and payroll reporting.",
       ar: "نظام مخصص لإدارة حضور وانصراف الموظفات وجداول الورديات لنادي نورة موڤ، يتيح تسجيل الحضور اللحظي، حساب التأخيرات والغياب آلياً، وإصدار تقارير مسيرات الرواتب بدقة فائقة.",
@@ -1335,7 +1404,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://ram-stone.vercel.app/",
     displayUrl: "ram-stone.vercel.app",
-    image: "/projects-files/ram.png",
+    image: "/projects-files/ram.webp",
     description: {
       en: "An interactive high-resolution digital stone catalog allowing contractors and architects to explore natural marble textures, compare physical specs, and request bulk price quotes.",
       ar: "معرض ومنصة رقمية تفاعلية لاستعراض أنواع الرخام والجرانيت الطبيعي ومواصفاته الهندسية، مع إمكانية طلب عروض الأسعار والكميات للمشاريع الإنشائية والديكور.",
@@ -1392,7 +1461,7 @@ export const initialLiveProductionProjects: LiveDeploymentItem[] = [
     },
     url: "https://elbaraka.kesug.com/?i=1",
     displayUrl: "elbaraka.kesug.com",
-    image: "/projects-files/elbaraka.png",
+    image: "/projects-files/elbaraka.webp",
     description: {
       en: "A commercial sales distribution storefront tailored for trade customers to browse wholesale product lines, track batch pricing, and streamline direct order placements.",
       ar: "منصة تجارية متخصصة في إدارة مبيعات الجملة والتوزيع، تتيح للعملاء والتجار استعراض البضائع والأسعار وتسهيل حركة الفواتير والطلبيات بسرعة وسلاسة.",

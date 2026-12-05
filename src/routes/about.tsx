@@ -1,45 +1,19 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { LocalizedLink } from "@/components/site/LocalizedLink";
+import { routeHead } from "@/lib/seo-pages";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { Reveal } from "@/components/site/Reveal";
 import { buttonClass } from "@/components/site/Button";
 import { useApp } from "@/lib/app-context";
-import { getLogoPath, SEO_KEYWORDS } from "@/lib/translations";
+import { SEO_KEYWORDS } from "@/lib/translations";
 import { Target, Compass, Sparkles, CheckCircle2, ArrowLeft, ArrowRight } from "lucide-react";
 
 import { getAboutImage } from "@/lib/dynamic-images";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About DevAura Tech - Software House, Mission & Principles | من نحن" },
-      {
-        name: "description",
-        content:
-          "Learn about DevAura Tech: We transform client needs into modern, high-quality software solutions, web & mobile applications, AI solutions, and enterprise systems.",
-      },
-      {
-        name: "keywords",
-        content:
-          "about DevAura Tech, software company profile, software engineering team, digital agency, custom coding, software developers, عن ديف أورا, فريق برمجة, شركة برمجيات, تطوير حلول رقمية, " +
-          SEO_KEYWORDS.ar +
-          ", " +
-          SEO_KEYWORDS.en,
-      },
-      { property: "og:title", content: "About DevAura Tech - Software House & Digital Innovation" },
-      {
-        property: "og:description",
-        content:
-          "We engineer modern, scalable, and reliable software solutions that improve efficiency, automate processes, and support business growth.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://devaura.tech/about" },
-      { property: "og:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://devaura.tech/og-preview.png?v=biglogo-v3" },
-    ],
-  }),
+  head: () => routeHead("/about", "ar"),
   component: About,
 });
 
@@ -61,22 +35,20 @@ export function About() {
               className="aurora top-[20%] right-[15%] h-[400px] w-[400px] bg-accent/20 blur-3xl"
               style={{ animationDelay: "-4s" }}
             />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
+            <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
           </div>
 
           <div className="relative mx-auto max-w-7xl">
             <div className="grid items-center gap-12 lg:grid-cols-12">
               {/* Text Column */}
               <div
-                className={`lg:col-span-6 text-center ${
-                  dir === "rtl" ? "lg:text-right" : "lg:text-left"
-                }`}
+                className={`lg:col-span-6 text-center ${dir === "rtl" ? "lg:text-right" : "lg:text-left"
+                  }`}
               >
                 <Reveal>
                   <div
-                    className={`flex justify-center ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
+                    className={`flex justify-center ${dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                      }`}
                   >
                     <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface/90 px-4 py-1.5 text-xs font-semibold text-foreground backdrop-blur-xl shadow-lg shadow-primary/10">
                       <Sparkles className="h-3.5 w-3.5 text-accent" />
@@ -102,9 +74,8 @@ export function About() {
                 {/* Quick Highlight Pills */}
                 <Reveal delay={300}>
                   <div
-                    className={`mt-8 flex flex-wrap gap-2.5 justify-center ${
-                      dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
-                    }`}
+                    className={`mt-8 flex flex-wrap gap-2.5 justify-center ${dir === "rtl" ? "lg:justify-start" : "lg:justify-start"
+                      }`}
                   >
                     <span className="inline-flex items-center gap-1.5 rounded-xl border border-border/70 bg-surface-2/60 px-3 py-1.5 text-xs font-medium text-foreground">
                       <span className="h-2 w-2 rounded-full bg-accent" />
@@ -147,7 +118,7 @@ export function About() {
                         src={getAboutImage(lang, theme)}
                         alt={
                           lang === "ar"
-                            ? "فريق عمل ديف أورا تيك يناقش أتمتة الأنظمة وبنية البرمجيات"
+                            ? "فريق عمل ديڤ أورا تك يناقش أتمتة الأنظمة وبنية البرمجيات"
                             : "DevAura Tech Engineering Team reviewing Architecture & Cloud Systems"
                         }
                         className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.02]"
@@ -230,14 +201,14 @@ export function About() {
                   {t.cta.subtitle}
                 </p>
                 <div className="mt-8 flex justify-center">
-                  <Link to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
+                  <LocalizedLink to="/contact" className={buttonClass("primary", "px-8 py-3.5")}>
                     <span>{t.cta.primary}</span>
                     {dir === "rtl" ? (
                       <ArrowLeft className="h-4 w-4" />
                     ) : (
                       <ArrowRight className="h-4 w-4" />
                     )}
-                  </Link>
+                  </LocalizedLink>
                 </div>
               </div>
             </div>

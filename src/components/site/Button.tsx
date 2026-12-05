@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { LocalizedLink } from "./LocalizedLink";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "ghost" | "outline";
@@ -28,9 +28,9 @@ export function CtaLink({
   className?: string;
 }) {
   return (
-    <Link to={to} className={cn(base, variants[variant], className)}>
+    <LocalizedLink to={to} className={cn(base, variants[variant], className)}>
       {children}
-    </Link>
+    </LocalizedLink>
   );
 }
 

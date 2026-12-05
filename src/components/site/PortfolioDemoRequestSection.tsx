@@ -99,9 +99,9 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
     } else {
       setErrorMsg(
         result.error ||
-          (lang === "ar"
-            ? "تعذر إرسال الطلب تلقائياً، يمكنك إرساله مباشرة عبر الواتساب."
-            : "Failed to send request automatically. You can contact us directly via WhatsApp.")
+        (lang === "ar"
+          ? "تعذر إرسال الطلب تلقائياً، يمكنك إرساله مباشرة عبر الواتساب."
+          : "Failed to send request automatically. You can contact us directly via WhatsApp.")
       );
     }
   };
@@ -109,7 +109,7 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
   const actualWhatsapp = sameAsPhone ? formData.phone : formData.whatsapp;
   const directWhatsappText =
     lang === "ar"
-      ? `مرحباً ديف أورا تيك 👋\nاطلعت على سابقة أعمالكم وأرغب في طلب ديمو لمشروعي الجديد:\n\n• الاسم: ${formData.name || "عميل DevAura"}\n• الهاتف: ${formData.phone || ""}\n• الإيميل: ${formData.email || ""}\n• تفاصيل المشروع: ${formData.projectDetails || "أرغب في مناقشة التفاصيل"}\n\nفي انتظار استلام الديمو المبدئي للمتابعة معكم.`
+      ? `مرحباً ديڤ أورا تك 👋\nاطلعت على سابقة أعمالكم وأرغب في طلب ديمو لمشروعي الجديد:\n\n• الاسم: ${formData.name || "عميل DevAura"}\n• الهاتف: ${formData.phone || ""}\n• الإيميل: ${formData.email || ""}\n• تفاصيل المشروع: ${formData.projectDetails || "أرغب في مناقشة التفاصيل"}\n\nفي انتظار استلام الديمو المبدئي للمتابعة معكم.`
       : `Hello DevAura Tech 👋\nI reviewed your portfolio and would like to request an initial demo for my project:\n\n• Name: ${formData.name || "Client"}\n• Phone: ${formData.phone || ""}\n• Email: ${formData.email || ""}\n• Project Details: ${formData.projectDetails || "Looking forward to discussing the requirements."}`;
 
   const whatsappDirectUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(directWhatsappText)}`;
@@ -337,11 +337,10 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
                       <button
                         type="button"
                         onClick={handleToggleSameAsPhone}
-                        className={`text-[11px] font-semibold transition-colors px-2 py-0.5 rounded-md border ${
-                          sameAsPhone
-                            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                            : "border-border/70 bg-surface-2 text-muted-foreground hover:text-foreground"
-                        }`}
+                        className={`text-[11px] font-semibold transition-colors px-2 py-0.5 rounded-md border ${sameAsPhone
+                          ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : "border-border/70 bg-surface-2 text-muted-foreground hover:text-foreground"
+                          }`}
                       >
                         {lang === "ar" ? "✓ نفس رقم الهاتف" : "✓ Same as phone"}
                       </button>
@@ -379,11 +378,10 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
                         setFormData({ ...formData, email: e.target.value });
                         if (!emailTouched) setEmailTouched(true);
                       }}
-                      className={`${fieldClass} ${
-                        emailTouched && formData.email && !isEmailFieldValid
-                          ? "border-destructive focus:border-destructive ring-1 ring-destructive/30"
-                          : ""
-                      }`}
+                      className={`${fieldClass} ${emailTouched && formData.email && !isEmailFieldValid
+                        ? "border-destructive focus:border-destructive ring-1 ring-destructive/30"
+                        : ""
+                        }`}
                       placeholder={lang === "ar" ? "name@company.com" : "name@company.com"}
                       dir="ltr"
                     />

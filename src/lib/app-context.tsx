@@ -5,7 +5,9 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
+import { useRouter, useRouterState } from "@tanstack/react-router";
 import { translations, type Language, type Theme } from "./translations";
+import { langFromPath, localizePath, stripLangPrefix } from "./i18n-path";
 
 interface AppContextType {
   lang: Language;
@@ -16,6 +18,10 @@ interface AppContextType {
   toggleLang: () => void;
   setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
+  /** Same page in the given language (defaults to the other language) — for the language switch */
+  altLangPath: (target?: Language) => string;
+  /** Prefix an internal path with the current language: "/services" -> "/en/services" in English */
+  lp: (path: string) => string;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -24,25 +30,15 @@ const LANG_STORAGE_KEY = "devaura_lang";
 const THEME_STORAGE_KEY = "devaura_theme";
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Language>("ar");
+  // The URL is the single source of truth for language (SSR renders the right one,
+  // crawlers can index both, and there is no flash of the wrong language/direction).
+  const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const lang: Language = langFromPath(pathname);
   const [theme, setThemeState] = useState<Theme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // Read stored language
-    const storedLang = localStorage.getItem(LANG_STORAGE_KEY) as Language | null;
-    if (storedLang && (storedLang === "ar" || storedLang === "en")) {
-      setLangState(storedLang);
-    } else {
-      // Default to Arabic or browser language if Arabic
-      const browserLang = navigator.language?.toLowerCase() || "";
-      if (browserLang.startsWith("en")) {
-        setLangState("en");
-      } else {
-        setLangState("ar");
-      }
-    }
-
     // Read stored theme
     const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
     if (storedTheme && (storedTheme === "dark" || storedTheme === "light")) {
@@ -97,13 +93,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }, [theme, mounted]);
 
+  const altLangPath = (target?: Language) =>
+    localizePath(stripLangPrefix(pathname), target ?? (lang === "ar" ? "en" : "ar"));
+
+  const lp = (path: string) => localizePath(path, lang);
+
   const setLang = (newLang: Language) => {
-    setLangState(newLang);
+    if (newLang === lang) return;
+    router.navigate({ to: altLangPath(newLang) as never });
   };
 
-  const toggleLang = () => {
-    setLangState((prev) => (prev === "ar" ? "en" : "ar"));
-  };
+  const toggleLang = () => setLang(lang === "ar" ? "en" : "ar");
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
@@ -127,6 +127,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         toggleLang,
         setTheme,
         toggleTheme,
+        altLangPath,
+        lp,
       }}
     >
       {children}

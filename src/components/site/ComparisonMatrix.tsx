@@ -16,7 +16,7 @@ export function ComparisonMatrix() {
   const { lang } = useApp();
 
   const standardsData = {
-    eyebrow: lang === "ar" ? "معايير ديف أورا تيك" : "DevAura Engineering Standards",
+    eyebrow: lang === "ar" ? "معايير ديڤ أورا تك" : "DevAura Engineering Standards",
     title:
       lang === "ar"
         ? "التزاماتنا ومعاييرنا الهندسية لبناء مشروعك"

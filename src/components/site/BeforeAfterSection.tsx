@@ -51,7 +51,7 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           ar: "فوضى الجرد والورقيات التقليدية",
           en: "Spreadsheet & Inventory Blindspots",
         },
-        badge: { ar: "قبل ديف أورا", en: "Before DevAura" },
+        badge: { ar: "قبل ديڤ أورا", en: "Before DevAura" },
         points: {
           ar: [
             "شيتات Excel مبعثرة بين الفروع تؤدي لعجز مستمر وتناقض في الكميات",
@@ -98,7 +98,7 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           ar: "تأخير الرد وفقدان العملاء",
           en: "Slow Quotations & Dropped Leads",
         },
-        badge: { ar: "قبل ديف أورا", en: "Before DevAura" },
+        badge: { ar: "قبل ديڤ أورا", en: "Before DevAura" },
         points: {
           ar: [
             "استغراق أيام لإعداد وتجهيز عرض سعر فني أو تجاري للعميل",
@@ -145,7 +145,7 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           ar: "حسابات يدوية ونزاعات مستمرة",
           en: "Manual Overtime & Payroll Chaos",
         },
-        badge: { ar: "قبل ديف أورا", en: "Before DevAura" },
+        badge: { ar: "قبل ديڤ أورا", en: "Before DevAura" },
         points: {
           ar: [
             "استهلاك 3 إلى 4 أيام شهرياً في تفريغ أجهزة البصمة وحساب التأخيرات",
@@ -192,7 +192,7 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
           ar: "حلول مستأجرة وارتهان تقني",
           en: "Vendor Lock-In & Shared Clouds",
         },
-        badge: { ar: "قبل ديف أورا", en: "Before DevAura" },
+        badge: { ar: "قبل ديڤ أورا", en: "Before DevAura" },
         points: {
           ar: [
             "اشتراكات شهرية متزايدة ومكلفة (Per User) ترهق ميزانية الشركة",
@@ -280,11 +280,10 @@ export function BeforeAfterSection({ onOpenConsultModal }: { onOpenConsultModal:
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveTab(cat.id)}
-                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-300 ${
-                  isActive
+                className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold transition-all duration-300 ${isActive
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-[1.02]"
                     : "border border-border/80 bg-surface/80 text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                }`}
+                  }`}
               >
                 <Icon className={`h-3.5 w-3.5 ${isActive ? "text-primary-foreground" : "text-accent"}`} />
                 <span>{cat.title[lang]}</span>

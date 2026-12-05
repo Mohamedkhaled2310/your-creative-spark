@@ -167,16 +167,14 @@ export function ProjectCostEstimator({ onOpenConsultModal }: { onOpenConsultModa
                     key={type.id}
                     type="button"
                     onClick={() => setSelectedType(type.id)}
-                    className={`flex items-start gap-3 rounded-2xl border p-3.5 text-start transition-all duration-200 ${
-                      isSelected
+                    className={`flex items-start gap-3 rounded-2xl border p-3.5 text-start transition-all duration-200 ${isSelected
                         ? "border-primary bg-primary/10 shadow-md shadow-primary/15"
                         : "border-border/80 bg-surface-2/60 hover:border-primary/40 hover:bg-surface-2"
-                    }`}
+                      }`}
                   >
                     <div
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        isSelected ? "bg-primary text-primary-foreground" : "bg-surface text-muted-foreground"
-                      }`}
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${isSelected ? "bg-primary text-primary-foreground" : "bg-surface text-muted-foreground"
+                        }`}
                     >
                       <IconComp className="h-4 w-4" />
                     </div>
@@ -206,11 +204,10 @@ export function ProjectCostEstimator({ onOpenConsultModal }: { onOpenConsultModa
                     key={scope.id}
                     type="button"
                     onClick={() => setSelectedScope(scope.id)}
-                    className={`rounded-2xl border p-3 text-start transition-all duration-200 ${
-                      isSelected
+                    className={`rounded-2xl border p-3 text-start transition-all duration-200 ${isSelected
                         ? "border-accent bg-accent/10 shadow-md shadow-accent/15"
                         : "border-border/80 bg-surface-2/60 hover:border-accent/40 hover:bg-surface-2"
-                    }`}
+                      }`}
                   >
                     <div className="text-xs font-bold text-foreground">{scope.label[lang]}</div>
                     <div className="text-[10px] text-muted-foreground mt-1 leading-snug">
@@ -238,16 +235,14 @@ export function ProjectCostEstimator({ onOpenConsultModal }: { onOpenConsultModa
                     key={feat.id}
                     type="button"
                     onClick={() => toggleFeature(feat.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all ${
-                      isChecked
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-all ${isChecked
                         ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-300 font-bold"
                         : "border-border/80 bg-surface-2/60 text-muted-foreground hover:text-foreground"
-                    }`}
+                      }`}
                   >
                     <span
-                      className={`flex h-4 w-4 items-center justify-center rounded-md text-[10px] ${
-                        isChecked ? "bg-emerald-400 text-black font-extrabold" : "border border-border"
-                      }`}
+                      className={`flex h-4 w-4 items-center justify-center rounded-md text-[10px] ${isChecked ? "bg-emerald-400 text-black font-extrabold" : "border border-border"
+                        }`}
                     >
                       {isChecked ? "✓" : ""}
                     </span>
@@ -316,7 +311,7 @@ export function ProjectCostEstimator({ onOpenConsultModal }: { onOpenConsultModa
 
             <a
               href={`https://wa.me/201062437507?text=${encodeURIComponent(
-                `مرحباً ديف أورا، استخدمت حاسبة تقدير المشروع على موقعكم واخترت (${currentConfigSummary})، وأرغب في معرفة التفاصيل وعرض السعر.`
+                `مرحباً ديڤ أورا، استخدمت حاسبة تقدير المشروع على موقعكم واخترت (${currentConfigSummary})، وأرغب في معرفة التفاصيل وعرض السعر.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

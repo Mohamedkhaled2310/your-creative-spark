@@ -10,7 +10,7 @@ export function WhatsAppButton() {
 
   const defaultMessage =
     lang === "ar"
-      ? "مرحباً ديف أورا تيك، أود الاستفسار بخصوص مشروع برمجيات جديد."
+      ? "مرحباً ديڤ أورا تك، أود الاستفسار بخصوص مشروع برمجيات جديد."
       : "Hello DevAura Tech, I would like to inquire about a new software project.";
 
   const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(defaultMessage)}`;
@@ -24,10 +24,10 @@ export function WhatsAppButton() {
       {/* Interactive Tooltip Badge */}
       <div
         className={`pointer-events-none hidden select-none items-center gap-2 rounded-2xl border border-emerald-500/20 bg-background/90 px-3.5 py-2 text-xs font-semibold text-foreground shadow-xl backdrop-blur-md transition-all duration-300 sm:flex ${isHovered
-            ? "translate-x-0 opacity-100 scale-100"
-            : dir === "rtl"
-              ? "-translate-x-2 opacity-0 scale-95"
-              : "translate-x-2 opacity-0 scale-95"
+          ? "translate-x-0 opacity-100 scale-100"
+          : dir === "rtl"
+            ? "-translate-x-2 opacity-0 scale-95"
+            : "translate-x-2 opacity-0 scale-95"
           }`}
       >
         <span className="relative flex h-2 w-2">
