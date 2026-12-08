@@ -270,7 +270,7 @@ export function PortfolioPage() {
             </div>
 
             {/* Live Projects Grid with Screenshots */}
-            <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {filteredLiveProjects.map((item, idx) => (
                 <Reveal key={item.id} delay={(idx % 3) * 80}>
                   <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border/80 bg-surface shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/5 hover:-translate-y-1.5">
@@ -287,7 +287,7 @@ export function PortfolioPage() {
                           <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80 inline-block" />
                           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80 inline-block" />
                         </div>
-                        <div className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground max-w-[170px] truncate">
+                        <div dir="ltr" className="flex min-w-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/80 px-2.5 py-0.5 text-[10px] font-mono text-muted-foreground max-w-[170px] truncate">
                           <span className="text-emerald-400">https://</span>
                           <span className="truncate">{item.displayUrl}</span>
                         </div>
@@ -366,11 +366,11 @@ export function PortfolioPage() {
                           <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2">
                             <div className="flex items-center gap-1.5 min-w-0 text-emerald-400">
                               <TrendingUp className="h-3.5 w-3.5 shrink-0" />
-                              <span className="text-[11px] font-semibold truncate">
+                              <span className="text-[11px] font-semibold leading-snug">
                                 {item.impactMetric.label[lang]}
                               </span>
                             </div>
-                            <span className="shrink-0 rounded-md bg-emerald-500/20 border border-emerald-500/35 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
+                            <span dir="auto" className="shrink-0 rounded-md bg-emerald-500/20 border border-emerald-500/35 px-2 py-0.5 text-[10px] font-mono font-bold text-emerald-300">
                               {item.impactMetric.value[lang]}
                             </span>
                           </div>
@@ -567,7 +567,7 @@ export function PortfolioPage() {
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-border/60 text-[11px] font-semibold text-accent">
-                    30–90 Days Free Warranty
+                    <span dir="ltr">30–90 Days Free Warranty</span>
                   </div>
                 </div>
               </Reveal>
@@ -708,7 +708,7 @@ export function PortfolioPage() {
                   </div>
                 </div>
                 <div className="text-end shrink-0">
-                  <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400 drop-shadow-sm">
+                  <div dir="auto" className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400 drop-shadow-sm">
                     {selectedRoiProject.impactMetric.value[lang]}
                   </div>
                 </div>

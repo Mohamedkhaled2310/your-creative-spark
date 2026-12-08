@@ -178,7 +178,7 @@ export function Contact() {
           <div className="hero-fade absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-background" />
         </div>
 
-        <div className="relative mx-auto grid max-w-6xl gap-10 pt-4 sm:pt-8 lg:grid-cols-12">
+        <div className="relative mx-auto grid grid-cols-1 max-w-6xl gap-10 pt-4 sm:pt-8 lg:grid-cols-12">
           {/* Left Column: Info & Consultation Cards */}
           <div className="lg:col-span-5">
             <Reveal>
@@ -249,7 +249,7 @@ export function Contact() {
                       <span className="text-[10px] font-normal text-muted-foreground">
                         {lang === "ar" ? "الاتصال الهاتفي المباشر" : "Direct Phone Line"}
                       </span>
-                      <span className="font-mono text-xs">+201062437507</span>
+                      <span dir="ltr" className="font-mono text-xs">+201062437507</span>
                     </div>
                   </a>
 
@@ -267,7 +267,7 @@ export function Contact() {
                       <span className="text-[10px] font-normal text-emerald-300/80">
                         {lang === "ar" ? "محادثات الواتساب الرسمية" : "Official WhatsApp Chat"}
                       </span>
-                      <span className="font-mono text-xs">+201062437507</span>
+                      <span dir="ltr" className="font-mono text-xs">+201062437507</span>
                     </div>
                   </a>
 
@@ -280,7 +280,7 @@ export function Contact() {
                     <span>info@devaura.tech</span>
                   </a>
 
-                  <div className="flex items-center gap-3 pt-3 border-t border-border/60">
+                  <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-border/60">
                     <a
                       href="https://www.instagram.com/devaura_tech/"
                       target="_blank"

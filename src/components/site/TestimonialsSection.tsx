@@ -105,7 +105,7 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
           <div className="mt-8 pt-6 sm:pt-8 border-t border-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
             
             {/* Client Profile Info */}
-            <div className="flex items-center gap-4 w-full sm:w-auto text-start">
+            <div className="flex items-center gap-4 w-full sm:w-auto min-w-0 text-start">
               {current.avatar ? (
                 <img
                   src={current.avatar}
@@ -121,13 +121,13 @@ export function TestimonialsSection({ className = "" }: { className?: string }) 
               )}
 
               <div className="flex flex-col items-start text-start min-w-0 flex-1">
-                <h3 className="text-base sm:text-lg font-bold text-foreground truncate w-full tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold text-foreground leading-snug w-full tracking-tight">
                   {current.author}
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
-                  <span className="truncate">{current.role}</span>
+                <p className="text-xs sm:text-sm text-muted-foreground flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-1 sm:gap-2 mt-0.5 text-start w-full">
+                  <span>{current.role}</span>
                   <span className="hidden sm:inline text-border">&bull;</span>
-                  <span className="text-accent font-semibold bg-accent/10 px-2.5 py-0.5 rounded-md border border-accent/20 truncate w-fit max-w-full inline-block">
+                  <span className="text-accent font-semibold bg-accent/10 px-2.5 py-0.5 rounded-md border border-accent/20 w-fit max-w-full inline-block">
                     {current.company}
                   </span>
                 </p>

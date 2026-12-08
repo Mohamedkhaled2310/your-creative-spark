@@ -146,9 +146,9 @@ export function ProjectsShowcase({
                     <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-amber-500/80 inline-block" />
                     <span className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-emerald-500/80 inline-block" />
                   </div>
-                  <div className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/60 bg-surface-2/60 px-2.5 sm:px-3 py-0.5 text-[9px] sm:text-[10px] font-mono text-muted-foreground max-w-[170px] sm:max-w-xs truncate">
+                  <div dir="ltr" className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-border/60 bg-surface-2/60 px-2.5 sm:px-3 py-0.5 text-[9px] sm:text-[10px] font-mono text-muted-foreground max-w-[170px] sm:max-w-xs truncate">
                     <span className="text-emerald-400">https://</span>
-                    <span>devaura.tech/preview/{currentProject.id}</span>
+                    <span className="truncate">devaura.tech/preview/{currentProject.id}</span>
                   </div>
                   <div className="w-8 sm:w-10 flex justify-end">
                     <button
@@ -227,7 +227,7 @@ export function ProjectsShowcase({
                         </span>
                       </div>
                       {currentProject.impactMetric && (
-                        <span className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
+                        <span dir="auto" className="rounded-md bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[9px] sm:text-[10px] font-mono font-bold text-emerald-700 dark:text-emerald-300">
                           {currentProject.impactMetric.value[lang]}
                         </span>
                       )}
@@ -235,7 +235,7 @@ export function ProjectsShowcase({
                     {currentProject.impactMetric && (
                       <div className="text-[9px] sm:text-[10px] font-medium text-emerald-600 dark:text-emerald-400/90 flex items-center gap-1 mb-2">
                         <Zap className="h-2.5 w-2.5 shrink-0" />
-                        <span className="truncate">{currentProject.impactMetric.label[lang]}</span>
+                        <span className="leading-snug">{currentProject.impactMetric.label[lang]}</span>
                       </div>
                     )}
                     <div className="space-y-1 sm:space-y-1.5">
@@ -253,7 +253,7 @@ export function ProjectsShowcase({
                 )}
 
                 {/* 5. Tech Stack Badges */}
-                <div className="mt-3 sm:mt-6 flex flex-nowrap gap-1 sm:gap-1.5 overflow-hidden">
+                <div className="mt-3 sm:mt-6 flex flex-wrap gap-1 sm:gap-1.5">
                   {currentProject.tags.slice(0, 4).map((tag) => (
                     <span
                       key={tag}
@@ -441,7 +441,7 @@ export function ProjectsShowcase({
                   </div>
                 </div>
                 <div className="text-end shrink-0">
-                  <div className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400">
+                  <div dir="auto" className="text-2xl sm:text-4xl font-extrabold font-mono text-emerald-400">
                     {selectedRoiItem.impactMetric.value[lang]}
                   </div>
                 </div>

@@ -27,13 +27,17 @@ export function SiteHeader() {
     { label: t.nav.contact, to: "/contact" },
   ];
 
+  const [tickerLead, ...tickerServices] = t.ticker.split(" · ");
+
   return (
     <header className="fixed top-0 inset-x-0 z-50 w-full bg-background/85 backdrop-blur-xl transition-all duration-300 border-b border-border/40 shadow-sm">
       {/* Top Banner Ticker */}
       <div className="mask-fade-x w-full overflow-hidden border-b border-border/60 bg-surface-2/70 py-1.5">
-        <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4">
+        <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4 whitespace-nowrap">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-success me-2 align-middle" />
-          {t.ticker}
+          {/* على الموبايل نعرض الخدمات فقط عشان الشريط يفضل سطر واحد */}
+          <span className="hidden sm:inline">{tickerLead} · </span>
+          {tickerServices.join(" · ")}
         </p>
       </div>
 
@@ -61,7 +65,7 @@ export function SiteHeader() {
           </LocalizedLink>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden items-center gap-4 lg:gap-6 md:flex">
+          <nav className="hidden items-center gap-4 lg:gap-6 lg:flex">
             {navItems.map((item) => (
               <LocalizedLink
                 key={item.to}
@@ -122,7 +126,7 @@ export function SiteHeader() {
               type="button"
               aria-label="Toggle menu"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 md:hidden"
+              className="flex h-7.5 w-7.5 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface/70 p-1.5 text-foreground transition-colors hover:bg-surface-2 lg:hidden"
             >
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -131,7 +135,7 @@ export function SiteHeader() {
 
         {/* Mobile Dropdown Menu */}
         {open ? (
-          <div className="mx-auto mt-2 max-w-4xl animate-[fade-up_0.25s_ease-out] rounded-2xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur-xl md:hidden">
+          <div className="mx-auto mt-2 max-w-4xl animate-[fade-up_0.25s_ease-out] rounded-2xl border border-border bg-surface/95 p-5 shadow-2xl backdrop-blur-xl lg:hidden">
             <nav className="flex flex-col space-y-3">
               {navItems.map((item) => (
                 <LocalizedLink

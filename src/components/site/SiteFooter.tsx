@@ -69,7 +69,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 2: Navigation Links (1 col on mobile, 2 cols on lg) */}
-          <div className="col-span-1 lg:col-span-2 space-y-2.5">
+          <div className="col-span-2 min-[400px]:col-span-1 lg:col-span-2 space-y-2.5">
             <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-accent shrink-0" />
               <span>{t.footer.companyHeading}</span>
@@ -104,7 +104,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 3: Core Software Solutions (1 col on mobile, 3 cols on lg) */}
-          <div className="col-span-1 lg:col-span-3 space-y-2.5">
+          <div className="col-span-2 min-[400px]:col-span-1 lg:col-span-3 space-y-2.5">
             <h4 className="text-xs sm:text-sm font-bold tracking-tight text-foreground">
               {t.footer.servicesHeading}
             </h4>
@@ -139,7 +139,7 @@ export function SiteFooter() {
               <li className="flex items-center gap-2">
                 <Phone className="h-3.5 w-3.5 text-accent shrink-0" />
                 <a href="tel:+201062437507" dir="ltr" className="hover:text-foreground font-mono text-[11px] sm:text-xs">
-                  <span className="footer-draw-link font-medium">+201062437507</span>
+                  <span dir="ltr" className="footer-draw-link font-medium">+201062437507</span>
                 </a>
               </li>
 
