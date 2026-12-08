@@ -129,8 +129,8 @@ export function PortfolioPage() {
             </Reveal>
 
             <Reveal delay={80}>
-              <h1 className="mt-6 text-3xl font-extrabold sm:text-5xl lg:text-[3.2rem] text-foreground leading-[1.18] tracking-tight">
-                <span className="bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
+              <h1 className="mt-6 text-3xl font-extrabold sm:text-5xl lg:text-[3.2rem] text-foreground leading-[1.5] sm:leading-[1.35]">
+                <span className="bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent box-decoration-clone pb-2">
                   {lang === "ar"
                     ? "أنظمة برمجية وحلول حقيقية قمنا بتنفيذها بنجاح"
                     : "Real-World Software Systems We Built & Deployed"}
