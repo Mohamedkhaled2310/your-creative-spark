@@ -4,7 +4,6 @@ import { Reveal } from "./Reveal";
 import { buttonClass } from "./Button";
 import { sendContactEmail } from "@/lib/emailjs";
 import { submitLead } from "@/lib/leads";
-import { WHATSAPP_PHONE } from "./WhatsAppButton";
 import {
   Sparkles,
   Send,
@@ -110,19 +109,13 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
       setErrorMsg(
         result.error ||
         (lang === "ar"
-          ? "تعذر إرسال الطلب تلقائياً، يمكنك إرساله مباشرة عبر الواتساب."
-          : "Failed to send request automatically. You can contact us directly via WhatsApp.")
+          ? "حصلت مشكلة في إرسال الطلب، جرّب تاني بعد لحظات."
+          : "Something went wrong sending your request. Please try again in a moment.")
       );
     }
   };
 
   const actualWhatsapp = sameAsPhone ? formData.phone : formData.whatsapp;
-  const directWhatsappText =
-    lang === "ar"
-      ? `مرحباً ديڤ أورا تك 👋\nاطلعت على سابقة أعمالكم وأرغب في طلب ديمو لمشروعي الجديد:\n\n• الاسم: ${formData.name || "عميل DevAura"}\n• الهاتف: ${formData.phone || ""}\n• الإيميل: ${formData.email || ""}\n• تفاصيل المشروع: ${formData.projectDetails || "أرغب في مناقشة التفاصيل"}\n\nفي انتظار استلام الديمو المبدئي للمتابعة معكم.`
-      : `Hello DevAura Tech 👋\nI reviewed your portfolio and would like to request an initial demo for my project:\n\n• Name: ${formData.name || "Client"}\n• Phone: ${formData.phone || ""}\n• Email: ${formData.email || ""}\n• Project Details: ${formData.projectDetails || "Looking forward to discussing the requirements."}`;
-
-  const whatsappDirectUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(directWhatsappText)}`;
 
   const fieldClass =
     "mt-2 block w-full rounded-xl border border-input bg-surface-2/60 px-4 py-3 text-xs text-foreground placeholder:text-muted-foreground/60 outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20";
@@ -240,28 +233,17 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
                   {lang === "ar" ? (
                     <>
                       شكراً لك يا <span className="font-bold text-foreground">{formData.name}</span>! فريق المهندسين بدأ في دراسة فكرة مشروعك. <br className="hidden sm:inline" />
-                      سيصلك <span className="font-semibold text-emerald-500">رابط الديمو والتحليل الفني على بريدك الإلكتروني ({formData.email}) خلال 24 ساعة</span>، وسيتواصل معك مهندس الحساب مباشرة عبر الواتساب على رقم <span className="font-mono font-bold text-foreground" dir="ltr">{actualWhatsapp}</span>.
+                      سيصلك <span className="font-semibold text-emerald-500">رابط الديمو والتحليل الفني على بريدك الإلكتروني ({formData.email}) خلال 24 ساعة</span>، وسيتواصل معك مهندس الحساب مباشرة على رقم <span className="font-mono font-bold text-foreground" dir="ltr">{actualWhatsapp}</span>.
                     </>
                   ) : (
                     <>
                       Thank you, <span className="font-bold text-foreground">{formData.name}</span>! Our engineering team has started reviewing your project scope. <br className="hidden sm:inline" />
-                      You will receive <span className="font-semibold text-emerald-500">the interactive demo at ({formData.email}) within 24 hours</span>, and we will follow up on WhatsApp at <span className="font-mono font-bold text-foreground" dir="ltr">{actualWhatsapp}</span>.
+                      You will receive <span className="font-semibold text-emerald-500">the interactive demo at ({formData.email}) within 24 hours</span>, and we will follow up with you at <span className="font-mono font-bold text-foreground" dir="ltr">{actualWhatsapp}</span>.
                     </>
                   )}
                 </p>
 
-                {/* Instant WhatsApp Redirection button */}
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href={whatsappDirectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    <span>{lang === "ar" ? "بدء المتابعة الآن عبر واتساب" : "Start WhatsApp Follow-up Now"}</span>
-                  </a>
-
                   <button
                     type="button"
                     onClick={() => {
@@ -441,14 +423,6 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
-                    <a
-                      href={whatsappDirectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 underline font-bold"
-                    >
-                      {lang === "ar" ? "إرسال عبر واتساب بدلاً من ذلك" : "Send via WhatsApp instead"}
-                    </a>
                   </div>
                 )}
 

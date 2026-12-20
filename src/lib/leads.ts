@@ -24,17 +24,17 @@ export function isValidPhone(raw: string): boolean {
 }
 
 /**
- * Sends a lead to the sheet. Fire-and-forget: it never throws and must not
- * be awaited before `window.open` (awaiting would trigger popup blockers).
+ * Sends a lead to the sheet and resolves to true only when the sheet confirms
+ * the row was saved. Never throws.
  *
  * `honeypot` is the value of a hidden field real users never fill; when it is
- * non-empty the submission is treated as spam and silently dropped.
+ * non-empty the submission is treated as spam and silently "succeeds".
  */
-export function submitLead(sheet: LeadSheet, data: LeadData, honeypot = ""): Promise<boolean> {
-  if (honeypot.trim() !== "") return Promise.resolve(true);
+export async function submitLead(sheet: LeadSheet, data: LeadData, honeypot = ""): Promise<boolean> {
+  if (honeypot.trim() !== "") return true;
   if (!isLeadsConfigured) {
     if (import.meta.env.DEV) console.warn("[leads] VITE_LEADS_ENDPOINT is not set; lead not saved", sheet, data);
-    return Promise.resolve(false);
+    return false;
   }
 
   const payload = {
@@ -46,19 +46,19 @@ export function submitLead(sheet: LeadSheet, data: LeadData, honeypot = ""): Pro
     },
   };
 
-  // text/plain keeps this a "simple" CORS request (no preflight, which Apps
-  // Script does not answer). no-cors means the response is opaque, so success
-  // is assumed once the request leaves the browser.
-  return fetch(ENDPOINT, {
-    method: "POST",
-    mode: "no-cors",
-    keepalive: true,
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(payload),
-  })
-    .then(() => true)
-    .catch((err) => {
-      if (import.meta.env.DEV) console.warn("[leads] failed to send lead", err);
-      return false;
+  try {
+    // text/plain keeps this a "simple" CORS request (no preflight, which Apps
+    // Script does not answer); Apps Script replies with Access-Control-Allow-Origin: *.
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
     });
+    const json = (await res.json()) as { ok?: boolean; error?: string };
+    if (!json.ok && import.meta.env.DEV) console.warn("[leads] sheet rejected lead", json.error);
+    return json.ok === true;
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn("[leads] failed to send lead", err);
+    return false;
+  }
 }

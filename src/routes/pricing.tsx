@@ -340,19 +340,6 @@ function useCountdown(target: number) {
   };
 }
 
-function waLink(lang: Lang, planName: string, price: number, lead?: { name: string; phone: string; business: string }) {
-  let msg =
-    lang === "ar"
-      ? `مرحباً ديف أورا، عايز أشترك في "${planName}" بسعر ${fmt(price)} ج.م شهرياً.`
-      : `Hello DevAura, I'd like to subscribe to the "${planName}" plan at ${fmt(price)} EGP/month.`;
-  if (lead) {
-    msg +=
-      lang === "ar"
-        ? `\n\n• الاسم: ${lead.name}\n• الموبايل: ${lead.phone}${lead.business ? `\n• البيزنس/الموقع: ${lead.business}` : ""}`
-        : `\n\n• Name: ${lead.name}\n• Phone: ${lead.phone}${lead.business ? `\n• Business/website: ${lead.business}` : ""}`;
-  }
-  return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-}
 
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
@@ -790,6 +777,7 @@ function SubscribeModal({
   const [touched, setTouched] = useState(false);
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const nameOk = form.name.trim().length >= 2;
   const phoneOk = isValidPhone(form.phone);
@@ -808,13 +796,14 @@ function SubscribeModal({
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
     if (!nameOk || !phoneOk || sending) return;
     setSending(true);
+    setFailed(false);
 
-    void submitLead(
+    const ok = await submitLead(
       "Subscriptions",
       {
         plan: plan.name.en,
@@ -829,14 +818,9 @@ function SubscribeModal({
       form.website,
     );
 
-    // Open WhatsApp synchronously (inside the click) so popup blockers allow it.
-    window.open(
-      waLink(lang, plan.name[lang], price, { name: form.name.trim(), phone: form.phone.trim(), business: form.business.trim() }),
-      "_blank",
-      "noopener,noreferrer",
-    );
     setSending(false);
-    setDone(true);
+    if (ok) setDone(true);
+    else setFailed(true);
   };
 
   const field =
@@ -870,8 +854,8 @@ function SubscribeModal({
             <h3 className="mt-4 text-xl font-bold text-foreground">{ar ? "تم استلام طلبك!" : "Request received!"}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {ar
-                ? "سجلنا اشتراكك، وفتحنالك واتساب عشان تبعت الرسالة. فريقنا هيتواصل معاك في أقرب وقت."
-                : "We've saved your request and opened WhatsApp so you can send the message. Our team will reach out shortly."}
+                ? "سجلنا طلب اشتراكك، وفريقنا هيتواصل معاك على رقمك خلال 24 ساعة."
+                : "We've saved your request. Our team will contact you on your number within 24 hours."}
             </p>
             <button type="button" onClick={onClose} className={cn("mt-6", buttonClass("primary", "w-full"))}>
               {ar ? "تمام" : "Done"}
@@ -935,11 +919,17 @@ function SubscribeModal({
 
             <button type="submit" disabled={sending} className={cn("mt-6", buttonClass("primary", "w-full"))}>
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {ar ? "تأكيد الاشتراك عبر واتساب" : "Confirm via WhatsApp"}
+              {sending ? (ar ? "جاري الإرسال..." : "Sending...") : ar ? "تأكيد الاشتراك" : "Confirm subscription"}
             </button>
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              {ar ? "بياناتك بتتسجل عندنا وبعدها هيفتح واتساب برسالة جاهزة." : "Your details are saved, then WhatsApp opens with a ready message."}
-            </p>
+            {failed ? (
+              <p role="alert" className="mt-3 text-center text-xs font-bold text-red-500">
+                {ar ? "حصلت مشكلة في الإرسال، جرّب تاني بعد لحظات." : "Something went wrong. Please try again in a moment."}
+              </p>
+            ) : (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                {ar ? "فريقنا هيتواصل معاك على رقمك خلال 24 ساعة." : "Our team will contact you on your number within 24 hours."}
+              </p>
+            )}
           </form>
         )}
       </div>

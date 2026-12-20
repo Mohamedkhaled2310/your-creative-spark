@@ -77,8 +77,8 @@
   --input: oklch(0.99 0 0 / 15%);
   --ring: oklch(0.78 0.165 215);
 
-  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --font-body: "Inter", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-display: "Alexandria", system-ui, sans-serif;
+  --font-body: "Alexandria", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --gradient-hero:

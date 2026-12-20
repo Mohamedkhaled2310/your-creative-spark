@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useApp } from "@/lib/app-context";
-import { WHATSAPP_PHONE } from "./WhatsAppButton";
 import { buttonClass } from "./Button";
 import { submitLead } from "@/lib/leads";
 import {
@@ -11,7 +10,8 @@ import {
   ArrowRight,
   ArrowLeft,
   Calendar,
-  MessageSquare,
+  Send,
+  Loader2,
   Building2,
   Phone,
   Mail,
@@ -34,6 +34,8 @@ export function ConsultationModal({
   const [email, setEmail] = useState<string>("");
   const [details, setDetails] = useState<string>("");
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   if (!isOpen) return null;
 
@@ -61,32 +63,22 @@ export function ConsultationModal({
       ? ["أقل من 5,000 ج.م", "10,000 - 50,000 ج.م", "+100,000 ج.م / مشروع كبير"]
       : ["Under 5,000 EGP", "10,000 - 50,000 EGP", "+100,000 EGP / Enterprise"];
 
-  const handleWhatsAppSend = () => {
+  const handleSend = async () => {
+    if (!name.trim() || !phone.trim() || sending) return;
     const selectedTypeObj = projectTypes.find((p) => p.id === projectType);
-    const typeLabel = selectedTypeObj ? selectedTypeObj.title : projectType || "غير محدد";
-
-    const textAr = `مرحباً ديڤ أورا تك 👋\nأود طلب استشارة وتكلفة لمشروع برمجيات:\n\n• نوع المشروع: ${typeLabel}\n• الميزانية التقديرية: ${budget || "لم تحدد بعد"
-      }\n• الاسم: ${name || "غير مذكور"}\n• الهاتف/الواتساب: ${phone || "غير مذكور"}\n• البريد: ${email || "غير مذكور"
-      }\n• تفاصيل أولية: ${details || "لا توجد تفاصيل إضافية"}\n\nأرجو التواصل لتحديد موعد الاستشارة وتوقيع اتفاقية NDA.`;
-
-    const textEn = `Hello DevAura Tech 👋\nI would like to request a project consultation & estimate:\n\n• Project Type: ${typeLabel}\n• Budget Range: ${budget || "Not specified"
-      }\n• Name: ${name || "Not specified"}\n• Phone/WhatsApp: ${phone || "Not specified"}\n• Email: ${email || "Not specified"
-      }\n• Initial Details: ${details || "N/A"}\n\nPlease reach out to schedule our discovery call under an NDA.`;
-
-    const message = lang === "ar" ? textAr : textEn;
-    const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
-
-    void submitLead("Consultations", {
-      projectType: typeLabel,
+    setSending(true);
+    setFailed(false);
+    const ok = await submitLead("Consultations", {
+      projectType: selectedTypeObj ? selectedTypeObj.title : projectType,
       budget,
       name,
       phone,
       email,
       details,
     });
-
-    setIsSubmitted(true);
-    window.open(whatsappUrl, "_blank");
+    setSending(false);
+    if (ok) setIsSubmitted(true);
+    else setFailed(true);
   };
 
   const handleReset = () => {
@@ -163,12 +155,12 @@ export function ConsultationModal({
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <h4 className="mt-4 text-xl font-bold text-foreground">
-              {lang === "ar" ? "تم تجهيز طلب الاستشارة!" : "Inquiry Prepared!"}
+              {lang === "ar" ? "تم استلام طلب الاستشارة!" : "Request received!"}
             </h4>
             <p className="mt-2 text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
               {lang === "ar"
-                ? "تم فتح تطبيق واتساب لإرسال تفاصيل مشروعك مباشرة إلى مهندسينا، وسيتم الرد عليك وتحديد الموعد فوراً."
-                : "WhatsApp has been opened with your inquiry details. Our engineering leads will respond promptly."}
+                ? "وصلتنا تفاصيل مشروعك، وفريقنا هيتواصل معاك على رقمك خلال 24 ساعة لتحديد موعد الاستشارة."
+                : "We've received your project details. Our team will contact you on your number within 24 hours to schedule the consultation."}
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -363,22 +355,24 @@ export function ConsultationModal({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={handleWhatsAppSend}
-                  disabled={!name || !phone}
-                  className={buttonClass(
-                    "primary",
-                    "px-6 py-2.5 text-xs disabled:opacity-50 disabled:pointer-events-none bg-[#25D366] hover:bg-[#20bd5a] text-white border-none shadow-lg shadow-emerald-500/20",
-                  )}
+                  onClick={handleSend}
+                  disabled={!name.trim() || !phone.trim() || sending}
+                  className={buttonClass("primary", "px-6 py-2.5 text-xs disabled:opacity-50 disabled:pointer-events-none")}
                 >
-                  <MessageSquare className="h-4 w-4 me-2" />
+                  {sending ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : <Send className="h-4 w-4 me-2" />}
                   <span>
-                    {lang === "ar"
-                      ? "إرسال وتواصل مباشر عبر واتساب"
-                      : "Send via WhatsApp Chat"}
+                    {sending
+                      ? lang === "ar" ? "جاري الإرسال..." : "Sending..."
+                      : lang === "ar" ? "إرسال طلب الاستشارة" : "Send request"}
                   </span>
                 </button>
               </div>
             </div>
+            {failed ? (
+              <p role="alert" className="mt-4 text-center text-xs font-bold text-red-500">
+                {lang === "ar" ? "حصلت مشكلة في الإرسال، جرّب تاني بعد لحظات." : "Something went wrong. Please try again in a moment."}
+              </p>
+            ) : null}
           </div>
         )}
       </div>
