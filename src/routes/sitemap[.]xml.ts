@@ -52,6 +52,7 @@ const PAGES: { path: string; changefreq: string; priority: string; images: strin
     priority: "0.9",
     images: [...og("/services"), ...themed(SERVICES_IMAGES), ...showcase],
   },
+  { path: "/pricing", changefreq: "weekly", priority: "0.9", images: og("/pricing") },
   {
     path: "/about",
     changefreq: "monthly",

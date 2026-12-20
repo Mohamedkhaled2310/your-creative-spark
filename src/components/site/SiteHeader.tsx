@@ -23,6 +23,7 @@ export function SiteHeader() {
     { label: t.nav.home, to: "/" },
     { label: t.nav.about, to: "/about" },
     { label: t.nav.services, to: "/services" },
+    { label: t.nav.pricing, to: "/pricing" },
     { label: t.nav.portfolio, to: "/portfolio" },
     { label: t.nav.contact, to: "/contact" },
   ];
@@ -33,7 +34,7 @@ export function SiteHeader() {
     <header className="fixed top-0 inset-x-0 z-50 w-full bg-background/85 backdrop-blur-xl transition-all duration-300 border-b border-border/40 shadow-sm">
       {/* Top Banner Ticker */}
       <div className="mask-fade-x w-full overflow-hidden border-b border-border/60 bg-surface-2/70 py-1.5">
-        <p className="eyebrow text-center text-[11px] font-medium text-muted-foreground px-4 whitespace-nowrap">
+        <p className="eyebrow !font-sans text-center text-[11px] font-bold text-muted-foreground px-4 whitespace-nowrap">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-success me-2 align-middle" />
           {/* على الموبايل نعرض الخدمات فقط عشان الشريط يفضل سطر واحد */}
           <span className="hidden sm:inline">{tickerLead} · </span>
@@ -70,9 +71,9 @@ export function SiteHeader() {
               <LocalizedLink
                 key={item.to}
                 to={item.to}
-                className="relative text-xs lg:text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                className="relative text-xs lg:text-sm font-bold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground after:absolute after:-bottom-1.5 after:left-0 after:h-0.5 after:w-full after:origin-right after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
                 activeOptions={{ exact: item.to === "/" }}
-                activeProps={{ className: "text-foreground font-bold after:scale-x-100" }}
+                activeProps={{ className: "text-foreground after:scale-x-100" }}
               >
                 {item.label}
               </LocalizedLink>
@@ -86,7 +87,7 @@ export function SiteHeader() {
               to={altLangPath() as never}
               hrefLang={lang === "ar" ? "en" : "ar"}
               aria-label={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
-              className="flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full border border-border bg-surface/70 px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
+              className="flex shrink-0 items-center gap-1 sm:gap-1.5 rounded-full border border-border bg-surface/70 px-2 sm:px-3 py-1 sm:py-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap text-foreground transition-all duration-200 hover:border-primary/50 hover:bg-surface-2"
               title={lang === "ar" ? "Switch to English" : "التحويل إلى العربية"}
             >
               <Globe className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-accent shrink-0" />
@@ -142,9 +143,9 @@ export function SiteHeader() {
                   key={item.to}
                   to={item.to}
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
+                  className="rounded-xl px-3 py-2 text-sm font-bold text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground"
                   activeOptions={{ exact: item.to === "/" }}
-                  activeProps={{ className: "bg-surface-2 text-foreground font-semibold" }}
+                  activeProps={{ className: "bg-surface-2 text-foreground" }}
                 >
                   {item.label}
                 </LocalizedLink>
@@ -157,7 +158,7 @@ export function SiteHeader() {
                   to={altLangPath() as never}
                   hrefLang={lang === "ar" ? "en" : "ar"}
                   onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-2"
                 >
                   <Globe className="h-4 w-4 text-accent" />
                   <span>{lang === "ar" ? "English" : "العربية"}</span>
@@ -166,7 +167,7 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-surface-2"
+                  className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-xs font-bold text-foreground hover:bg-surface-2"
                 >
                   {theme === "dark" ? (
                     <>

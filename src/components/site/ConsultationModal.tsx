@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useApp } from "@/lib/app-context";
 import { WHATSAPP_PHONE } from "./WhatsAppButton";
 import { buttonClass } from "./Button";
+import { submitLead } from "@/lib/leads";
 import {
   X,
   Sparkles,
@@ -74,6 +75,15 @@ export function ConsultationModal({
 
     const message = lang === "ar" ? textAr : textEn;
     const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
+
+    void submitLead("Consultations", {
+      projectType: typeLabel,
+      budget,
+      name,
+      phone,
+      email,
+      details,
+    });
 
     setIsSubmitted(true);
     window.open(whatsappUrl, "_blank");

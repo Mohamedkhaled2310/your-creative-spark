@@ -69,6 +69,29 @@ const COPY: Record<PagePath, Record<Language, PageCopy>> = {
         SEO_KEYWORDS.en,
     },
   },
+  "/pricing": {
+    ar: {
+      title: "باقات صيانة المواقع وإدارة السوشيال ميديا الشهرية | ديڤ أورا تك",
+      description:
+        "باقات شهرية تبدأ من 850 ج.م: صيانة وحماية موقعك، إدارة السيرفرات والاستضافة، وإدارة صفحات السوشيال ميديا بالكامل (تصميمات ونشر ورد على العملاء). عرض خصم 20% لفترة محدودة.",
+      ogTitle: "باقات الرعاية الشهرية | ديڤ أورا تك",
+      ogDescription: "نصون موقعك ونحميه ونكبّر حضورك على السوشيال ميديا. باقات من 850 ج.م شهرياً.",
+      keywords:
+        "باقات صيانة المواقع, صيانة موقع, حماية المواقع, إدارة السيرفرات, استضافة مواقع, إدارة صفحات السوشيال ميديا, تصميمات سوشيال ميديا, إدارة إعلانات ممولة, باقات شهرية مصر, devaura, ديڤ أورا, " +
+        SEO_KEYWORDS.ar,
+    },
+    en: {
+      title: "Monthly Care Plans: Website Maintenance, Security & Social Media | DevAura Tech",
+      description:
+        "Monthly plans from 850 EGP: website maintenance and security, server and hosting management, and full social media management (designs, publishing, customer replies). Limited 20% offer.",
+      ogTitle: "Monthly Care Plans | DevAura Tech",
+      ogDescription: "We maintain, secure and grow your website and social media. Plans from 850 EGP/month.",
+      keywords:
+        "website maintenance plans, website security, server management, managed hosting, social media management, social media design, paid ads management, monthly plans egypt, devaura" +
+        ", " +
+        SEO_KEYWORDS.en,
+    },
+  },
   "/portfolio": {
     ar: {
       title: "سابقة أعمال ديڤ أورا تك | مشاريع ومواقع حية في السعودية ومصر والكويت",

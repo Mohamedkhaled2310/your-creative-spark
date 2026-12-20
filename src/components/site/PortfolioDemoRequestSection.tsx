@@ -3,6 +3,7 @@ import { useApp } from "@/lib/app-context";
 import { Reveal } from "./Reveal";
 import { buttonClass } from "./Button";
 import { sendContactEmail } from "@/lib/emailjs";
+import { submitLead } from "@/lib/leads";
 import { WHATSAPP_PHONE } from "./WhatsAppButton";
 import {
   Sparkles,
@@ -84,6 +85,14 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
       `⏰ التعهد الموضح للعميل: إرسال الديمو المبدئي على الإيميل والمتابعة على الواتساب خلال 24 ساعة.`,
     ].join("\n");
 
+    const sheetSaved = submitLead("Demo Requests", {
+      name: formData.name,
+      phone: formData.phone,
+      whatsapp: actualWhatsapp,
+      email: formData.email,
+      projectDetails: formData.projectDetails,
+    });
+
     const result = await sendContactEmail({
       name: formData.name,
       email: formData.email,
@@ -92,9 +101,10 @@ export function PortfolioDemoRequestSection({ className = "" }: { className?: st
       message: formattedMessage,
     });
 
+    const savedToSheet = await sheetSaved;
     setLoading(false);
 
-    if (result.success) {
+    if (result.success || savedToSheet) {
       setSent(true);
     } else {
       setErrorMsg(

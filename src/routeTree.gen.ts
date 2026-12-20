@@ -14,12 +14,14 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnAboutRouteImport } from './routes/en/about'
 import { Route as EnContactRouteImport } from './routes/en/contact'
 import { Route as EnPortfolioRouteImport } from './routes/en/portfolio'
+import { Route as EnPricingRouteImport } from './routes/en/pricing'
 import { Route as EnServicesRouteImport } from './routes/en/services'
 
 const IndexRoute = IndexRouteImport.update({
@@ -45,6 +47,11 @@ const ContactRoute = ContactRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -77,6 +84,11 @@ const EnPortfolioRoute = EnPortfolioRouteImport.update({
   path: '/en/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnPricingRoute = EnPricingRouteImport.update({
+  id: '/en/pricing',
+  path: '/en/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnServicesRoute = EnServicesRouteImport.update({
   id: '/en/services',
   path: '/en/services',
@@ -89,11 +101,13 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/portfolio': typeof EnPortfolioRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/services': typeof EnServicesRoute
   '/en/': typeof EnIndexRoute
 }
@@ -103,11 +117,13 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/portfolio': typeof EnPortfolioRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/services': typeof EnServicesRoute
   '/en': typeof EnIndexRoute
 }
@@ -118,11 +134,13 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/en/about': typeof EnAboutRoute
   '/en/contact': typeof EnContactRoute
   '/en/portfolio': typeof EnPortfolioRoute
+  '/en/pricing': typeof EnPricingRoute
   '/en/services': typeof EnServicesRoute
   '/en/': typeof EnIndexRoute
 }
@@ -134,11 +152,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/portfolio'
+    | '/pricing'
     | '/services'
     | '/sitemap.xml'
     | '/en/about'
     | '/en/contact'
     | '/en/portfolio'
+    | '/en/pricing'
     | '/en/services'
     | '/en/'
   fileRoutesByTo: FileRoutesByTo
@@ -148,11 +168,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/portfolio'
+    | '/pricing'
     | '/services'
     | '/sitemap.xml'
     | '/en/about'
     | '/en/contact'
     | '/en/portfolio'
+    | '/en/pricing'
     | '/en/services'
     | '/en'
   id:
@@ -162,11 +184,13 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/portfolio'
+    | '/pricing'
     | '/services'
     | '/sitemap.xml'
     | '/en/about'
     | '/en/contact'
     | '/en/portfolio'
+    | '/en/pricing'
     | '/en/services'
     | '/en/'
   fileRoutesById: FileRoutesById
@@ -177,11 +201,13 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   PortfolioRoute: typeof PortfolioRoute
+  PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   EnAboutRoute: typeof EnAboutRoute
   EnContactRoute: typeof EnContactRoute
   EnPortfolioRoute: typeof EnPortfolioRoute
+  EnPricingRoute: typeof EnPricingRoute
   EnServicesRoute: typeof EnServicesRoute
   EnIndexRoute: typeof EnIndexRoute
 }
@@ -221,6 +247,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -265,6 +298,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnPortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/pricing': {
+      id: '/en/pricing'
+      path: '/en/pricing'
+      fullPath: '/en/pricing'
+      preLoaderRoute: typeof EnPricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/en/services': {
       id: '/en/services'
       path: '/en/services'
@@ -281,11 +321,13 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   PortfolioRoute: PortfolioRoute,
+  PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   EnAboutRoute: EnAboutRoute,
   EnContactRoute: EnContactRoute,
   EnPortfolioRoute: EnPortfolioRoute,
+  EnPricingRoute: EnPricingRoute,
   EnServicesRoute: EnServicesRoute,
   EnIndexRoute: EnIndexRoute,
 }

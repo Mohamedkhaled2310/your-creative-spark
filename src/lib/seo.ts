@@ -15,8 +15,8 @@ export const OG_IMAGE_ALT = "DevAura Tech (ديڤ أورا تك) - Software Hous
 export const absoluteUrl = (path: string) =>
   path.startsWith("http") ? path : `${SITE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 
-export type PagePath = "/" | "/services" | "/portfolio" | "/about" | "/contact";
-export const PAGE_PATHS: PagePath[] = ["/", "/services", "/portfolio", "/about", "/contact"];
+export type PagePath = "/" | "/services" | "/pricing" | "/portfolio" | "/about" | "/contact";
+export const PAGE_PATHS: PagePath[] = ["/", "/services", "/pricing", "/portfolio", "/about", "/contact"];
 
 const OG_LOCALE: Record<Language, string> = { ar: "ar_AR", en: "en_US" };
 const SITE_NAME_LOCAL: Record<Language, string> = {
@@ -28,6 +28,8 @@ const SITE_NAME_LOCAL: Record<Language, string> = {
 export const OG_SLUG: Record<PagePath, string> = {
   "/": "devaura-tech-software-company",
   "/services": "devaura-tech-software-services",
+  // No dedicated share card yet: reuse the services one.
+  "/pricing": "devaura-tech-software-services",
   "/portfolio": "devaura-tech-portfolio",
   "/about": "about-devaura-tech",
   "/contact": "contact-devaura-tech",

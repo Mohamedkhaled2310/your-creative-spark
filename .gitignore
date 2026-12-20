@@ -31,3 +31,7 @@ dist-ssr
 *.sln
 *.sw?
 .serena/
+.env
+.env.local
+.env.*.local
+

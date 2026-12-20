@@ -312,12 +312,6 @@ function RootShell({ children }: { children: ReactNode }) {
                     },
                   ],
                 },
-                aggregateRating: {
-                  "@type": "AggregateRating",
-                  ratingValue: "5",
-                  reviewCount: "100",
-                  bestRating: "5",
-                },
               },
               {
                 "@context": "https://schema.org",
@@ -325,7 +319,7 @@ function RootShell({ children }: { children: ReactNode }) {
                 "@id": "https://devaura.tech/#website",
                 name: "DevAura",
                 publisher: { "@id": "https://devaura.tech/#organization" },
-                alternateName: ["DevAura Tech", "ديڤ أورا", "ديف أورا", "devaura", "devaura.tech"],
+                alternateName: ["DevAura Tech", "Dev Aura", "ديڤ أورا", "ديف أورا", "ديف اورا", "devaura", "devaura.tech"],
                 url: "https://devaura.tech",
                 description:
                   "DevAura (ديڤ أورا) - Leading Software House for Web, Mobile, AI, and ERP solutions",

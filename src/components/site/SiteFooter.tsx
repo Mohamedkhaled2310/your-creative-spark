@@ -91,6 +91,11 @@ export function SiteFooter() {
                 </LocalizedLink>
               </li>
               <li>
+                <LocalizedLink to="/pricing" className="hover:text-foreground">
+                  <span className="footer-draw-link">{t.nav.pricing}</span>
+                </LocalizedLink>
+              </li>
+              <li>
                 <LocalizedLink to="/portfolio" className="hover:text-foreground">
                   <span className="footer-draw-link">{t.nav.portfolio}</span>
                 </LocalizedLink>
