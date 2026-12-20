@@ -618,12 +618,12 @@ const TIER_STYLES: Record<
   },
   full: {
     card:
-      "border-amber-500/60 bg-gradient-to-b from-amber-500/[0.08] via-surface to-surface shadow-2xl shadow-amber-500/15 ring-1 ring-amber-500/40 lg:-my-4 lg:py-10",
+      "border-amber-500/60 bg-gradient-to-b from-amber-500/[0.08] via-surface to-surface shadow-2xl shadow-amber-500/15 ring-1 ring-amber-500/40",
     icon: "bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30",
     badge: "bg-gradient-to-r from-amber-400 to-orange-500 text-white",
     check: "text-amber-500",
     cta:
-      "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-amber-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-amber-500/40 active:scale-[0.97]",
+      "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full border border-transparent bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-amber-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-amber-500/40 active:scale-[0.97]",
     glow: "bg-amber-500/25",
   },
 };
@@ -687,7 +687,7 @@ function PlanCard({
         </div>
       </div>
 
-      <button type="button" onClick={onSubscribe} className={cn("relative mt-6", s.cta)}>
+      <button type="button" onClick={onSubscribe} className={cn("relative mt-6 shrink-0", s.cta)}>
         {lang === "ar" ? "اشترك الآن" : "Subscribe now"}
       </button>
 
