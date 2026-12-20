@@ -73,9 +73,9 @@ const COPY: Record<PagePath, Record<Language, PageCopy>> = {
     ar: {
       title: "باقات صيانة المواقع وإدارة السوشيال ميديا الشهرية | ديڤ أورا تك",
       description:
-        "باقات شهرية تبدأ من 850 ج.م: صيانة وحماية موقعك، إدارة السيرفرات والاستضافة، وإدارة صفحات السوشيال ميديا بالكامل (تصميمات ونشر ورد على العملاء). عرض خصم 20% لفترة محدودة.",
+        "باقات شهرية تبدأ من 150 دولار: باقات لصيانة وحماية موقعك وإدارة السيرفرات، وباقات منفصلة لإدارة صفحات السوشيال ميديا (تصميمات ونشر ورد على العملاء). عرض خصم 20% لفترة محدودة.",
       ogTitle: "باقات الرعاية الشهرية | ديڤ أورا تك",
-      ogDescription: "نصون موقعك ونحميه ونكبّر حضورك على السوشيال ميديا. باقات من 850 ج.م شهرياً.",
+      ogDescription: "نصون موقعك ونحميه ونكبّر حضورك على السوشيال ميديا. باقات من 150 دولار شهرياً.",
       keywords:
         "باقات صيانة المواقع, صيانة موقع, حماية المواقع, إدارة السيرفرات, استضافة مواقع, إدارة صفحات السوشيال ميديا, تصميمات سوشيال ميديا, إدارة إعلانات ممولة, باقات شهرية مصر, devaura, ديڤ أورا, " +
         SEO_KEYWORDS.ar,
@@ -83,9 +83,9 @@ const COPY: Record<PagePath, Record<Language, PageCopy>> = {
     en: {
       title: "Monthly Care Plans: Website Maintenance, Security & Social Media | DevAura Tech",
       description:
-        "Monthly plans from 850 EGP: website maintenance and security, server and hosting management, and full social media management (designs, publishing, customer replies). Limited 20% offer.",
+        "Monthly plans from $150: website maintenance, security and server management, plus separate social media plans (designs, publishing, customer replies). Limited 20% offer.",
       ogTitle: "Monthly Care Plans | DevAura Tech",
-      ogDescription: "We maintain, secure and grow your website and social media. Plans from 850 EGP/month.",
+      ogDescription: "We maintain, secure and grow your website and social media. Plans from $150/month.",
       keywords:
         "website maintenance plans, website security, server management, managed hosting, social media management, social media design, paid ads management, monthly plans egypt, devaura" +
         ", " +

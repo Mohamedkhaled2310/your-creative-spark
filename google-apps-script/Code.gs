@@ -13,7 +13,7 @@ var MAX_FIELD_LENGTH = 2000;
 
 // Column order per tab. Unknown fields are appended as extra columns automatically.
 var SHEETS = {
-  "Subscriptions": ["timestamp", "plan", "price", "regularPrice", "offerActive", "name", "phone", "business", "notes", "page", "language"],
+  "Subscriptions": ["timestamp", "plan", "price", "currency", "regularPrice", "offerActive", "name", "phone", "business", "notes", "page", "language"],
   "Consultations": ["timestamp", "projectType", "budget", "name", "phone", "email", "details", "page", "language"],
   "Demo Requests": ["timestamp", "name", "phone", "whatsapp", "email", "projectDetails", "page", "language"]
 };
